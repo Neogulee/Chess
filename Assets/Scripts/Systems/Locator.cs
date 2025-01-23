@@ -1,0 +1,12 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+
+public static class Locator
+{
+    public static IPlayer player;
+    public static IBoard board;
+    public static Deck deck = new Deck();
+    public static IEventManager event_manager = new EventManager();
+    public static CardObjectFactory card_object_factory = new CardObjectFactory();
+}

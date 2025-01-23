@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
-public class PieceInfo
+[CreateAssetMenu(fileName = "PieceInfo", menuName = "Scriptable Objects/PieceInfo")]
+public class PieceInfo : ScriptableObject
 {
-    public string name;
-    public string sprite_str;
+    public string piece_name;
     public Sprite sprite;
+    public List<Vector2Int> moves;
 }

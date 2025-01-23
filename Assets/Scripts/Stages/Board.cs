@@ -4,23 +4,46 @@ using UnityEngine;
 
 public interface IBoard
 {
+    public int width { get; }
+    public int height { get; }
     public bool is_out_of_range(Vector2Int pos);
-    public BoardTransform get_transform();
+    public bool is_available_pos(Vector2Int pos);
+    public void add(BoardTransform target);
+    public void remove(BoardTransform target);
+    public BoardTransform get_transform(Vector2Int pos);
 }
 
-public class Board : MonoBehaviour, IBoard
+public class Board : IBoard
 {
-    [SerializeField] public int width { get; private set; }
-    [SerializeField] public int height { get; private set; }
+    [SerializeField] public int width { get; private set; } = 3;
+    [SerializeField] public int height { get; private set; } = 5;
     private List<BoardTransform> transforms;
 
     public bool is_out_of_range(Vector2Int pos)
     {
-        throw new System.NotImplementedException();
+        return pos.x < 0 || pos.y < 0 || pos.x >= width || pos.y >= height;
+    }
+    
+    public bool is_available_pos(Vector2Int pos)
+    {
+        return get_transform(pos) == null;
+    }
+    
+    public void add(BoardTransform target)
+    {
+        transforms.Add(target);    
     }
 
-    public BoardTransform get_transform()
+    public void remove(BoardTransform target)
     {
-        throw new System.NotImplementedException();
+        transforms.Remove(target);
+    }
+
+    public BoardTransform get_transform(Vector2Int pos)
+    {
+        foreach (BoardTransform t in transforms)
+            if (t.pos == pos)
+                return t;
+        return null;
     }
 }
