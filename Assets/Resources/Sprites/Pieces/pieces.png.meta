@@ -133,15 +133,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pngegg_0
+      name: white king
       rect:
         serializedVersion: 2
-        x: 36
+        x: 42
         y: 366
         width: 261
         height: 264
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,7 +155,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_1
+      name: white queen
       rect:
         serializedVersion: 2
         x: 356
@@ -163,7 +163,7 @@ TextureImporter:
         width: 288
         height: 264
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,7 +177,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_2
+      name: white bishop
       rect:
         serializedVersion: 2
         x: 704
@@ -185,7 +185,7 @@ TextureImporter:
         width: 259
         height: 261
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,7 +199,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_3
+      name: white knight
       rect:
         serializedVersion: 2
         x: 1037
@@ -207,7 +207,7 @@ TextureImporter:
         width: 252
         height: 251
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,7 +221,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_4
+      name: white rook
       rect:
         serializedVersion: 2
         x: 1393
@@ -229,7 +229,7 @@ TextureImporter:
         width: 214
         height: 236
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,7 +243,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_5
+      name: white pawn
       rect:
         serializedVersion: 2
         x: 1737
@@ -251,7 +251,7 @@ TextureImporter:
         width: 185
         height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,7 +265,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_6
+      name: black king
       rect:
         serializedVersion: 2
         x: 36
@@ -273,7 +273,7 @@ TextureImporter:
         width: 261
         height: 263
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -287,7 +287,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_7
+      name: black queen
       rect:
         serializedVersion: 2
         x: 356
@@ -295,7 +295,7 @@ TextureImporter:
         width: 288
         height: 269
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -309,7 +309,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_8
+      name: black bishop
       rect:
         serializedVersion: 2
         x: 704
@@ -317,7 +317,7 @@ TextureImporter:
         width: 259
         height: 261
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -331,7 +331,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_9
+      name: black knight
       rect:
         serializedVersion: 2
         x: 1037
@@ -339,7 +339,7 @@ TextureImporter:
         width: 252
         height: 252
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -353,7 +353,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_10
+      name: black rook
       rect:
         serializedVersion: 2
         x: 1393
@@ -361,7 +361,7 @@ TextureImporter:
         width: 214
         height: 237
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -375,7 +375,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pngegg_11
+      name: black pawn
       rect:
         serializedVersion: 2
         x: 1737
@@ -383,7 +383,7 @@ TextureImporter:
         width: 185
         height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -400,7 +400,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9f55b85696176e448b326873868cdf89
     internalID: 0
     vertices: []
     indices: 
@@ -410,18 +410,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pngegg_0: -1171790437229086565
-      pngegg_1: -1169675433603995751
-      pngegg_10: -496953528924953034
-      pngegg_11: -7009550200095231455
-      pngegg_2: -6196730701274677480
-      pngegg_3: 960099310682468794
-      pngegg_4: 7612028094638372450
-      pngegg_5: -3320128755632564503
-      pngegg_6: -3505401684911033210
-      pngegg_7: 7146570984753549674
-      pngegg_8: -7211625423188279565
-      pngegg_9: -5106862008032299496
+      black bishop: -7211625423188279565
+      black king: -3505401684911033210
+      black knight: -5106862008032299496
+      black pawn: -7009550200095231455
+      black queen: 7146570984753549674
+      black rook: -496953528924953034
+      white bishop: -6196730701274677480
+      white king: -1171790437229086565
+      white knight: 960099310682468794
+      white pawn: -3320128755632564503
+      white queen: -1169675433603995751
+      white rook: 7612028094638372450
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

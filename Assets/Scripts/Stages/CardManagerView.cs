@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 
 public class CardManagerView : MonoBehaviour
@@ -58,5 +59,6 @@ public class CardManagerView : MonoBehaviour
         );
 
         card.transform.DOMove(target, 0.3f).SetEase(Ease.OutCubic);
+        card.GetComponent<SortingGroup>().sortingOrder = idx;
     }
 }

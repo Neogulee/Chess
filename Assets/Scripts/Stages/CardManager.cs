@@ -23,6 +23,7 @@ public class CardManager : ICardManager
     public void init_deck(Deck deck)
     {
         cards = deck.get_cards();
+        shuffle();
     }
 
     public void shuffle()
@@ -35,6 +36,9 @@ public class CardManager : ICardManager
     {
         for (int i = 0; i < count; i++)
         {
+            if (cards.Count == 0)
+                break;
+
             Card card = cards[0];
             hand.Add(card);
             cards.RemoveAt(0);

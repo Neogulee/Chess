@@ -9,7 +9,7 @@ public class PieceCardView : CardView
     public void init(PieceInfo piece_info)
     {
         this.piece_info = piece_info;
-        piece_renderer = transform.Find("image").GetComponent<SpriteRenderer>();
+        piece_renderer = transform.Find("Image").GetComponent<SpriteRenderer>();
         piece_renderer.sprite = piece_info.white_sprite;
     }
 }

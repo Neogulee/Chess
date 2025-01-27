@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: Pawn
   m_EditorClassIdentifier: 
   piece_name: pawn
-  sprite: {fileID: 0}
-  moves: []
+  white_sprite: {fileID: -3320128755632564503, guid: 211265271a3da654f842a073e8173340, type: 3}
+  black_sprite: {fileID: -7009550200095231455, guid: 211265271a3da654f842a073e8173340, type: 3}
+  moves:
+  - {x: 0, y: 1}

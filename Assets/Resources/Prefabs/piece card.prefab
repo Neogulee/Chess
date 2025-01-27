@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4144228936376575086}
   - component: {fileID: 5143090563937614961}
   m_Layer: 0
-  m_Name: image
+  m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73,8 +73,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1294862283
+  m_SortingLayer: 1
   m_SortingOrder: 10
   m_Sprite: {fileID: -3320128755632564503, guid: 211265271a3da654f842a073e8173340, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -98,8 +98,9 @@ GameObject:
   - component: {fileID: 7170128792065500474}
   - component: {fileID: 3848575897418762066}
   - component: {fileID: 3530292340409059773}
+  - component: {fileID: 2998278158783133060}
   m_Layer: 0
-  m_Name: piece card
+  m_Name: Piece Card
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -162,8 +163,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1294862283
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 3fd59b86f12edab43afd81a16f0bd77c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -188,4 +189,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a6be40347a6407478c03e2ed96e567c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  piece_renderer: {fileID: 1539349053677773856}
+--- !u!210 &2998278158783133060
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4005905067353459005}
+  m_Enabled: 1
+  m_SortingLayerID: -1294862283
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
