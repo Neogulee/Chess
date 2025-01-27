@@ -6,6 +6,6 @@ using UnityEngine;
 public class PieceInfo : ScriptableObject
 {
     public string piece_name;
-    public Sprite sprite;
+    public Sprite white_sprite, black_sprite;
     public List<Vector2Int> moves;
 }

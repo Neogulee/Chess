@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4144228936376575086}
   - component: {fileID: 5143090563937614961}
   m_Layer: 0
-  m_Name: piece
+  m_Name: image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -188,4 +188,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a6be40347a6407478c03e2ed96e567c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  piece_renderer: {fileID: 0}
+  piece_renderer: {fileID: 1539349053677773856}

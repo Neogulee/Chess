@@ -14,7 +14,12 @@ public interface ICardManager
 
 public class CardManager : ICardManager
 {
-    private List<Card> hand, cards;
+    private List<Card> hand = new(), cards;
+    public CardManager()
+    {
+        Locator.card_manager = this;
+    }
+
     public void init_deck(Deck deck)
     {
         cards = deck.get_cards();
@@ -28,9 +33,10 @@ public class CardManager : ICardManager
 
     public void draw()
     {
-        hand.Add(cards[0]);
+        Card card = cards[0];
+        hand.Add(card);
         cards.RemoveAt(0);
-        Locator.event_manager.notify(new CardDrawEvent(cards[0]));
+        Locator.event_manager.notify(new CardDrawEvent(card));
     }
 
     public void remove_from_hand(Card card)

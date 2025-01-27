@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c57e0fdeb4be93549bcd67f77b9a5140, type: 3}
   m_Name: Pawn
   m_EditorClassIdentifier: 
-  piece_name: 
-  sprite_str: 
+  piece_name: pawn
   sprite: {fileID: 0}
   moves: []
