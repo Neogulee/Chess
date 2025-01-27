@@ -5,11 +5,22 @@ using UnityEngine;
 public class PieceCardView : CardView
 {
     private SpriteRenderer piece_renderer;
-    private PieceInfo piece_info;
-    public void init(PieceInfo piece_info)
+    private PieceCard piece_card;
+    public override void init(Card card)
     {
-        this.piece_info = piece_info;
+        base.init(card);
+        piece_card = (PieceCard)card;
         piece_renderer = transform.Find("Image").GetComponent<SpriteRenderer>();
-        piece_renderer.sprite = piece_info.white_sprite;
+        piece_renderer.sprite = piece_card.piece_info.white_sprite;
+    }
+
+    void OnMouseEnter()
+    {
+        Locator.event_manager.notify(new CardMouseEnterEvent(piece_card));
+    }
+    
+    void OnMouseExit()
+    {
+        Locator.event_manager.notify(new CardMouseExitEvent(piece_card));
     }
 }

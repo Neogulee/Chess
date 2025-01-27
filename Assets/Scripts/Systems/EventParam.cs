@@ -12,18 +12,26 @@ public interface IEventParam
 public class CardDrawEvent : IEventParam
 {
     public Card card;
-    public CardDrawEvent(Card card)
-    {
-        this.card = card;
-    }
+    public CardDrawEvent(Card card) { this.card = card; }
 }
 
 
 public class CardRemovedFromHandEvent : IEventParam
 {
     public Card card;
-    public CardRemovedFromHandEvent(Card card)
-    {
-        this.card = card;
-    }
+    public CardRemovedFromHandEvent(Card card) { this.card = card; }
+}
+
+
+public class CardMouseEnterEvent : IEventParam
+{
+    public Card card;
+    public CardMouseEnterEvent(Card card) { this.card = card; }
+}
+
+
+public class CardMouseExitEvent : IEventParam
+{
+    public Card card;
+    public CardMouseExitEvent(Card card) { this.card = card; }
 }

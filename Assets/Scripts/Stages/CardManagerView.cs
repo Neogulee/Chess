@@ -11,31 +11,19 @@ public class CardManagerView : MonoBehaviour
     private BoxCollider2D hand_bounds;
     void Awake()
     {
-        // card_manager.init(Locator.deck);
+        hand_bounds = GetComponent<BoxCollider2D>();
         Locator.event_manager.register<CardDrawEvent>(on_draw);
         Locator.event_manager.register<CardRemovedFromHandEvent>(on_card_removed_from_hand);
-        hand_bounds = GetComponent<BoxCollider2D>();
+        Locator.event_manager.register<CardMouseEnterEvent>(on_card_mouse_enter);
+        Locator.event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
     }
 
-    public void on_draw(IEventParam param)
+    public GameObject find_card_object(Card card)
     {
-        CardDrawEvent args = (CardDrawEvent)param;
-        GameObject card_object = Locator.card_object_factory.create(args.card);
-        hand.Add(card_object);
-        reposition_all();
-    }
-
-    public void on_card_removed_from_hand(IEventParam param)
-    {
-        CardDrawEvent args = (CardDrawEvent)param;
         foreach (GameObject card_object in hand)
-        {
-            if (card_object.GetComponent<Card>() == args.card) {
-                hand.Remove(card_object);
-                break;
-            }
-        }
-        reposition_all();
+            if (card_object.GetComponent<CardView>().card == card)
+                return card_object;
+        return null;
     }
 
     public void reposition_all()
@@ -55,10 +43,56 @@ public class CardManagerView : MonoBehaviour
         float width = Mathf.Min(card_renderer.size.x * hand.Count, right - left);
         Vector3 target = new Vector3(
             width / hand.Count * (idx - (hand.Count - 1) / 2.0f) + (right + left) / 2.0f,
-            y_pos
+            y_pos,
+            -idx
         );
 
+        Vector3 new_pos = card.transform.localPosition;
+        new_pos.z = -idx;
+        card.transform.localPosition = new_pos;
         card.transform.DOMove(target, 0.3f).SetEase(Ease.OutCubic);
         card.GetComponent<SortingGroup>().sortingOrder = idx;
+    }
+
+    private void set_card_highlight(GameObject card, bool enabled)
+    {
+        if (enabled) {
+            card.transform.localScale = new Vector3(1.25f, 1.25f, 1.0f);
+            card.GetComponent<SortingGroup>().sortingOrder = hand.Count + 100;
+        }
+        else {
+            card.transform.localScale = Vector3.one;
+            reposition_all();
+        }
+    }
+
+    private void on_draw(IEventParam param)
+    {
+        CardDrawEvent args = (CardDrawEvent)param;
+        GameObject card_object = Locator.card_object_factory.create(args.card);
+        hand.Add(card_object);
+        reposition_all();
+    }
+
+    public void on_card_removed_from_hand(IEventParam param)
+    {
+        CardRemovedFromHandEvent args = (CardRemovedFromHandEvent)param;
+        GameObject target = find_card_object(args.card);
+        if (target != null)
+            hand.Remove(target);
+            
+        reposition_all();
+    }
+
+    private void on_card_mouse_enter(IEventParam param)
+    {
+        CardMouseEnterEvent args = (CardMouseEnterEvent)param;
+        set_card_highlight(find_card_object(args.card), true);
+    }
+    
+    private void on_card_mouse_exit(IEventParam param)
+    {
+        CardMouseExitEvent args = (CardMouseExitEvent)param;
+        set_card_highlight(find_card_object(args.card), false);
     }
 }

@@ -11,6 +11,7 @@ public interface IBoard
     public void add(BoardTransform target);
     public void remove(BoardTransform target);
     public BoardTransform get_transform(Vector2Int pos);
+    public List<Vector2Int> get_placable_pos();
 }
 
 public class Board : IBoard
@@ -45,5 +46,14 @@ public class Board : IBoard
             if (t.pos == pos)
                 return t;
         return null;
+    }
+    
+    public List<Vector2Int> get_placable_pos()
+    {
+        return new List<Vector2Int>() {
+            new Vector2Int(0, 0),
+            new Vector2Int(1, 0),
+            new Vector2Int(2, 0)
+        };
     }
 }

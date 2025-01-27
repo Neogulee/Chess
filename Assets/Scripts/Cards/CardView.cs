@@ -1,14 +1,11 @@
 using UnityEngine;
 
+
 public class CardView : MonoBehaviour
 {
-    void Start()
+    public Card card { get; private set; }
+    public virtual void init(Card card)
     {
-        
-    }
-
-    void Update()
-    {
-        
+        this.card = card;
     }
 }

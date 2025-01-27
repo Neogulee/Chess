@@ -15,6 +15,8 @@ public class BoardView : MonoBehaviour
     void Awake()
     {
         init_squares();
+        Locator.event_manager.register<CardMouseEnterEvent>(on_card_mouse_enter);
+        Locator.event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
     }
 
     private void init_squares()
@@ -27,7 +29,7 @@ public class BoardView : MonoBehaviour
             highlights.Add(new());
             for (int x = 0; x < board.width; x++)
             {
-                GameObject square = new("Square");
+                GameObject square = new(string.Format("Square({0}, {1})", x, y));
                 square.transform.parent = transform;
                 square.AddComponent<SpriteRenderer>();
                 square.GetComponent<SpriteRenderer>().sprite = (y + x) % 2 == 0 ? white_square_sprite : black_square_sprite;
@@ -54,5 +56,23 @@ public class BoardView : MonoBehaviour
         float x = square_width * (-(board.width - 1) / 2.0f + pos.x);
         float y = square_height * (-(board.height - 1) / 2.0f + pos.y);
         return new Vector2(x, y);
+    }
+
+    public void set_highlight_placable_squares(bool enabled)
+    {
+        foreach (Vector2Int pos in board.get_placable_pos())
+            set_highlight(pos, enabled);
+    }
+
+    private void on_card_mouse_enter(IEventParam param)
+    {
+        CardMouseEnterEvent args = (CardMouseEnterEvent)param;
+        set_highlight_placable_squares(true);
+    }
+    
+    private void on_card_mouse_exit(IEventParam param)
+    {
+        CardMouseExitEvent args = (CardMouseExitEvent)param;
+        set_highlight_placable_squares(false);
     }
 }

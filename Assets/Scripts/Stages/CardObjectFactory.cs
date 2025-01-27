@@ -16,7 +16,7 @@ public class CardObjectFactory : MonoBehaviour
         if (card is PieceCard piece_card) {
             GameObject piece_card_object = Instantiate(piece_card_prefab);
             PieceCardView piece_card_view = piece_card_object.GetComponent<PieceCardView>();
-            piece_card_view.init(piece_card.piece_info);
+            piece_card_view.init(piece_card);
             // foreach (PieceEffect effect in effects)
             //     piece.apply_effect(effect);    
             return piece_card_object;
