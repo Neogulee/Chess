@@ -7,7 +7,7 @@ public interface ICardManager
 {
     public void init_deck(Deck deck);
     public void shuffle();
-    public void draw();
+    public void draw(int count = 1);
     public void remove_from_hand(Card card);
 }
 
@@ -31,12 +31,15 @@ public class CardManager : ICardManager
         cards = cards.OrderBy(x => random.Next()).Take(cards.Count).ToList();
     }
 
-    public void draw()
+    public void draw(int count = 1)
     {
-        Card card = cards[0];
-        hand.Add(card);
-        cards.RemoveAt(0);
-        Locator.event_manager.notify(new CardDrawEvent(card));
+        for (int i = 0; i < count; i++)
+        {
+            Card card = cards[0];
+            hand.Add(card);
+            cards.RemoveAt(0);
+            Locator.event_manager.notify(new CardDrawEvent(card));
+        }
     }
 
     public void remove_from_hand(Card card)

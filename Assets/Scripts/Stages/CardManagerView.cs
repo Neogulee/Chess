@@ -49,7 +49,13 @@ public class CardManagerView : MonoBehaviour
         float left = bounds.min.x;
         float right = bounds.max.x;
         float y_pos = (bounds.max.y + bounds.min.y) / 2.0f;
-        Vector3 target = new Vector3((right - left) / (hand.Count) * idx + left, y_pos);
+        
+        SpriteRenderer card_renderer = card.GetComponent<SpriteRenderer>();
+        float width = Mathf.Min(card_renderer.size.x * hand.Count, right - left);
+        Vector3 target = new Vector3(
+            width / hand.Count * (idx - (hand.Count - 1) / 2.0f) + (right + left) / 2.0f,
+            y_pos
+        );
 
         card.transform.DOMove(target, 0.3f).SetEase(Ease.OutCubic);
     }

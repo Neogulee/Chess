@@ -193,7 +193,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3, y: 1}
+  m_Size: {x: 8, y: 2}
   m_EdgeRadius: 0
 --- !u!4 &116340065
 Transform:
@@ -204,7 +204,7 @@ Transform:
   m_GameObject: {fileID: 116340062}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.98, z: 0}
+  m_LocalPosition: {x: 0, y: -3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -470,6 +470,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deck:
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
   - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
   - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
   - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}

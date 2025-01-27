@@ -30,8 +30,8 @@ public class BoardView : MonoBehaviour
 
     public Vector2 get_local_pos(Vector2Int pos)
     {
-        float x = square_width * (-board.width / 2.0f + pos.x);
-        float y = square_height * (-board.height / 2.0f + pos.y);
+        float x = square_width * (-(board.width - 1) / 2.0f + pos.x);
+        float y = square_height * (-(board.height - 1) / 2.0f + pos.y);
         return new Vector2(x, y);
     }
 }

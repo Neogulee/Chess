@@ -12,8 +12,12 @@ public class StageManager : MonoBehaviour
     public void init()
     {
         Locator.card_manager.init_deck(Locator.deck);
-        Locator.card_manager.draw();
-        Locator.card_manager.draw();
-        Locator.card_manager.draw();
+        draw();
+    }
+
+    public void draw()
+    {
+        Locator.card_manager.draw(1);
+        Invoke("draw", 0.5f);
     }
 }
