@@ -6,9 +6,12 @@ using UnityEngine.Rendering;
 
 public class CardManagerView : MonoBehaviour
 {
+    [SerializeField]
+    private BoardView board_view = null;
     private ICardManager card_manager = new CardManager();
     private List<GameObject> hand = new();
     private BoxCollider2D hand_bounds;
+    private Card selected_card = null;
     void Awake()
     {
         hand_bounds = GetComponent<BoxCollider2D>();
@@ -16,6 +19,8 @@ public class CardManagerView : MonoBehaviour
         Locator.event_manager.register<CardRemovedFromHandEvent>(on_card_removed_from_hand);
         Locator.event_manager.register<CardMouseEnterEvent>(on_card_mouse_enter);
         Locator.event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
+        Locator.event_manager.register<CardClickEvent>(on_card_click);
+        Locator.event_manager.register<SquareClickEvent>(on_square_click);
     }
 
     public GameObject find_card_object(Card card)
@@ -54,14 +59,15 @@ public class CardManagerView : MonoBehaviour
         card.GetComponent<SortingGroup>().sortingOrder = idx;
     }
 
-    private void set_card_highlight(GameObject card, bool enabled)
+    private void set_card_highlight(Card card, bool enabled)
     {
+        GameObject card_object = find_card_object(card);
         if (enabled) {
-            card.transform.localScale = new Vector3(1.25f, 1.25f, 1.0f);
-            card.GetComponent<SortingGroup>().sortingOrder = hand.Count + 100;
+            card_object.transform.localScale = new Vector3(1.25f, 1.25f, 1.0f);
+            card_object.GetComponent<SortingGroup>().sortingOrder = hand.Count + 100;
         }
         else {
-            card.transform.localScale = Vector3.one;
+            card_object.transform.localScale = Vector3.one;
             reposition_all();
         }
     }
@@ -70,6 +76,7 @@ public class CardManagerView : MonoBehaviour
     {
         CardDrawEvent args = (CardDrawEvent)param;
         GameObject card_object = Locator.card_object_factory.create(args.card);
+        card_object.transform.parent = transform;
         hand.Add(card_object);
         reposition_all();
     }
@@ -87,12 +94,52 @@ public class CardManagerView : MonoBehaviour
     private void on_card_mouse_enter(IEventParam param)
     {
         CardMouseEnterEvent args = (CardMouseEnterEvent)param;
-        set_card_highlight(find_card_object(args.card), true);
+        if (selected_card is null) {
+            set_card_highlight(args.card, true);
+            board_view.set_highlight_placable_squares(true);
+        }
     }
     
     private void on_card_mouse_exit(IEventParam param)
     {
         CardMouseExitEvent args = (CardMouseExitEvent)param;
-        set_card_highlight(find_card_object(args.card), false);
+        Card card = args.card;
+        if (selected_card == null) {
+            set_card_highlight(card, false);
+            board_view.set_highlight_placable_squares(false);
+        }
+    }
+
+    private void on_card_click(IEventParam param)
+    {
+        CardClickEvent args = (CardClickEvent)param;
+        Card card = args.card;
+        if (card == selected_card) {
+            set_card_highlight(card, false);
+            board_view.set_highlight_placable_squares(true);
+            selected_card = null;
+        }
+        else {
+            if (selected_card is not null)
+                set_card_highlight(selected_card, false);
+            set_card_highlight(card, true);
+            selected_card = card;
+        }
+    }
+
+    private void on_square_click(IEventParam param)
+    {
+        SquareClickEvent args = (SquareClickEvent)param;
+        Vector2Int pos = args.pos;
+        if (selected_card is null
+                || board_view.board.get_transform(pos) is not null
+                || !board_view.board.get_placable_pos().Contains(pos))
+            return;
+
+        Destroy(find_card_object(selected_card));
+        card_manager.remove_from_hand(selected_card);
+        board_view.set_highlight_placable_squares(false);
+        Locator.piece_factory.create(((PieceCard)selected_card).piece_info, pos, new List<PieceEffect>());
+        selected_card = null;
     }
 }

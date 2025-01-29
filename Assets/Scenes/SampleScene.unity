@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8353ec2bb9d44548a9c0be89ad7ed60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  board_view: {fileID: 165038132}
 --- !u!61 &116340064
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -253,8 +254,9 @@ GameObject:
   m_Component:
   - component: {fileID: 153436988}
   - component: {fileID: 153436987}
+  - component: {fileID: 153436989}
   m_Layer: 0
-  m_Name: Card Object Factory
+  m_Name: ObejctFactory
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -288,6 +290,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 109898054}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &153436989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153436986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0868bec5c0168144bad5f544ea9c6cb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 4123151643291139081, guid: 452ca62dbdff02b48880344b8769edaf, type: 3}
 --- !u!1 &165038131
 GameObject:
   m_ObjectHideFlags: 0
@@ -321,6 +336,7 @@ MonoBehaviour:
   square_height: 1.25
   black_square_sprite: {fileID: 21300000, guid: 35189510559b8dd48a22c56a6d519bea, type: 3}
   white_square_sprite: {fileID: 21300000, guid: 80361211ee2984e47809e5e5744363da, type: 3}
+  square_prefab: {fileID: 8095386038135937765, guid: 7b2d47ad1fd35b54ca11d61fb3ceab11, type: 3}
   highlight_prefab: {fileID: 3553934861672546068, guid: db0f47775c410fc40b9738c942e92ed4, type: 3}
 --- !u!4 &165038133
 Transform:
@@ -557,7 +573,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -100}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

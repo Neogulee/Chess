@@ -35,3 +35,15 @@ public class CardMouseExitEvent : IEventParam
     public Card card;
     public CardMouseExitEvent(Card card) { this.card = card; }
 }
+
+public class CardClickEvent : IEventParam
+{
+    public Card card;
+    public CardClickEvent(Card card) { this.card = card; }
+}
+
+public class SquareClickEvent : IEventParam
+{
+    public Vector2Int pos;
+    public SquareClickEvent(Vector2Int pos) { this.pos = pos; }
+}

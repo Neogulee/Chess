@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -5,26 +6,51 @@ public interface IBoardTransform
 {
     public Vector2Int pos { get; set; }
     public IBoard board { get; }
+    public void add_component(IBoardComponent component);
+    public T get_component<T>();
     public void destroy();
-    public void init(IBoard board);
     public BoardTransform check_dir(Vector2Int dir);
     public bool move(Vector2Int dir);
     public bool jump(Vector2Int target); 
 }
 
-public class BoardTransform : MonoBehaviour, IBoardTransform
+public interface IBoardComponent
+{
+    public BoardTransform board_transform { get; set; }
+}
+
+public class BoardTransform : IBoardTransform
 {
     public Vector2Int pos { get; set; }
     public IBoard board { get; private set; }
-    public void init(IBoard board)
+    private Dictionary<System.Type, IBoardComponent> components = new();
+    public BoardTransform(IBoard board, Vector2Int pos)
     {
         this.board = board;
+        this.pos = pos;
+        board.add(this);
     }
 
     public void destroy()
     {
         board.remove(this);
-        Destroy(gameObject);
+    }
+
+    public void add_component(IBoardComponent component)
+    {
+        System.Type key = component.GetType();
+        if (components.ContainsKey(key))
+            throw new System.Exception(string.Format("Component {0} already exists.", key.ToString()));
+        
+        components[key] = component;
+    }
+
+    public T get_component<T>()
+    {
+        System.Type key = typeof(T);
+        if (components.ContainsKey(key))
+            return (T)components[key];
+        return default;
     }
 
     public BoardTransform check_dir(Vector2Int dir)

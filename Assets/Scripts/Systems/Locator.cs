@@ -10,4 +10,5 @@ public static class Locator
     public static Deck deck = new Deck();
     public static IEventManager event_manager = new EventManager();
     public static CardObjectFactory card_object_factory;
+    public static PieceFactory piece_factory;
 }

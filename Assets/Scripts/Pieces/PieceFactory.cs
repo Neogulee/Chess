@@ -4,14 +4,30 @@ using UnityEngine;
 
 public class PieceFactory : MonoBehaviour
 {
-    GameObject prefab = null;
-    public void create(IBoard board, PieceInfo piece_info, Vector2Int pos, List<PieceEffect> effects)
+    [SerializeField]
+    private GameObject prefab = null;
+    [SerializeField]
+    private BoardView board_view = null;
+    void Awake()
     {
-        GameObject piece_object = Instantiate(prefab);
-        IPiece piece = piece_object.GetComponent<Piece>();
-        piece.init(piece_info);
-        piece_object.GetComponent<BoardTransform>().init(board);
+        Locator.piece_factory = this;
+    }
 
+    public void create(PieceInfo piece_info, Vector2Int pos, List<PieceEffect> effects)
+    {
+        GameObject piece_object = Instantiate(prefab, board_view.transform);
+        piece_object.transform.localPosition = board_view.get_local_pos(pos);
+        piece_object.transform.localScale = new Vector3(board_view.square_width, board_view.square_height);
+
+        BoardTransform board_transform = new(board_view.board, pos);
+        BoardTransformView board_transform_view = piece_object.GetComponent<BoardTransformView>();
+        board_transform_view.init(board_transform);
+
+        Piece piece = new(piece_info);
+        PieceView piece_view = piece_object.GetComponent<PieceView>();
+        piece_view.init(piece);
+        board_transform.add_component(piece);
+        
         foreach (PieceEffect effect in effects)
             piece.apply_effect(effect);    
     }

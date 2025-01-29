@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,14 +10,13 @@ public class BoardView : MonoBehaviour
     [SerializeField]
     private Sprite black_square_sprite = null, white_square_sprite = null;
     [SerializeField]
-    private GameObject highlight_prefab = null;
-    private IBoard board = new Board();
+    private GameObject square_prefab = null, highlight_prefab = null;
+    public IBoard board { get; private set; } = new Board();
     private List<List<GameObject>> squares, highlights;
     void Awake()
     {
         init_squares();
-        Locator.event_manager.register<CardMouseEnterEvent>(on_card_mouse_enter);
-        Locator.event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
+        Locator.board = board;
     }
 
     private void init_squares()
@@ -29,12 +29,15 @@ public class BoardView : MonoBehaviour
             highlights.Add(new());
             for (int x = 0; x < board.width; x++)
             {
-                GameObject square = new(string.Format("Square({0}, {1})", x, y));
-                square.transform.parent = transform;
-                square.AddComponent<SpriteRenderer>();
+                GameObject square = Instantiate(square_prefab, transform);
+                square.name = string.Format("Square({0}, {1})", x, y);
                 square.GetComponent<SpriteRenderer>().sprite = (y + x) % 2 == 0 ? white_square_sprite : black_square_sprite;
                 square.transform.localPosition = get_local_pos(new Vector2Int(x, y));
                 square.transform.localScale = new Vector3(square_width, square_height);
+                int tx = x, ty = y;
+                square.GetComponent<SquareView>().on_mouse_down += () => {
+                    on_click(new Vector2Int(tx, ty));
+                };
                 squares.Last().Add(square);
 
                 GameObject highlight = Instantiate(highlight_prefab, square.transform);
@@ -64,15 +67,8 @@ public class BoardView : MonoBehaviour
             set_highlight(pos, enabled);
     }
 
-    private void on_card_mouse_enter(IEventParam param)
+    private void on_click(Vector2Int pos)
     {
-        CardMouseEnterEvent args = (CardMouseEnterEvent)param;
-        set_highlight_placable_squares(true);
-    }
-    
-    private void on_card_mouse_exit(IEventParam param)
-    {
-        CardMouseExitEvent args = (CardMouseExitEvent)param;
-        set_highlight_placable_squares(false);
+        Locator.event_manager.notify(new SquareClickEvent(pos));
     }
 }

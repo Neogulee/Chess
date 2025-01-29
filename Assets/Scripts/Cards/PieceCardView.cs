@@ -13,14 +13,4 @@ public class PieceCardView : CardView
         piece_renderer = transform.Find("Image").GetComponent<SpriteRenderer>();
         piece_renderer.sprite = piece_card.piece_info.white_sprite;
     }
-
-    void OnMouseEnter()
-    {
-        Locator.event_manager.notify(new CardMouseEnterEvent(piece_card));
-    }
-    
-    void OnMouseExit()
-    {
-        Locator.event_manager.notify(new CardMouseExitEvent(piece_card));
-    }
 }
