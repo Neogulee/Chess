@@ -7,12 +7,18 @@ public class StageManager : MonoBehaviour
     void Awake()
     {
         Invoke("init", 0.02f);
+        Locator.event_manager.register<EndTurnEvent>(end_turn);
     }
     
     public void init()
     {
         Locator.card_manager.init_deck(Locator.deck);
         draw();
+    }
+
+    public void end_turn(IEventParam param)
+    {
+        Locator.board.update();
     }
 
     public void draw()

@@ -21,7 +21,7 @@ public class PieceFactory : MonoBehaviour
 
         BoardTransform board_transform = new(board_view.board, pos);
         BoardTransformView board_transform_view = piece_object.GetComponent<BoardTransformView>();
-        board_transform_view.init(board_transform);
+        board_transform_view.init(board_transform, board_view);
 
         Piece piece = new(piece_info);
         PieceView piece_view = piece_object.GetComponent<PieceView>();

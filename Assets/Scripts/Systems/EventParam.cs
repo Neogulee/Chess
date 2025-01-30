@@ -8,13 +8,11 @@ public interface IEventParam
 
 }
 
-
 public class CardDrawEvent : IEventParam
 {
     public Card card;
     public CardDrawEvent(Card card) { this.card = card; }
 }
-
 
 public class CardRemovedFromHandEvent : IEventParam
 {
@@ -22,13 +20,11 @@ public class CardRemovedFromHandEvent : IEventParam
     public CardRemovedFromHandEvent(Card card) { this.card = card; }
 }
 
-
 public class CardMouseEnterEvent : IEventParam
 {
     public Card card;
     public CardMouseEnterEvent(Card card) { this.card = card; }
 }
-
 
 public class CardMouseExitEvent : IEventParam
 {
@@ -47,3 +43,5 @@ public class SquareClickEvent : IEventParam
     public Vector2Int pos;
     public SquareClickEvent(Vector2Int pos) { this.pos = pos; }
 }
+
+public class EndTurnEvent : IEventParam { }

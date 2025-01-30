@@ -10,6 +10,7 @@ public interface IPiece
     public void apply_effect(PieceEffect effect);
 }
 
+
 public class Piece : IBoardComponent, IPiece
 {
     public PieceInfo info { get; private set; }
@@ -20,6 +21,11 @@ public class Piece : IBoardComponent, IPiece
         this.info = info;
     }
 
+    public void update()
+    {
+        move();
+    }
+
     public bool take_damage()
     {
         board_transform.destroy();
@@ -28,8 +34,17 @@ public class Piece : IBoardComponent, IPiece
 
     public void move()
     {
-        foreach (Vector2Int dir in info.moves)
+        foreach (Vector2Int d in info.moves)
         {
+            Vector2Int dir = d;
+            if (is_flipped)
+                dir.x *= -1;
+
+            if (board_transform.board.is_out_of_range(board_transform.pos + dir)) {
+                is_flipped ^= true;
+                dir.x *= -1;
+            }
+                
             BoardTransform target = board_transform.check_dir(dir);
             if (target != null) {
                 if (target.get_component<Piece>().take_damage())

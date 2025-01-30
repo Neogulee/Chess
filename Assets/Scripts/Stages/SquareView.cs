@@ -6,10 +6,10 @@ using UnityEngine;
 
 public class SquareView : MonoBehaviour
 {
-    public event Action on_mouse_down;
+    public event Action mouse_down;
     
     void OnMouseDown()
     {
-        on_mouse_down?.Invoke();
+        mouse_down?.Invoke();
     }
 }

@@ -1,11 +1,14 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 
 public interface IBoardTransform
 {
+    public event Action<Vector2Int> moved, jumped;
     public Vector2Int pos { get; set; }
     public IBoard board { get; }
+    public void update();
     public void add_component(IBoardComponent component);
     public T get_component<T>();
     public void destroy();
@@ -14,26 +17,43 @@ public interface IBoardTransform
     public bool jump(Vector2Int target); 
 }
 
+
 public interface IBoardComponent
 {
     public BoardTransform board_transform { get; set; }
+    public void update();
+}
+
+public interface ITransformListener
+{
+    public void on_move();
+    public void on_jump();
 }
 
 public class BoardTransform : IBoardTransform
 {
+    public event Action<Vector2Int> moved, jumped;
+    public event Action destroyed;
     public Vector2Int pos { get; set; }
     public IBoard board { get; private set; }
-    private Dictionary<System.Type, IBoardComponent> components = new();
+    private Dictionary<Type, IBoardComponent> components = new();
     public BoardTransform(IBoard board, Vector2Int pos)
     {
         this.board = board;
         this.pos = pos;
         board.add(this);
     }
+    
+    public void update()
+    {
+        foreach (IBoardComponent component in components.Values)
+            component.update();
+    }
 
     public void destroy()
     {
         board.remove(this);
+        destroyed?.Invoke();
     }
 
     public void add_component(IBoardComponent component)
@@ -43,6 +63,7 @@ public class BoardTransform : IBoardTransform
             throw new System.Exception(string.Format("Component {0} already exists.", key.ToString()));
         
         components[key] = component;
+        component.board_transform = this;
     }
 
     public T get_component<T>()
@@ -62,19 +83,23 @@ public class BoardTransform : IBoardTransform
     public bool move(Vector2Int dir)
     {
         Vector2Int new_pos = pos + dir;
-        if (board.is_available_pos(new_pos))
+        if (!board.is_available_pos(new_pos))
             return false;
         
+        Vector2Int last_pos = pos;
         pos = new_pos;
+        moved?.Invoke(last_pos);
         return true;
     }
 
     public bool jump(Vector2Int target)
     {
-        if (board.is_available_pos(target))
+        if (!board.is_available_pos(target))
             return false;
             
+        Vector2Int last_pos = pos;
         pos = target;
+        jumped?.Invoke(last_pos);
         return true;
     }
 }

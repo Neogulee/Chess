@@ -35,7 +35,7 @@ public class BoardView : MonoBehaviour
                 square.transform.localPosition = get_local_pos(new Vector2Int(x, y));
                 square.transform.localScale = new Vector3(square_width, square_height);
                 int tx = x, ty = y;
-                square.GetComponent<SquareView>().on_mouse_down += () => {
+                square.GetComponent<SquareView>().mouse_down += () => {
                     on_click(new Vector2Int(tx, ty));
                 };
                 squares.Last().Add(square);
