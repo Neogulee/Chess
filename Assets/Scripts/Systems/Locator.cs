@@ -11,4 +11,5 @@ public static class Locator
     public static IEventManager event_manager = new EventManager();
     public static CardObjectFactory card_object_factory;
     public static PieceFactory piece_factory;
+    public static VFXFactory vfx_factory;
 }

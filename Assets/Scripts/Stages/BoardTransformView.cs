@@ -24,6 +24,11 @@ public class BoardTransformView : MonoBehaviour
 
     public void on_destroyed()
     {
+        Invoke("destroy", 0.01f);
+    }
+
+    public void destroy()
+    {
         Destroy(gameObject);
     }
 }

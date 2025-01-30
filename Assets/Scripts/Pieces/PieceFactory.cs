@@ -24,9 +24,9 @@ public class PieceFactory : MonoBehaviour
         board_transform_view.init(board_transform, board_view);
 
         Piece piece = new(piece_info);
+        board_transform.add_component(piece);
         PieceView piece_view = piece_object.GetComponent<PieceView>();
         piece_view.init(piece);
-        board_transform.add_component(piece);
         
         foreach (PieceEffect effect in effects)
             piece.apply_effect(effect);    

@@ -52,8 +52,8 @@ public class BoardTransform : IBoardTransform
 
     public void destroy()
     {
-        board.remove(this);
         destroyed?.Invoke();
+        board.remove(this);
     }
 
     public void add_component(IBoardComponent component)
