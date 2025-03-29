@@ -24,6 +24,13 @@ public class Board : IBoard
     
     public void update()
     {
+        transforms.Sort((a, b) => {
+            if (a.pos.y != b.pos.y)
+                return a.pos.y > b.pos.y ? -1 : 1;
+            if (a.pos.x != b.pos.x)
+                return a.pos.x < b.pos.x ? -1 : 1;
+            return 0;
+        });
         List<BoardTransform> temp = new(transforms);
         foreach (BoardTransform transform in temp)
             transform.update();
