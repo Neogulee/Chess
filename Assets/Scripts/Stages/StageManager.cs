@@ -19,6 +19,7 @@ public class StageManager : MonoBehaviour
     public void end_turn(IEventParam param)
     {
         Locator.board.update();
+        Locator.action_manager.run();
     }
 
     public void draw()

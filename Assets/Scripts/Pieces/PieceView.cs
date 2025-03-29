@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -23,6 +24,9 @@ public class PieceView : MonoBehaviour
 
     private void on_destroyed()
     {
-        Locator.vfx_factory.create(destroy_vfx);
+        Locator.action_manager.enqueue(() => {
+            Locator.vfx_factory.create(destroy_vfx);
+            return Task.CompletedTask;
+        });
     }
 }

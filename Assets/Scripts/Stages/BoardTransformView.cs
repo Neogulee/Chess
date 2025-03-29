@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 
@@ -18,13 +19,18 @@ public class BoardTransformView : MonoBehaviour
 
     public void on_moved(Vector2Int last_pos)
     {
-        Vector3 target = board_view.get_local_pos(board_transform.pos);
-        transform.DOLocalMove(target, 0.3f).SetEase(Ease.OutCubic);
+        Locator.action_manager.enqueue(async () => {
+            Vector3 target = board_view.get_local_pos(board_transform.pos);
+            await transform.DOLocalMove(target, 0.3f).SetEase(Ease.OutCubic).AsyncWaitForCompletion();
+        });
     }
 
     public void on_destroyed()
     {
-        Invoke("destroy", 0.01f);
+        Locator.action_manager.enqueue(() => {
+            Invoke("destroy", 0.01f);
+            return Task.CompletedTask;
+        });
     }
 
     public void destroy()
