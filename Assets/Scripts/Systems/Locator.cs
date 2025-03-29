@@ -9,6 +9,7 @@ public static class Locator
     public static ICardManager card_manager;
     public static Deck deck = new Deck();
     public static IEventManager event_manager = new EventManager();
+    public static IActionManager action_manager = new ActionManager();
     public static CardObjectFactory card_object_factory;
     public static PieceFactory piece_factory;
     public static VFXFactory vfx_factory;
