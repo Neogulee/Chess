@@ -5,11 +5,12 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 
-public class Enemy
+public class Enemy : Player
 {
     private List<Card> cards = new(), remains = new();
     public Enemy(EnemyInfo info)
     {
+        Locator.players[Team.BLACK] = this;
         foreach (PieceInfo piece_info in info.deck)
             cards.Add(new PieceCard(piece_info));
             
@@ -33,7 +34,7 @@ public class Enemy
         Card card = remains[0];
         remains.RemoveAt(0);
         
-        List<Vector2Int> positions = Locator.board.get_placable_pos(Locator.board.height - 1);
+        List<Vector2Int> positions = Locator.board.get_placable_pos(Team.BLACK);
         if (positions.Count == 0)
             return;
             

@@ -11,7 +11,8 @@ public interface IBoard
     public void add(BoardTransform target);
     public void remove(BoardTransform target);
     public BoardTransform get_transform(Vector2Int pos);
-    public List<Vector2Int> get_placable_pos(int y);
+    public List<Vector2Int> get_placable_pos(Team team);
+    public bool is_back_rank(Team team, int y);
     public bool is_out_of_range(Vector2Int pos);
     public bool is_available_pos(Vector2Int pos);
 }
@@ -19,7 +20,7 @@ public interface IBoard
 public class Board : IBoard
 {
     [SerializeField] public int width { get; private set; } = 3;
-    [SerializeField] public int height { get; private set; } = 5;
+    [SerializeField] public int height { get; private set; } = 6;
     private List<BoardTransform> transforms = new();
     
     public void update()
@@ -54,9 +55,10 @@ public class Board : IBoard
         return null;
     }
     
-    public List<Vector2Int> get_placable_pos(int y)
+    public List<Vector2Int> get_placable_pos(Team team)
     {
         List<Vector2Int> ret = new();
+        int y = team == Team.WHITE ? 0 : height - 1;
         for (int x = 0; x < width; x++)
         {
             Vector2Int pos = new(x, y);
@@ -64,6 +66,13 @@ public class Board : IBoard
                 ret.Add(pos);
         }
         return ret;
+    }
+    
+    public bool is_back_rank(Team team, int y)
+    {
+        if (team == Team.WHITE)
+            return y == 0;
+        return y == height - 1;
     }
 
     public bool is_out_of_range(Vector2Int pos)

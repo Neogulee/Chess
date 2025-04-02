@@ -66,9 +66,22 @@ public class Piece : IBoardComponent, IPiece
             }
 
             board_transform.move(dir);
+            if (check_goal_reached())
+                break;
         }        
     }
     
+    public bool check_goal_reached()
+    {
+        Team opponent = 1 - team;
+        if (Locator.board.is_back_rank(opponent, board_transform.pos.y)) {
+            board_transform.destroy();
+            Locator.players[opponent].take_damage(1);
+            return true;
+        }
+        return false;
+    }
+
     public void apply_effect(PieceEffect effect)
     {
         

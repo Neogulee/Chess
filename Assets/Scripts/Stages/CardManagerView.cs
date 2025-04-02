@@ -142,7 +142,7 @@ public class CardManagerView : MonoBehaviour
         Vector2Int pos = args.pos;
         if (selected_card is null
                 || board_view.board.get_transform(pos) is not null
-                || !board_view.board.get_placable_pos(0).Contains(pos)
+                || !board_view.board.get_placable_pos(Team.WHITE).Contains(pos)
                 || stage_manager.turn_on_team == Team.BLACK
                 || stage_manager.is_running)
             return;
