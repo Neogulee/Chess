@@ -25,6 +25,8 @@ public class StageManager : MonoBehaviour, IStageManager
 
     public void start_turn()
     {
+        Locator.event_manager.notify(new StartTurnEvent());
+        
         if (turn_on_team == Team.WHITE)
             Locator.card_manager.draw(1);
         Locator.enemy.update();

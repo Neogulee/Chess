@@ -15,13 +15,16 @@ public class CardManagerView : MonoBehaviour
     void Awake()
     {
         hand_bounds = GetComponent<BoxCollider2D>();
-        Locator.event_manager.register<CardDrawEvent>(on_draw);
-        Locator.event_manager.register<CardRemovedFromHandEvent>(on_card_removed_from_hand);
-        Locator.event_manager.register<CardMouseEnterEvent>(on_card_mouse_enter);
-        Locator.event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
-        Locator.event_manager.register<CardClickEvent>(on_card_click);
-        Locator.event_manager.register<SquareClickEvent>(on_square_click);
-        Locator.event_manager.register<StartTurnEvent>(on_turn_started);
+
+        IEventManager event_manager = Locator.event_manager;
+        event_manager.register<CardDrawEvent>(on_draw);
+        event_manager.register<CardRemovedFromHandEvent>(on_card_removed_from_hand);
+        event_manager.register<CardMouseEnterEvent>(on_card_mouse_enter);
+        event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
+        event_manager.register<CardClickEvent>(on_card_click);
+        event_manager.register<SquareClickEvent>(on_square_click);
+        event_manager.register<StartTurnEvent>(on_turn_started);
+        event_manager.register<EndTurnEvent>(on_turn_ended);
     }
 
     public GameObject find_card_object(Card card)
@@ -97,7 +100,7 @@ public class CardManagerView : MonoBehaviour
         CardMouseEnterEvent args = (CardMouseEnterEvent)param;
         if (selected_card is null) {
             set_card_highlight(args.card, true);
-            if (Locator.stage_manager.turn_on_team == Team.WHITE)
+            if (Locator.stage_manager.turn_on_team == Team.WHITE && !Locator.action_manager.is_running)
                 board_view.set_highlight_placable_squares(true);
         }
     }
@@ -153,5 +156,10 @@ public class CardManagerView : MonoBehaviour
             board_view.set_highlight_placable_squares(true);
         else
             board_view.set_highlight_placable_squares(false);
+    }
+
+    private void on_turn_ended(IEventParam param)
+    {
+        board_view.set_highlight_placable_squares(false);
     }
 }
