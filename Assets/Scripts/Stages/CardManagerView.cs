@@ -138,11 +138,13 @@ public class CardManagerView : MonoBehaviour
     private void on_square_click(IEventParam param)
     {
         SquareClickEvent args = (SquareClickEvent)param;
+        IStageManager stage_manager = Locator.stage_manager;
         Vector2Int pos = args.pos;
         if (selected_card is null
                 || board_view.board.get_transform(pos) is not null
                 || !board_view.board.get_placable_pos(0).Contains(pos)
-                || Locator.stage_manager.turn_on_team == Team.BLACK)
+                || stage_manager.turn_on_team == Team.BLACK
+                || stage_manager.is_running)
             return;
 
         Destroy(find_card_object(selected_card));
