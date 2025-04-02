@@ -63,7 +63,7 @@ public class BoardView : MonoBehaviour
 
     public void set_highlight_placable_squares(bool enabled)
     {
-        foreach (Vector2Int pos in board.get_placable_pos())
+        foreach (Vector2Int pos in board.get_placable_pos(0))
             set_highlight(pos, enabled);
     }
 

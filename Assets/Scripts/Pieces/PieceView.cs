@@ -18,7 +18,7 @@ public class PieceView : MonoBehaviour
     public void init(Piece piece)
     {
         this.piece = piece;
-        sprite_renderer.sprite = piece.info.white_sprite;
+        sprite_renderer.sprite = piece.team == Team.WHITE ? piece.info.white_sprite : piece.info.black_sprite;
         piece.board_transform.destroyed += on_destroyed;
     }
 

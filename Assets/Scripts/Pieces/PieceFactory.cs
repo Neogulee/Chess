@@ -13,7 +13,7 @@ public class PieceFactory : MonoBehaviour
         Locator.piece_factory = this;
     }
 
-    public void create(PieceInfo piece_info, Vector2Int pos, List<PieceEffect> effects)
+    public void create(PieceInfo piece_info, Vector2Int pos, Team team, List<PieceEffect> effects)
     {
         GameObject piece_object = Instantiate(prefab, board_view.transform);
         piece_object.transform.localPosition = board_view.get_local_pos(pos);
@@ -23,7 +23,7 @@ public class PieceFactory : MonoBehaviour
         BoardTransformView board_transform_view = piece_object.GetComponent<BoardTransformView>();
         board_transform_view.init(board_transform, board_view);
 
-        Piece piece = new(piece_info);
+        Piece piece = new(piece_info, team);
         board_transform.add_component(piece);
         PieceView piece_view = piece_object.GetComponent<PieceView>();
         piece_view.init(piece);

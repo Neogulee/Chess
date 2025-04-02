@@ -2,29 +2,40 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class StageManager : MonoBehaviour
+public interface IStageManager
 {
+    public Team turn_on_team { get; }
+}
+
+public class StageManager : MonoBehaviour, IStageManager
+{
+    public Team turn_on_team { get; private set; } = Team.WHITE;
     void Awake()
     {
         Invoke("init", 0.02f);
         Locator.event_manager.register<EndTurnEvent>(end_turn);
+        Locator.stage_manager = this;
     }
     
     public void init()
     {
         Locator.card_manager.init_deck(Locator.deck);
-        draw();
+        Locator.card_manager.draw(5);
     }
 
-    public void end_turn(IEventParam param)
+    public void start_turn()
+    {
+        if (turn_on_team == Team.WHITE)
+            Locator.card_manager.draw(1);
+        Locator.enemy.update();
+    }
+
+    public async void end_turn(IEventParam param)
     {
         Locator.board.update();
-        Locator.action_manager.run();
-    }
+        await Locator.action_manager.run();
+        turn_on_team = (Team)((int)turn_on_team ^ 1);
 
-    public void draw()
-    {
-        Locator.card_manager.draw(1);
-        Invoke("draw", 0.5f);
+        start_turn();
     }
 }

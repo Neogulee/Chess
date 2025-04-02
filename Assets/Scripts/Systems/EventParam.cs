@@ -44,4 +44,5 @@ public class SquareClickEvent : IEventParam
     public SquareClickEvent(Vector2Int pos) { this.pos = pos; }
 }
 
+public class StartTurnEvent : IEventParam { }
 public class EndTurnEvent : IEventParam { }

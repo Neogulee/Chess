@@ -21,6 +21,7 @@ public class CardManagerView : MonoBehaviour
         Locator.event_manager.register<CardMouseExitEvent>(on_card_mouse_exit);
         Locator.event_manager.register<CardClickEvent>(on_card_click);
         Locator.event_manager.register<SquareClickEvent>(on_square_click);
+        Locator.event_manager.register<StartTurnEvent>(on_turn_started);
     }
 
     public GameObject find_card_object(Card card)
@@ -96,7 +97,8 @@ public class CardManagerView : MonoBehaviour
         CardMouseEnterEvent args = (CardMouseEnterEvent)param;
         if (selected_card is null) {
             set_card_highlight(args.card, true);
-            board_view.set_highlight_placable_squares(true);
+            if (Locator.stage_manager.turn_on_team == Team.WHITE)
+                board_view.set_highlight_placable_squares(true);
         }
     }
     
@@ -104,7 +106,7 @@ public class CardManagerView : MonoBehaviour
     {
         CardMouseExitEvent args = (CardMouseExitEvent)param;
         Card card = args.card;
-        if (selected_card == null) {
+        if (selected_card is null) {
             set_card_highlight(card, false);
             board_view.set_highlight_placable_squares(false);
         }
@@ -116,7 +118,8 @@ public class CardManagerView : MonoBehaviour
         Card card = args.card;
         if (card == selected_card) {
             set_card_highlight(card, false);
-            board_view.set_highlight_placable_squares(true);
+            if (Locator.stage_manager.turn_on_team == Team.WHITE)
+                board_view.set_highlight_placable_squares(true);
             selected_card = null;
         }
         else {
@@ -133,13 +136,22 @@ public class CardManagerView : MonoBehaviour
         Vector2Int pos = args.pos;
         if (selected_card is null
                 || board_view.board.get_transform(pos) is not null
-                || !board_view.board.get_placable_pos().Contains(pos))
+                || !board_view.board.get_placable_pos(0).Contains(pos)
+                || Locator.stage_manager.turn_on_team == Team.BLACK)
             return;
 
         Destroy(find_card_object(selected_card));
         card_manager.remove_from_hand(selected_card);
         board_view.set_highlight_placable_squares(false);
-        Locator.piece_factory.create(((PieceCard)selected_card).piece_info, pos, new List<PieceEffect>());
+        Locator.piece_factory.create(((PieceCard)selected_card).piece_info, pos, Team.WHITE, new List<PieceEffect>());
         selected_card = null;
+    }
+
+    private void on_turn_started(IEventParam param)
+    {
+        if (Locator.stage_manager.turn_on_team == Team.WHITE && selected_card is not null)
+            board_view.set_highlight_placable_squares(true);
+        else
+            board_view.set_highlight_placable_squares(false);
     }
 }

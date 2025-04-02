@@ -11,14 +11,22 @@ public interface IPiece
 }
 
 
+public enum Team
+{
+    WHITE = 0,
+    BLACK = 1
+}
+
 public class Piece : IBoardComponent, IPiece
 {
     public PieceInfo info { get; private set; }
     public bool is_flipped { get; private set; } = false;
     public BoardTransform board_transform { get; set; }
-    public Piece(PieceInfo info)
+    public Team team { get; private set; }
+    public Piece(PieceInfo info, Team team)
     {
         this.info = info;
+        this.team = team;
     }
 
     public void update()
@@ -34,9 +42,14 @@ public class Piece : IBoardComponent, IPiece
 
     public void move()
     {
+        if (Locator.stage_manager.turn_on_team != team)
+            return;
+
         foreach (Vector2Int d in info.moves)
         {
             Vector2Int dir = d;
+            dir.y = team == Team.WHITE ? dir.y : -dir.y;
+            
             if (is_flipped)
                 dir.x *= -1;
 

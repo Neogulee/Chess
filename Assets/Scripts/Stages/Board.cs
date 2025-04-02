@@ -11,7 +11,7 @@ public interface IBoard
     public void add(BoardTransform target);
     public void remove(BoardTransform target);
     public BoardTransform get_transform(Vector2Int pos);
-    public List<Vector2Int> get_placable_pos();
+    public List<Vector2Int> get_placable_pos(int y);
     public bool is_out_of_range(Vector2Int pos);
     public bool is_available_pos(Vector2Int pos);
 }
@@ -26,7 +26,7 @@ public class Board : IBoard
     {
         transforms.Sort((a, b) => {
             if (a.pos.y != b.pos.y)
-                return a.pos.y > b.pos.y ? -1 : 1;
+                return (a.pos.y < b.pos.y ^ Locator.stage_manager.turn_on_team == Team.WHITE) ? -1 : 1;
             if (a.pos.x != b.pos.x)
                 return a.pos.x < b.pos.x ? -1 : 1;
             return 0;
@@ -54,13 +54,16 @@ public class Board : IBoard
         return null;
     }
     
-    public List<Vector2Int> get_placable_pos()
+    public List<Vector2Int> get_placable_pos(int y)
     {
-        return new List<Vector2Int>() {
-            new Vector2Int(0, 0),
-            new Vector2Int(1, 0),
-            new Vector2Int(2, 0)
-        };
+        List<Vector2Int> ret = new();
+        for (int x = 0; x < width; x++)
+        {
+            Vector2Int pos = new(x, y);
+            if (is_available_pos(pos))
+                ret.Add(pos);
+        }
+        return ret;
     }
 
     public bool is_out_of_range(Vector2Int pos)
