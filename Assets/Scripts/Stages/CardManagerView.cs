@@ -98,9 +98,11 @@ public class CardManagerView : MonoBehaviour
     private void on_card_mouse_enter(IEventParam param)
     {
         CardMouseEnterEvent args = (CardMouseEnterEvent)param;
+        IStageManager stage_manager = Locator.stage_manager;
+
         if (selected_card is null) {
             set_card_highlight(args.card, true);
-            if (Locator.stage_manager.turn_on_team == Team.WHITE && !Locator.action_manager.is_running)
+            if (stage_manager.turn_on_team == Team.WHITE && !stage_manager.is_running)
                 board_view.set_highlight_placable_squares(true);
         }
     }
