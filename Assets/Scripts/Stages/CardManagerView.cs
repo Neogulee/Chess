@@ -150,7 +150,8 @@ public class CardManagerView : MonoBehaviour
         Destroy(find_card_object(selected_card));
         card_manager.remove_from_hand(selected_card);
         board_view.set_highlight_placable_squares(false);
-        Locator.piece_factory.create(((PieceCard)selected_card).piece_info, pos, Team.WHITE, new List<PieceEffect>());
+        PieceCard piece_card = (PieceCard)selected_card;
+        Locator.piece_factory.create(piece_card.piece_info, pos, Team.WHITE, piece_card.piece_effects);
         selected_card = null;
     }
 

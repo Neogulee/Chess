@@ -13,7 +13,7 @@ public class PieceFactory : MonoBehaviour
         Locator.piece_factory = this;
     }
 
-    public void create(PieceInfo piece_info, Vector2Int pos, Team team, List<PieceEffect> effects)
+    public void create(PieceInfo piece_info, Vector2Int pos, Team team, List<IPieceEffect> effects)
     {
         GameObject piece_object = Instantiate(prefab, board_view.transform);
         piece_object.transform.localPosition = board_view.get_local_pos(pos);
@@ -29,6 +29,6 @@ public class PieceFactory : MonoBehaviour
         piece_view.init(piece);
         
         foreach (PieceEffect effect in effects)
-            piece.apply_effect(effect);    
+            effect.apply_effect(piece);    
     }
 }

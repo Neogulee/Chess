@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 153436989}
   - component: {fileID: 153436990}
   m_Layer: 0
-  m_Name: ObejctFactory
+  m_Name: Obejct Factory
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -816,18 +816,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deck:
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-  - {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
   - {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-  - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
   - {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
-  - {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
   - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
 --- !u!4 &521953913
 Transform:
   m_ObjectHideFlags: 0
@@ -983,7 +978,7 @@ GameObject:
   - component: {fileID: 1094347758}
   - component: {fileID: 1094347757}
   m_Layer: 0
-  m_Name: WhiteHP
+  m_Name: White HP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1121,7 +1116,7 @@ GameObject:
   - component: {fileID: 1501195710}
   - component: {fileID: 1501195709}
   m_Layer: 0
-  m_Name: BlackHP
+  m_Name: Black HP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1285,7 +1280,7 @@ Transform:
   m_GameObject: {fileID: 2064288154}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.99, y: -1.45, z: 0}
+  m_LocalPosition: {x: 6.05, y: -3.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

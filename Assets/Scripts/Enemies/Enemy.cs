@@ -39,7 +39,7 @@ public class Enemy : Player
             return;
             
         Vector2Int pos = positions[Random.Range(0, positions.Count - 1)];
-        Locator.piece_factory.create(((PieceCard)card).piece_info, pos, Team.BLACK, new List<PieceEffect>());
+        Locator.piece_factory.create(((PieceCard)card).piece_info, pos, Team.BLACK, new List<IPieceEffect>());
 
         Locator.event_manager.notify(new EndTurnEvent());
     }

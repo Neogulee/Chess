@@ -13,6 +13,6 @@ public class GameSetup : MonoBehaviour
     public void init()
     {
         foreach (PieceInfo info in deck)
-            Locator.deck.add_card(new PieceCard(info));
+            Locator.deck.add_card(new PieceCard(info, new List<IPieceEffect>() { new ShieldEffect() }));
     }
 }
