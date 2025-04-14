@@ -6,14 +6,19 @@ using Utils;
 
 public interface IPiece
 {
-    public bool is_destroyed { get; }
     public PieceInfo info { get; }
+    public Team team { get; }
+    
+    public bool is_destroyed { get; }
     public bool is_flipped { get; }
+
     public bool take_damage(IPiece attacker);
     public void move();
     public void apply_effect(IPieceEffect effect);
-    public event Action on_destroyed;
+
+    public event Action on_destroyed, on_reached;
     public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; }
+    public List<Func<bool, bool>> on_before_moved { get; }
 }
 
 
@@ -25,14 +30,17 @@ public enum Team
 
 public class Piece : IBoardComponent, IPiece
 {
-    public bool is_destroyed { get; private set; } = false;
-    public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; } = new();
-    public event Action on_destroyed;
-
     public PieceInfo info { get; private set; }
-    public bool is_flipped { get; private set; } = false;
     public BoardTransform board_transform { get; set; }
     public Team team { get; private set; }
+
+    public bool is_destroyed { get; private set; } = false;
+    public bool is_flipped { get; private set; } = false;
+
+    public event Action on_destroyed, on_reached;
+    public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; } = new();
+    public List<Func<bool, bool>> on_before_moved { get; } = new();
+
     public Piece(PieceInfo info, Team team)
     {
         this.info = info;
@@ -66,6 +74,13 @@ public class Piece : IBoardComponent, IPiece
         if (Locator.stage_manager.turn_on_team != team)
             return;
 
+        bool will_move = true;
+        foreach (var callback in on_before_moved)
+            will_move = callback(will_move);
+            
+        if (!will_move)
+            return;
+
         foreach (Vector2Int d in info.moves)
         {
             Vector2Int dir = d;
@@ -83,10 +98,12 @@ public class Piece : IBoardComponent, IPiece
             if (target != null) {
                 if (target.get_component<Piece>().take_damage(this))
                     board_transform.move(dir);
-                break;
+                else
+                    break;
             }
+            else
+                board_transform.move(dir);
 
-            board_transform.move(dir);
             if (check_goal_reached())
                 break;
         }        
@@ -96,8 +113,10 @@ public class Piece : IBoardComponent, IPiece
     {
         Team opponent = 1 - team;
         if (Locator.board.is_back_rank(opponent, board_transform.pos.y)) {
-            board_transform.destroy();
+            is_destroyed = true;
             Locator.players[opponent].take_damage(1);
+            on_reached?.Invoke();
+            board_transform.destroy();
             return true;
         }
         return false;
