@@ -13,6 +13,7 @@ public abstract class PieceEffect : IPieceEffect
     public virtual void apply_effect(IPiece piece)
     {
         this.piece = piece;
+        piece.add_effect(this);
     }
     public abstract void remove_effect();
 }

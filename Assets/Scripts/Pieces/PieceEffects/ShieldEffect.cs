@@ -6,6 +6,7 @@ public class ShieldEffect : PieceEffect
     private bool shield = true;
     public override void apply_effect(IPiece piece)
     {
+        base.apply_effect(piece);
         piece.on_before_damage.Add(on_before_damage);
     }
 

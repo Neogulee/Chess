@@ -8,15 +8,16 @@ public interface IPiece
 {
     public PieceInfo info { get; }
     public Team team { get; }
+    public List<IPieceEffect> effects { get; }
     
     public bool is_destroyed { get; }
     public bool is_flipped { get; }
 
     public bool take_damage(IPiece attacker);
     public void move();
-    public void apply_effect(IPieceEffect effect);
+    public void add_effect(IPieceEffect effect);
 
-    public event Action on_destroyed, on_reached;
+    public event Action on_destroyed, on_reached, on_effect_updated;
     public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; }
     public List<Func<bool, bool>> on_before_moved { get; }
 }
@@ -33,11 +34,12 @@ public class Piece : IBoardComponent, IPiece
     public PieceInfo info { get; private set; }
     public BoardTransform board_transform { get; set; }
     public Team team { get; private set; }
+    public List<IPieceEffect> effects { get; private set; } = new();
 
     public bool is_destroyed { get; private set; } = false;
     public bool is_flipped { get; private set; } = false;
 
-    public event Action on_destroyed, on_reached;
+    public event Action on_destroyed, on_reached, on_effect_updated;
     public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; } = new();
     public List<Func<bool, bool>> on_before_moved { get; } = new();
 
@@ -77,7 +79,7 @@ public class Piece : IBoardComponent, IPiece
         bool will_move = true;
         foreach (var callback in on_before_moved)
             will_move = callback(will_move);
-            
+
         if (!will_move)
             return;
 
@@ -122,8 +124,9 @@ public class Piece : IBoardComponent, IPiece
         return false;
     }
 
-    public void apply_effect(IPieceEffect effect)
+    public void add_effect(IPieceEffect effect)
     {
-        
+        effects.Add(effect);
+        on_effect_updated?.Invoke();
     }
 }

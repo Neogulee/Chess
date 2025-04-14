@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -9,10 +10,12 @@ public class PieceView : MonoBehaviour
     private VisualEffect destroy_vfx = null;
     private Piece piece = null;
     private SpriteRenderer sprite_renderer = null;
+    private TextMeshPro effect_icons;
 
     void Awake()
     {
         sprite_renderer = GetComponent<SpriteRenderer>();
+        effect_icons = transform.Find("Effects").GetComponent<TextMeshPro>();
     }
 
     public void init(Piece piece)
@@ -20,6 +23,12 @@ public class PieceView : MonoBehaviour
         this.piece = piece;
         sprite_renderer.sprite = piece.team == Team.WHITE ? piece.info.white_sprite : piece.info.black_sprite;
         piece.board_transform.destroyed += on_destroyed;
+        piece.on_effect_updated += on_effect_updated;
+    }
+
+    private void on_effect_updated()
+    {
+        effect_icons.text = Locator.piece_effect_icon_manager.get_icon_string(piece.effects);
     }
 
     private void on_destroyed()

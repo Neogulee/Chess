@@ -16,4 +16,5 @@ public static class Locator
     public static VFXFactory vfx_factory;
     public static Enemy enemy;
     public static Dictionary<Team, IPlayer> players = new() {{ Team.WHITE, new Player() }, { Team.BLACK, null }};
+    public static IPieceEffectIconManager piece_effect_icon_manager;
 }
