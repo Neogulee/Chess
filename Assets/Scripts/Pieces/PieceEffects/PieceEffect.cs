@@ -5,7 +5,9 @@ using UnityEngine;
 public interface IPieceEffect
 {
     public void remove_effect();
+    public IPieceEffect clone();
 }
+
 
 public abstract class PieceEffect : IPieceEffect
 {
@@ -16,4 +18,10 @@ public abstract class PieceEffect : IPieceEffect
         piece.add_effect(this);
     }
     public abstract void remove_effect();
+    public IPieceEffect clone()
+    {
+        var new_effect = (PieceEffect)MemberwiseClone();
+        new_effect.piece = null;
+        return new_effect;
+    }
 }

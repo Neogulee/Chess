@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
@@ -6,7 +7,7 @@ using UnityEngine;
 
 public class PieceCard : Card
 {
-    public event System.Action on_effects_updated;
+    public event Action on_effects_updated;
     public PieceInfo piece_info;
     public List<IPieceEffect> piece_effects { get; } = new();
     
@@ -14,11 +15,16 @@ public class PieceCard : Card
     {
         this.piece_info = piece_info;
     }
-    
+
     public PieceCard(PieceInfo piece_info, List<IPieceEffect> piece_effects)
     {
         this.piece_info = piece_info;
-        this.piece_effects = new(piece_effects);
+        this.piece_effects = piece_effects.Select(x => x.clone()).ToList();
+    }
+
+    public override Card clone()
+    {
+        return new PieceCard(piece_info, piece_effects);
     }
 
     public void add_effect(IPieceEffect effect)

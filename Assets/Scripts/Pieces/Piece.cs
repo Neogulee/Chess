@@ -73,7 +73,7 @@ public class Piece : IBoardComponent, IPiece
 
     public void move()
     {
-        if (Locator.stage_manager.turn_on_team != team)
+        if (Locator.stage_manager.turn_on_team != team || is_destroyed)
             return;
 
         bool will_move = true;
@@ -106,7 +106,7 @@ public class Piece : IBoardComponent, IPiece
             else
                 board_transform.move(dir);
 
-            if (check_goal_reached())
+            if (is_destroyed || check_goal_reached())
                 break;
         }        
     }

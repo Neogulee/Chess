@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 
 
-public class Card
+public abstract class Card
 {
-    
+    public abstract Card clone();
 }
