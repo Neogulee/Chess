@@ -25,6 +25,11 @@ public class HPView : MonoBehaviour
         update_icon();
     }
 
+    void OnDestroy()
+    {
+        player.on_hp_depleted -= update_hp;
+    }
+
     private void update_icon()
     {
         float left = collider.bounds.min.x;

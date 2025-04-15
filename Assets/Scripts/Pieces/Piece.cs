@@ -100,8 +100,8 @@ public class Piece : IBoardComponent, IPiece
             if (target != null) {
                 if (target.get_component<Piece>().take_damage(this))
                     board_transform.move(dir);
-                else
-                    break;
+                check_goal_reached();
+                break;
             }
             else
                 board_transform.move(dir);

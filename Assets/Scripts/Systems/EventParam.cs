@@ -46,3 +46,4 @@ public class SquareClickEvent : IEventParam
 
 public class StartTurnEvent : IEventParam { }
 public class EndTurnEvent : IEventParam { }
+public class LoadSceneEvent : IEventParam { }

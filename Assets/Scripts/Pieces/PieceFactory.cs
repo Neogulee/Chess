@@ -8,9 +8,15 @@ public class PieceFactory : MonoBehaviour
     private GameObject prefab = null;
     [SerializeField]
     private BoardView board_view = null;
+    
     void Awake()
     {
         Locator.piece_factory = this;
+    }
+
+    void OnDestroy()
+    {
+        Locator.piece_factory = null;
     }
 
     public void create(PieceInfo piece_info, Vector2Int pos, Team team, List<IPieceEffect> effects)

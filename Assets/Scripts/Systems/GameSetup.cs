@@ -3,13 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-[Serializable]
-public class CardData
-{
-    public PieceInfo info;
-    public List<string> effects;
-}
-
 public class GameSetup : MonoBehaviour
 {
     [SerializeField]
@@ -21,16 +14,8 @@ public class GameSetup : MonoBehaviour
 
     public void init()
     {
+        CardFactory card_factory = Locator.card_factory;
         foreach (CardData data in deck)
-        {
-            List<IPieceEffect> effects = new();
-            foreach (var effect_name in data.effects)
-            {
-                Type type = Type.GetType(effect_name + "Effect");
-                if (type is not null && typeof(IPieceEffect).IsAssignableFrom(type))
-                    effects.Add((IPieceEffect)Activator.CreateInstance(type));
-            }
-            Locator.deck.add_card(new PieceCard(data.info, effects));
-        }
+            Locator.deck.add_card(card_factory.create(data));
     }
 }

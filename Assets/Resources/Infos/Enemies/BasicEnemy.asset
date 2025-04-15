@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: BasicEnemy
   m_EditorClassIdentifier: 
   deck:
-  - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-  - {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-  - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects: []
+  - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+    effects: []
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects: []

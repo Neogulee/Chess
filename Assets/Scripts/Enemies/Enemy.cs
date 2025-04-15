@@ -10,11 +10,18 @@ public class Enemy : Player
     private List<Card> cards = new(), remains = new();
     public Enemy(EnemyInfo info)
     {
+        Locator.enemy = this;
         Locator.players[Team.BLACK] = this;
-        foreach (PieceInfo piece_info in info.deck)
-            cards.Add(new PieceCard(piece_info));
+        foreach (CardData data in info.deck)
+            cards.Add(Locator.card_factory.create(data));
             
         init_cards();
+    }
+
+    ~Enemy()
+    {
+        Locator.enemy = null;
+        Locator.players[Team.BLACK] = null;
     }
 
     public void init_cards()
@@ -39,7 +46,8 @@ public class Enemy : Player
             return;
             
         Vector2Int pos = positions[Random.Range(0, positions.Count - 1)];
-        Locator.piece_factory.create(((PieceCard)card).piece_info, pos, Team.BLACK, new List<IPieceEffect>());
+        PieceCard piece_card = (PieceCard)card;
+        Locator.piece_factory.create(piece_card.piece_info, pos, Team.BLACK, piece_card.piece_effects);
 
         Locator.event_manager.notify(new EndTurnEvent());
     }

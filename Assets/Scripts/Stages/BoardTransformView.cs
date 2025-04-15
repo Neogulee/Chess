@@ -17,6 +17,13 @@ public class BoardTransformView : MonoBehaviour
         board_transform.destroyed += on_destroyed;
     }
 
+    void OnDestroy()
+    {
+        board_transform.moved -= on_moved;
+        board_transform.jumped -= on_moved;
+        board_transform.destroyed -= on_destroyed;
+    }
+
     public void on_moved(Vector2Int last_pos)
     {
         Locator.action_manager.enqueue(async () => {
