@@ -14,7 +14,8 @@ public interface IBoardTransform
     public void destroy();
     public BoardTransform check_dir(Vector2Int dir);
     public bool move(Vector2Int dir);
-    public bool jump(Vector2Int target); 
+    public bool move_to(Vector2Int pos);
+    public bool jump(Vector2Int pos); 
 }
 
 
@@ -82,23 +83,27 @@ public class BoardTransform : IBoardTransform
 
     public bool move(Vector2Int dir)
     {
-        Vector2Int new_pos = pos + dir;
-        if (!board.is_available_pos(new_pos))
+        return move_to(pos + dir);
+    }
+
+    public bool move_to(Vector2Int pos)
+    {
+        if (!board.is_available_pos(pos))
             return false;
         
-        Vector2Int last_pos = pos;
-        pos = new_pos;
+        Vector2Int last_pos = this.pos;
+        this.pos = pos;
         moved?.Invoke(last_pos);
         return true;
     }
 
-    public bool jump(Vector2Int target)
+    public bool jump(Vector2Int pos)
     {
-        if (!board.is_available_pos(target))
+        if (!board.is_available_pos(pos))
             return false;
-            
-        Vector2Int last_pos = pos;
-        pos = target;
+
+        Vector2Int last_pos = this.pos;
+        this.pos = pos;
         jumped?.Invoke(last_pos);
         return true;
     }

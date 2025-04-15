@@ -27,7 +27,7 @@ public class HPView : MonoBehaviour
 
     void OnDestroy()
     {
-        player.on_hp_depleted -= update_hp;
+        player.on_hp_changed -= update_hp;
     }
 
     private void update_icon()
@@ -39,6 +39,8 @@ public class HPView : MonoBehaviour
             Vector2 pos = new Vector2(left + (right - left) / player.max_hp * i, transform.position.y);
             icons.Add(Instantiate(icon_prefab, pos, Quaternion.identity, transform));
         }
+
+        update_hp();
     }
 
     private void update_hp()

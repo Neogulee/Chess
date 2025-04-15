@@ -91,7 +91,11 @@ public class Piece : IBoardComponent, IPiece
             if (is_flipped)
                 dir.x *= -1;
 
-            if (board_transform.board.is_out_of_range(board_transform.pos + dir)) {
+            IBoard board = board_transform.board;
+            Vector2Int next_pos = board_transform.pos + dir;
+            
+            dir.y = Mathf.Clamp(next_pos.y, 0, board.height - 1) - board_transform.pos.y;
+            if (board.is_out_of_range(next_pos, Axis.X)) {
                 is_flipped ^= true;
                 dir.x *= -1;
             }
@@ -110,7 +114,7 @@ public class Piece : IBoardComponent, IPiece
                 break;
         }        
     }
-    
+
     public bool check_goal_reached()
     {
         Team opponent = 1 - team;

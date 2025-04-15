@@ -24,7 +24,12 @@ public class BoardTransformView : MonoBehaviour
         board_transform.destroyed -= on_destroyed;
     }
 
-    public void on_moved(Vector2Int last_pos)
+    public void destroy()
+    {
+        Destroy(gameObject);
+    }
+
+    private void on_moved(Vector2Int last_pos)
     {
         Locator.action_manager.enqueue(async () => {
             Vector3 target = board_view.get_local_pos(board_transform.pos);
@@ -32,16 +37,11 @@ public class BoardTransformView : MonoBehaviour
         });
     }
 
-    public void on_destroyed()
+    private void on_destroyed()
     {
         Locator.action_manager.enqueue(() => {
             Invoke("destroy", 0.01f);
             return Task.CompletedTask;
         });
-    }
-
-    public void destroy()
-    {
-        Destroy(gameObject);
     }
 }

@@ -1,6 +1,16 @@
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+
+
+[Flags]
+public enum Axis
+{
+    X = 1,
+    Y = 2,
+    XY = X | Y
+}
 
 
 public interface IBoard
@@ -13,9 +23,10 @@ public interface IBoard
     public BoardTransform get_transform(Vector2Int pos);
     public List<Vector2Int> get_placable_pos(Team team);
     public bool is_back_rank(Team team, int y);
-    public bool is_out_of_range(Vector2Int pos);
+    public bool is_out_of_range(Vector2Int pos, Axis axis=Axis.XY);
     public bool is_available_pos(Vector2Int pos);
 }
+
 
 public class Board : IBoard
 {
@@ -75,9 +86,14 @@ public class Board : IBoard
         return y == height - 1;
     }
 
-    public bool is_out_of_range(Vector2Int pos)
+    public bool is_out_of_range(Vector2Int pos, Axis axis=Axis.XY)
     {
-        return pos.x < 0 || pos.y < 0 || pos.x >= width || pos.y >= height;
+        bool ret = false;
+        if (axis.HasFlag(Axis.X))
+            ret |= pos.x < 0 || pos.x >= width;
+        if (axis.HasFlag(Axis.Y))
+            ret |= pos.y < 0 || pos.y >= height;
+        return ret;
     }
     
     public bool is_available_pos(Vector2Int pos)
