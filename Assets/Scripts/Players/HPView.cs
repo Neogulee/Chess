@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 
@@ -20,14 +21,14 @@ public class HPView : MonoBehaviour
     private void init()
     {
         player = Locator.players[team];
-        player.on_hp_changed += update_hp;
+        player.on_hp_changed += on_hp_changed;
         collider = GetComponent<BoxCollider2D>();
         update_icon();
     }
 
     void OnDestroy()
     {
-        player.on_hp_changed -= update_hp;
+        player.on_hp_changed -= on_hp_changed;
     }
 
     private void update_icon()
@@ -40,12 +41,21 @@ public class HPView : MonoBehaviour
             icons.Add(Instantiate(icon_prefab, pos, Quaternion.identity, transform));
         }
 
-        update_hp();
+        update_hp(player.hp);
     }
 
-    private void update_hp()
+    private void on_hp_changed()
+    {
+        int hp = player.hp;
+        Locator.action_manager.enqueue(
+            () => update_hp(hp)
+        );
+    }
+
+    private Task update_hp(int hp)
     {
         for (int i = 0; i < icons.Count; i++)
-            icons[i].transform.Find("Fill").GetComponent<SpriteRenderer>().enabled = i < player.hp;
+            icons[i].transform.Find("Fill").GetComponent<SpriteRenderer>().enabled = i < hp;
+        return Task.CompletedTask;
     }
 }

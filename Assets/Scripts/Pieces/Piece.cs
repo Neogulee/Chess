@@ -102,9 +102,11 @@ public class Piece : IBoardComponent, IPiece
                 
             BoardTransform target = board_transform.check_dir(dir);
             if (target != null) {
-                if (target.get_component<Piece>().take_damage(this))
+                IPiece target_piece = target.get_component<Piece>();
+                if (target_piece.team != team && target_piece.take_damage(this)) {
                     board_transform.move(dir);
-                check_goal_reached();
+                    check_goal_reached();
+                }
                 break;
             }
             else

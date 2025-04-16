@@ -9,15 +9,19 @@ public interface IPieceEffect
 }
 
 
+[Serializable]
 public abstract class PieceEffect : IPieceEffect
 {
     protected IPiece piece;
+
     public virtual void apply_effect(IPiece piece)
     {
         this.piece = piece;
         piece.add_effect(this);
     }
+
     public abstract void remove_effect();
+
     public IPieceEffect clone()
     {
         var new_effect = (PieceEffect)MemberwiseClone();

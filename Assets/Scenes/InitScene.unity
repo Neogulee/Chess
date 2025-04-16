@@ -211,14 +211,25 @@ MonoBehaviour:
   deck:
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects:
-    - Shield
-    - Bomb
+    - rid: 6373417380572562221
+    - rid: 6373417380572562219
   - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
     effects: []
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
     effects: []
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6373417380572562219
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+      data:
+        <value>k__BackingField: 3
+    - rid: 6373417380572562221
+      type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
+      data:
+        <value>k__BackingField: 3
 --- !u!1 &1235572934
 GameObject:
   m_ObjectHideFlags: 0

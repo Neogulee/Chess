@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 
+[InitializeOnLoad]
 public static class Locator
 {
     public static IPlayer player;
@@ -12,7 +14,9 @@ public static class Locator
     public static IActionManager action_manager = new ActionManager();
     public static IStageManager stage_manager;
     public static ILevelManager level_manager;
-    public static CardFactory card_factory = new CardFactory();
+    public static PieceEffectPool piece_effect_pool = new();
+    public static PieceEffectFactory piece_effect_factory = new();
+    public static CardFactory card_factory = new();
     public static CardObjectFactory card_object_factory;
     public static PieceFactory piece_factory;
     public static VFXFactory vfx_factory;

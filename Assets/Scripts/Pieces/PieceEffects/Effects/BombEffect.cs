@@ -4,6 +4,7 @@ using UnityEngine;
 public class BombEffect : PieceEffect
 {
     private IPiece attacker = null;
+
     public override void apply_effect(IPiece piece)
     {
         base.apply_effect(piece);

@@ -10,7 +10,7 @@ public interface IBoardTransform
     public IBoard board { get; }
     public void update();
     public void add_component(IBoardComponent component);
-    public T get_component<T>();
+    public T get_component<T>() where T : IBoardComponent;
     public void destroy();
     public BoardTransform check_dir(Vector2Int dir);
     public bool move(Vector2Int dir);
@@ -67,7 +67,7 @@ public class BoardTransform : IBoardTransform
         component.board_transform = this;
     }
 
-    public T get_component<T>()
+    public T get_component<T>() where T : IBoardComponent
     {
         System.Type key = typeof(T);
         if (components.ContainsKey(key))

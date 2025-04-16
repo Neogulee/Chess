@@ -22,6 +22,7 @@ public interface IBoard
     public void remove(BoardTransform target);
     public BoardTransform get_transform(Vector2Int pos);
     public List<Vector2Int> get_placable_pos(Team team);
+    public int get_back_rank(Team team);
     public bool is_back_rank(Team team, int y);
     public bool is_out_of_range(Vector2Int pos, Axis axis=Axis.XY);
     public bool is_available_pos(Vector2Int pos);
@@ -69,7 +70,7 @@ public class Board : IBoard
     public List<Vector2Int> get_placable_pos(Team team)
     {
         List<Vector2Int> ret = new();
-        int y = team == Team.WHITE ? 0 : height - 1;
+        int y = get_back_rank(team);
         for (int x = 0; x < width; x++)
         {
             Vector2Int pos = new(x, y);
@@ -79,11 +80,14 @@ public class Board : IBoard
         return ret;
     }
     
+    public int get_back_rank(Team team)
+    {
+        return team == Team.WHITE ? 0 : height - 1;
+    }
+
     public bool is_back_rank(Team team, int y)
     {
-        if (team == Team.WHITE)
-            return y == 0;
-        return y == height - 1;
+        return y == get_back_rank(team);
     }
 
     public bool is_out_of_range(Vector2Int pos, Axis axis=Axis.XY)
