@@ -14,7 +14,7 @@ public class GameSetup : MonoBehaviour
 
     public void init()
     {
-        CardFactory card_factory = Locator.card_factory;
+        CardFactory card_factory = FactoryLocator.card_factory;
         foreach (CardData data in deck)
             Locator.deck.add_card(card_factory.create(data));
     }

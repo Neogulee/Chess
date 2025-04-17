@@ -8,7 +8,7 @@ public class CardObjectFactory : MonoBehaviour
     private GameObject piece_card_prefab;
     void Awake()
     {
-        Locator.card_object_factory = this;
+        FactoryLocator.card_object_factory = this;
     }
 
     public GameObject create(Card card)

@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 248c3d10c50434a43a7374226c4a28b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initial_scene: 0
+  initial_scene: 1
 --- !u!4 &337715400
 Transform:
   m_ObjectHideFlags: 0
@@ -224,12 +224,10 @@ MonoBehaviour:
     RefIds:
     - rid: 6373417380572562219
       type: {class: BombEffect, ns: , asm: Assembly-CSharp}
-      data:
-        <value>k__BackingField: 3
+      data: 
     - rid: 6373417380572562221
       type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
-      data:
-        <value>k__BackingField: 3
+      data: 
 --- !u!1 &1235572934
 GameObject:
   m_ObjectHideFlags: 0

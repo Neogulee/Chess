@@ -79,7 +79,7 @@ public class CardManagerView : MonoBehaviour
     private void on_draw(IEventParam param)
     {
         CardDrawEvent args = (CardDrawEvent)param;
-        GameObject card_object = Locator.card_object_factory.create(args.card);
+        GameObject card_object = FactoryLocator.card_object_factory.create(args.card);
         card_object.transform.parent = transform;
         hand.Add(card_object);
         reposition_all();
@@ -151,7 +151,7 @@ public class CardManagerView : MonoBehaviour
         card_manager.remove_from_hand(selected_card);
         board_view.set_highlight_placable_squares(false);
         PieceCard piece_card = (PieceCard)selected_card;
-        Locator.piece_factory.create(piece_card.piece_info, pos, Team.WHITE, piece_card.piece_effects);
+        FactoryLocator.piece_factory.create(piece_card.piece_info, pos, Team.WHITE, piece_card.piece_effects);
         selected_card = null;
     }
 

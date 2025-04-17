@@ -13,7 +13,7 @@ public class Enemy : Player
         Locator.enemy = this;
         Locator.players[Team.BLACK] = this;
         foreach (CardData data in info.deck)
-            cards.Add(Locator.card_factory.create(data));
+            cards.Add(FactoryLocator.card_factory.create(data));
             
         init_cards();
     }
@@ -47,7 +47,7 @@ public class Enemy : Player
             
         Vector2Int pos = positions[Random.Range(0, positions.Count - 1)];
         PieceCard piece_card = (PieceCard)card;
-        Locator.piece_factory.create(piece_card.piece_info, pos, Team.BLACK, piece_card.piece_effects);
+        FactoryLocator.piece_factory.create(piece_card.piece_info, pos, Team.BLACK, piece_card.piece_effects);
 
         Locator.event_manager.notify(new EndTurnEvent());
     }

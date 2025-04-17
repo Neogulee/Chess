@@ -12,7 +12,7 @@ public class VFXFactory : MonoBehaviour
     void Awake()
     {
         transform.position = Vector3.zero;
-        Locator.vfx_factory = this;
+        FactoryLocator.vfx_factory = this;
     }
 
     IEnumerator destroy_vfx(GameObject vfx_object, float duration)

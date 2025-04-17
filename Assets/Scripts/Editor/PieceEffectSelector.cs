@@ -23,7 +23,7 @@ public class PieceEffectSelector : PropertyDrawer
         idx = EditorGUI.Popup(position, idx, types.Select(x => x.Name).ToArray());
 
         if (last_type != types[idx]) {
-            property.managedReferenceValue = Locator.piece_effect_factory.create(types[idx]);
+            property.managedReferenceValue = FactoryLocator.piece_effect_factory.create(types[idx]);
             property.serializedObject.ApplyModifiedProperties();
         }
         EditorGUI.EndProperty();

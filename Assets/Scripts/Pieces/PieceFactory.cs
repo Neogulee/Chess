@@ -11,12 +11,12 @@ public class PieceFactory : MonoBehaviour
     
     void Awake()
     {
-        Locator.piece_factory = this;
+        FactoryLocator.piece_factory = this;
     }
 
     void OnDestroy()
     {
-        Locator.piece_factory = null;
+        FactoryLocator.piece_factory = null;
     }
 
     public void create(PieceInfo piece_info, Vector2Int pos, Team team, List<IPieceEffect> effects)

@@ -8,6 +8,7 @@ public class InitSceneManager : MonoBehaviour
     public enum InitialScene
     {
         BATTLE,
+        SHOP,
     };
     
     public InitialScene initial_scene;
@@ -23,7 +24,10 @@ public class InitSceneManager : MonoBehaviour
         {
             case InitialScene.BATTLE:
                 Locator.level_manager.start_stage();
-            break;
+                break;
+            case InitialScene.SHOP:
+                SceneManager.LoadScene("ShopScene");
+                break;
         }
     }
 }

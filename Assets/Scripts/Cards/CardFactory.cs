@@ -10,6 +10,11 @@ public class CardData
     public PieceInfo info;
     [SerializeReference]
     public List<IPieceEffect> effects;
+    public CardData(PieceInfo info, List<IPieceEffect> effects)
+    {
+        this.info = info;
+        this.effects = effects;
+    }
 }
 
 

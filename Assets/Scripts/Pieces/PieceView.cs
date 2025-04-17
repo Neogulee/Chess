@@ -34,7 +34,7 @@ public class PieceView : MonoBehaviour
     private void on_destroyed()
     {
         Locator.action_manager.enqueue(() => {
-            Locator.vfx_factory.create(destroy_vfx);
+            FactoryLocator.vfx_factory.create(destroy_vfx);
             return Task.CompletedTask;
         });
     }
