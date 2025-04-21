@@ -15,6 +15,7 @@ public class CardManagerView : MonoBehaviour
     void Awake()
     {
         positioner = GetComponent<GridPositioner>();
+        positioner.element_size = FactoryLocator.card_object_factory.card_size;
 
         IEventManager event_manager = Locator.event_manager;
         event_manager.register<CardDrawEvent>(on_draw);
@@ -43,15 +44,14 @@ public class CardManagerView : MonoBehaviour
 
     public void reposition_hand(GameObject card, int idx)
     {
-        positioner.element_size = card.GetComponent<SpriteRenderer>().size;
         positioner.count = new Vector2Int(hand.Count, 1);
         Vector3 target = positioner.get_pos(idx, true);
 
-        Vector3 new_pos = card.transform.position;
+        Vector3 new_pos = card.transform.localPosition;
         new_pos.z = -idx;
-        card.transform.position = new_pos;
+        card.transform.localPosition = new_pos;
 
-        card.transform.DOMove(target, 0.3f).SetEase(Ease.OutCubic);
+        card.transform.DOLocalMove(target, 0.3f).SetEase(Ease.OutCubic);
         card.GetComponent<SortingGroup>().sortingOrder = idx;
     }
 
@@ -62,17 +62,16 @@ public class CardManagerView : MonoBehaviour
             card_object.transform.localScale = new Vector3(1.25f, 1.25f, 1.0f);
             card_object.GetComponent<SortingGroup>().sortingOrder = hand.Count + 100;
         }
-        else {
+        else
             card_object.transform.localScale = Vector3.one;
-            reposition_all();
-        }
     }
 
     private void on_draw(IEventParam param)
     {
         CardDrawEvent args = (CardDrawEvent)param;
         GameObject card_object = FactoryLocator.card_object_factory.create(args.card);
-        card_object.transform.parent = transform;
+        card_object.transform.SetParent(transform);
+        card_object.transform.position = new Vector3(Screen.width, Screen.height) / 2.0f;
         hand.Add(card_object);
         reposition_all();
     }

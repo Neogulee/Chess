@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bishop
   m_EditorClassIdentifier: 
   piece_name: bishop
-  white_sprite: {fileID: -6196730701274677480, guid: 211265271a3da654f842a073e8173340, type: 3}
-  black_sprite: {fileID: -7211625423188279565, guid: 211265271a3da654f842a073e8173340, type: 3}
+  white_sprite: {fileID: -1857809319, guid: 211265271a3da654f842a073e8173340, type: 3}
+  black_sprite: {fileID: -1707588236, guid: 211265271a3da654f842a073e8173340, type: 3}
   moves:
   - {x: 1, y: 1}

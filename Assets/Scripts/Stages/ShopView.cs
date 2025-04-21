@@ -18,6 +18,7 @@ public class ShopView : MonoBehaviour
     void Awake()
     {
         positioner = GetComponent<GridPositioner>();
+        positioner.element_size = FactoryLocator.card_object_factory.card_size;
 
         shop = new Shop(effect_table, piece_infos);
         shop.on_card_added += on_card_added;
@@ -25,9 +26,14 @@ public class ShopView : MonoBehaviour
         shop.init_products();
         positioner.count = new Vector2Int(shop.cards.Count, 1);
         
-        for (int i = 0; i < shop.cards.Count; i++)
-            foo(i);
         Locator.event_manager.register<CardClickEvent>(on_card_click);
+        Invoke("init", 0.01f);
+    }
+
+    private void init()
+    {
+        for (int i = 0; i < shop.cards.Count; i++)
+            place_card(i);
     }
 
     private void on_card_click(IEventParam param)
@@ -41,7 +47,9 @@ public class ShopView : MonoBehaviour
 
     private void on_card_added(Card card)
     {
-        card_objects[card] = FactoryLocator.card_object_factory.create(card);
+        GameObject card_object = FactoryLocator.card_object_factory.create(card);
+        card_object.transform.SetParent(transform);
+        card_objects[card] = card_object;
     }
 
     private void on_card_removed(Card card)
@@ -50,10 +58,9 @@ public class ShopView : MonoBehaviour
         card_objects.Remove(card);
     }
 
-    private void foo(int idx)
+    private void place_card(int idx)
     {
         Transform card_transform = card_objects[shop.cards[idx]].transform;
-        positioner.element_size = card_transform.GetComponent<SpriteRenderer>().size;
-        card_transform.position = positioner.get_pos(idx);
+        card_transform.localPosition = positioner.get_pos(idx);
     }
 }

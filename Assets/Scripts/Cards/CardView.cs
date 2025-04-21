@@ -1,7 +1,8 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 
-public class CardView : MonoBehaviour
+public class CardView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     public Card card { get; private set; }
     public virtual void init(Card card)
@@ -9,17 +10,17 @@ public class CardView : MonoBehaviour
         this.card = card;
     }
 
-    void OnMouseEnter()
+    public void OnPointerEnter(PointerEventData eventData)
     {
         Locator.event_manager.notify(new CardMouseEnterEvent(card));
     }
     
-    void OnMouseExit()
+    public void OnPointerExit(PointerEventData eventData)
     {
         Locator.event_manager.notify(new CardMouseExitEvent(card));
     }
-
-    void OnMouseDown()
+    
+    public void OnPointerClick(PointerEventData eventData)
     {
         Locator.event_manager.notify(new CardClickEvent(card));
     }

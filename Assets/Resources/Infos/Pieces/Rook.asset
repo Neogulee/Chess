@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Rook
   m_EditorClassIdentifier: 
   piece_name: rook
-  white_sprite: {fileID: 7612028094638372450, guid: 211265271a3da654f842a073e8173340, type: 3}
-  black_sprite: {fileID: -496953528924953034, guid: 211265271a3da654f842a073e8173340, type: 3}
+  white_sprite: {fileID: -1012251967, guid: 211265271a3da654f842a073e8173340, type: 3}
+  black_sprite: {fileID: 251539062, guid: 211265271a3da654f842a073e8173340, type: 3}
   moves:
   - {x: 0, y: 1}
   - {x: 0, y: 1}

@@ -136,20 +136,20 @@ TextureImporter:
       name: white king
       rect:
         serializedVersion: 2
-        x: 42
-        y: 366
-        width: 261
-        height: 264
+        x: 0
+        y: 334
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b98b2c54ec6fcbfe0800000000000000
-      internalID: -1171790437229086565
+      spriteID: cc25b30d2116db1459d14e5974f21f58
+      internalID: -998793024
       vertices: []
       indices: 
       edges: []
@@ -158,20 +158,20 @@ TextureImporter:
       name: white queen
       rect:
         serializedVersion: 2
-        x: 356
-        y: 369
-        width: 288
-        height: 264
+        x: 333
+        y: 334
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 997688de36a74cfe0800000000000000
-      internalID: -1169675433603995751
+      spriteID: 5516cd8b0931d5a419520d4f6c2b4ce9
+      internalID: -637258134
       vertices: []
       indices: 
       edges: []
@@ -180,20 +180,20 @@ TextureImporter:
       name: white bishop
       rect:
         serializedVersion: 2
-        x: 704
-        y: 372
-        width: 259
-        height: 261
+        x: 666
+        y: 334
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81ff3c5424ac00aa0800000000000000
-      internalID: -6196730701274677480
+      spriteID: eedb2551c644fdc4684b8c77d7665efc
+      internalID: -1857809319
       vertices: []
       indices: 
       edges: []
@@ -202,20 +202,20 @@ TextureImporter:
       name: white knight
       rect:
         serializedVersion: 2
-        x: 1037
-        y: 371
-        width: 252
-        height: 251
+        x: 999
+        y: 334
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab1735a7c35f25d00800000000000000
-      internalID: 960099310682468794
+      spriteID: 1a2bed6b94e2f684ab899aca7a2ed546
+      internalID: 1312011249
       vertices: []
       indices: 
       edges: []
@@ -224,20 +224,20 @@ TextureImporter:
       name: white rook
       rect:
         serializedVersion: 2
-        x: 1393
-        y: 371
-        width: 214
-        height: 236
+        x: 1332
+        y: 334
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 266b639c83b53a960800000000000000
-      internalID: 7612028094638372450
+      spriteID: 6b9fcfab8dad01d43a5c94db8e613e7c
+      internalID: -1012251967
       vertices: []
       indices: 
       edges: []
@@ -246,20 +246,20 @@ TextureImporter:
       name: white pawn
       rect:
         serializedVersion: 2
-        x: 1737
-        y: 367
-        width: 185
-        height: 240
+        x: 1665
+        y: 334
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9e616ffcc788ce1d0800000000000000
-      internalID: -3320128755632564503
+      spriteID: 43cbeeb75be77944c8de9c109f3b692c
+      internalID: 1322162916
       vertices: []
       indices: 
       edges: []
@@ -268,20 +268,20 @@ TextureImporter:
       name: black king
       rect:
         serializedVersion: 2
-        x: 36
-        y: 33
-        width: 261
-        height: 263
+        x: 0
+        y: 1
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 68472df6dbf4a5fc0800000000000000
-      internalID: -3505401684911033210
+      spriteID: 9da5febdb155a3f478b55dd41fe30621
+      internalID: 1953044988
       vertices: []
       indices: 
       edges: []
@@ -290,20 +290,20 @@ TextureImporter:
       name: black queen
       rect:
         serializedVersion: 2
-        x: 356
-        y: 27
-        width: 288
-        height: 269
+        x: 333
+        y: 1
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a61595c4278bd2360800000000000000
-      internalID: 7146570984753549674
+      spriteID: 8843fb9993d72004c90097e37bbf0e3e
+      internalID: -1205435206
       vertices: []
       indices: 
       edges: []
@@ -312,20 +312,20 @@ TextureImporter:
       name: black bishop
       rect:
         serializedVersion: 2
-        x: 704
-        y: 39
-        width: 259
-        height: 261
+        x: 666
+        y: 1
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3febfade2e82beb90800000000000000
-      internalID: -7211625423188279565
+      spriteID: 1fd243ef3e8bfcf4e83f73f3cde6a35c
+      internalID: -1707588236
       vertices: []
       indices: 
       edges: []
@@ -334,20 +334,20 @@ TextureImporter:
       name: black knight
       rect:
         serializedVersion: 2
-        x: 1037
-        y: 37
-        width: 252
-        height: 252
+        x: 999
+        y: 1
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 816fb4e9f08c029b0800000000000000
-      internalID: -5106862008032299496
+      spriteID: 4c8b6c1b6cfff4c4ea8749b8365ed59e
+      internalID: -1960585801
       vertices: []
       indices: 
       edges: []
@@ -356,20 +356,20 @@ TextureImporter:
       name: black rook
       rect:
         serializedVersion: 2
-        x: 1393
-        y: 37
-        width: 214
-        height: 237
+        x: 1332
+        y: 1
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6362d8ef5677a19f0800000000000000
-      internalID: -496953528924953034
+      spriteID: 1aa573b1e2e847c4c8551bb7950a949e
+      internalID: 251539062
       vertices: []
       indices: 
       edges: []
@@ -378,20 +378,20 @@ TextureImporter:
       name: black pawn
       rect:
         serializedVersion: 2
-        x: 1737
-        y: 34
-        width: 185
-        height: 240
+        x: 1665
+        y: 1
+        width: 333
+        height: 333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1223e003b3319be90800000000000000
-      internalID: -7009550200095231455
+      spriteID: 0f06af18397ab764caa98b5314c70e45
+      internalID: 546940590
       vertices: []
       indices: 
       edges: []
@@ -410,18 +410,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      black bishop: -7211625423188279565
-      black king: -3505401684911033210
-      black knight: -5106862008032299496
-      black pawn: -7009550200095231455
-      black queen: 7146570984753549674
-      black rook: -496953528924953034
-      white bishop: -6196730701274677480
-      white king: -1171790437229086565
-      white knight: 960099310682468794
-      white pawn: -3320128755632564503
-      white queen: -1169675433603995751
-      white rook: 7612028094638372450
+      black bishop: -1707588236
+      black king: 1953044988
+      black knight: -1960585801
+      black pawn: 546940590
+      black queen: -1205435206
+      black rook: 251539062
+      white bishop: -1857809319
+      white king: -998793024
+      white knight: 1312011249
+      white pawn: 1322162916
+      white queen: -637258134
+      white rook: -1012251967
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

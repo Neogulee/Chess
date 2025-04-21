@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Knight
   m_EditorClassIdentifier: 
   piece_name: knight
-  white_sprite: {fileID: 960099310682468794, guid: 211265271a3da654f842a073e8173340, type: 3}
-  black_sprite: {fileID: -5106862008032299496, guid: 211265271a3da654f842a073e8173340, type: 3}
+  white_sprite: {fileID: 1312011249, guid: 211265271a3da654f842a073e8173340, type: 3}
+  black_sprite: {fileID: -1960585801, guid: 211265271a3da654f842a073e8173340, type: 3}
   moves:
   - {x: 1, y: 2}

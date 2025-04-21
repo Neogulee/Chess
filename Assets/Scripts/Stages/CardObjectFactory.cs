@@ -1,14 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 public class CardObjectFactory : MonoBehaviour
 {
     [SerializeField]
     private GameObject piece_card_prefab;
+    public Vector2 card_size { get; private set; }
     void Awake()
     {
         FactoryLocator.card_object_factory = this;
+        card_size = piece_card_prefab.GetComponent<Image>().rectTransform.sizeDelta;
     }
 
     public GameObject create(Card card)
