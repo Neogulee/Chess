@@ -12,16 +12,21 @@ public class ShopView : MonoBehaviour
     private PieceEffectTable effect_table;
     [SerializeField] 
     private List<PieceInfo> piece_infos;
-    private BoxCollider2D card_bounds;
+    private GridPositioner positioner;
     private Dictionary<Card, GameObject> card_objects = new();
 
     void Awake()
     {
+        positioner = GetComponent<GridPositioner>();
+
         shop = new Shop(effect_table, piece_infos);
         shop.on_card_added += on_card_added;
         shop.on_card_removed += on_card_removed;
         shop.init_products();
+        positioner.count = new Vector2Int(shop.cards.Count, 1);
         
+        for (int i = 0; i < shop.cards.Count; i++)
+            foo(i);
         Locator.event_manager.register<CardClickEvent>(on_card_click);
     }
 
@@ -43,5 +48,12 @@ public class ShopView : MonoBehaviour
     {
         Destroy(card_objects[card]);
         card_objects.Remove(card);
+    }
+
+    private void foo(int idx)
+    {
+        Transform card_transform = card_objects[shop.cards[idx]].transform;
+        positioner.element_size = card_transform.GetComponent<SpriteRenderer>().size;
+        card_transform.position = positioner.get_pos(idx);
     }
 }

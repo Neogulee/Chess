@@ -19,7 +19,7 @@ public interface IShop
 public class Shop : IShop
 {
     public event Action<Card> on_card_added, on_card_removed;
-    public int CARD_COUNT = 4;
+    public int CARD_COUNT =  4;
     public int BASE_PRICE = 50, PRICE_PER_VALUE = 20, MIN_PRICE = 10;
 
     public List<Card> cards { get; private set; } = new();

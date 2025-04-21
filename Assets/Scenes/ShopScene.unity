@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 128118163}
   - component: {fileID: 128118164}
+  - component: {fileID: 128118165}
   m_Layer: 0
   m_Name: Shop
   m_TagString: Untagged
@@ -145,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 128118162}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.72760147, y: -1.0100384, z: 0.04997694}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -169,6 +170,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
   - {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
   - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+--- !u!114 &128118165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128118162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49b699720fcd4a3448bd3b8b3ab7a6d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  element_size: {x: 0, y: 0}
+  bounds_size: {x: 12, y: 5}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,11 +10,11 @@ public class CardManagerView : MonoBehaviour
     private BoardView board_view = null;
     private ICardManager card_manager = new CardManager();
     private List<GameObject> hand = new();
-    private BoxCollider2D hand_bounds;
+    private GridPositioner positioner;
     private Card selected_card = null;
     void Awake()
     {
-        hand_bounds = GetComponent<BoxCollider2D>();
+        positioner = GetComponent<GridPositioner>();
 
         IEventManager event_manager = Locator.event_manager;
         event_manager.register<CardDrawEvent>(on_draw);
@@ -43,22 +43,14 @@ public class CardManagerView : MonoBehaviour
 
     public void reposition_hand(GameObject card, int idx)
     {
-        Bounds bounds = hand_bounds.bounds;
-        float left = bounds.min.x;
-        float right = bounds.max.x;
-        float y_pos = (bounds.max.y + bounds.min.y) / 2.0f;
-        
-        SpriteRenderer card_renderer = card.GetComponent<SpriteRenderer>();
-        float width = Mathf.Min(card_renderer.size.x * hand.Count, right - left);
-        Vector3 target = new Vector3(
-            width / hand.Count * (idx - (hand.Count - 1) / 2.0f) + (right + left) / 2.0f,
-            y_pos,
-            -idx
-        );
+        positioner.element_size = card.GetComponent<SpriteRenderer>().size;
+        positioner.count = new Vector2Int(hand.Count, 1);
+        Vector3 target = positioner.get_pos(idx, true);
 
-        Vector3 new_pos = card.transform.localPosition;
+        Vector3 new_pos = card.transform.position;
         new_pos.z = -idx;
-        card.transform.localPosition = new_pos;
+        card.transform.position = new_pos;
+
         card.transform.DOMove(target, 0.3f).SetEase(Ease.OutCubic);
         card.GetComponent<SortingGroup>().sortingOrder = idx;
     }
