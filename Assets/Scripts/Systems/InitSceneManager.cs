@@ -26,7 +26,7 @@ public class InitSceneManager : MonoBehaviour
                 Locator.level_manager.start_stage();
                 break;
             case InitialScene.SHOP:
-                SceneManager.LoadScene("ShopScene");
+                SceneManager.LoadScene(SceneName.SHOP);
                 break;
         }
     }

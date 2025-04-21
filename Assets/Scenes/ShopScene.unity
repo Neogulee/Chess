@@ -184,6 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   element_size: {x: 0, y: 0}
   bounds_size: {x: 12, y: 5}
+  count: {x: 0, y: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

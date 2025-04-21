@@ -31,7 +31,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
 
     public async void start_stage()
     {
-        await SceneManager.LoadSceneAsync(SceneName.BATTLE);
+        await Locator.fade_manager.load_scene_async(SceneName.BATTLE);
         Enemy enemy = new Enemy(enemies[current_stage]);
         Locator.stage_manager.on_stage_ended += on_stage_ended;
     }
