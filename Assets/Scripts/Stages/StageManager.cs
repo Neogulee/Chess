@@ -8,6 +8,7 @@ public interface IStageManager
     public event Action on_stage_ended;
     public bool is_running { get; }
     public Team turn_on_team { get; }
+    public int remain_placements { get; set; }
 }
 
 
@@ -16,6 +17,7 @@ public class StageManager : MonoBehaviour, IStageManager
     public event Action on_stage_ended;
     public bool is_running { get; private set; } = false;
     public Team turn_on_team { get; private set; } = Team.WHITE;
+    public int _remain_placements = 1;
     void Awake()
     {
         Invoke("init", 0.02f);
@@ -31,11 +33,12 @@ public class StageManager : MonoBehaviour, IStageManager
     public void init()
     {
         Locator.card_manager.init_deck(Locator.deck);
-        Locator.card_manager.draw(5);
+        Locator.card_manager.draw(3);
     }
 
     public void start_turn()
     {
+        remain_placements = 1;
         Locator.event_manager.notify(new StartTurnEvent());
 
         if (turn_on_team == Team.WHITE)
@@ -64,5 +67,10 @@ public class StageManager : MonoBehaviour, IStageManager
     public void end_stage()
     {
         on_stage_ended?.Invoke();
+    }
+    
+    public int remain_placements {
+        get { return _remain_placements; }
+        set { _remain_placements = Mathf.Max(0, value); }
     }
 }
