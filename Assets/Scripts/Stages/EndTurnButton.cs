@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class TurnEndButton : MonoBehaviour
+public class EndTurnButton : MonoBehaviour
 {
     private bool is_enabled = true;
     private object enabled_lock = new();

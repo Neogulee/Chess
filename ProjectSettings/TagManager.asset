@@ -47,5 +47,8 @@ TagManager:
   - name: Hand
     uniqueID: 3000105013
     locked: 0
+  - name: Deck
+    uniqueID: 3173173541
+    locked: 0
   m_RenderingLayers:
   - Default

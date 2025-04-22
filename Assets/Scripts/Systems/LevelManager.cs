@@ -52,7 +52,9 @@ public class LevelManager : MonoBehaviour, ILevelManager
         current_stage++;
         if (current_stage >= enemies.Count)
             win_game();
-        else
-            start_stage();
+        else {
+            Locator.inventory.balance += 50 * (current_stage + 1);
+            Locator.fade_manager.load_scene(SceneName.SHOP);
+        }
     }
 }

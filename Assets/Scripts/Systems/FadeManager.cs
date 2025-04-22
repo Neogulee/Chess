@@ -23,6 +23,7 @@ public class FadeManager : MonoBehaviour, IFadeManager
     void Awake()
     {
         fader = GetComponent<Image>();
+        fader.enabled = false;
         Locator.fade_manager = this;
     }
 
@@ -32,6 +33,7 @@ public class FadeManager : MonoBehaviour, IFadeManager
             return;
         
         is_loading = true;
+        fader.enabled = true;
         await fade();
         await SceneManager.LoadSceneAsync(scene_name);
         _ = fade_in();
@@ -64,5 +66,6 @@ public class FadeManager : MonoBehaviour, IFadeManager
     {
         await fade(false);
         is_loading = false;
+        fader.enabled = false;
     }
 }
