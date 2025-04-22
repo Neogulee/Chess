@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 
@@ -12,6 +13,8 @@ public class ShopView : MonoBehaviour
     private PieceEffectTable effect_table;
     [SerializeField] 
     private List<PieceInfo> piece_infos;
+    [SerializeField]
+    private GameObject price_prefab;
     private GridPositioner positioner;
     private Dictionary<Card, GameObject> card_objects = new();
 
@@ -48,6 +51,8 @@ public class ShopView : MonoBehaviour
     private void on_card_added(Card card)
     {
         GameObject card_object = FactoryLocator.card_object_factory.create(card);
+        GameObject price_object = Instantiate(price_prefab, card_object.transform);
+        price_object.GetComponent<TextMeshProUGUI>().text = shop.get_price(card).ToString();
         card_object.transform.SetParent(transform);
         card_objects[card] = card_object;
     }

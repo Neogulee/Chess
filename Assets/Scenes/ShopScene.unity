@@ -310,6 +310,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
   - {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
   - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+  price_prefab: {fileID: 8929604780767257726, guid: 5b2d259527dbee147b4d27a1d9c26bc6, type: 3}
 --- !u!114 &128118165
 MonoBehaviour:
   m_ObjectHideFlags: 0

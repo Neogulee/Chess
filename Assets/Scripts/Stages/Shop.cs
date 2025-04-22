@@ -38,8 +38,11 @@ public class Shop : IShop
     {
         for (int i = 0; i < CARD_COUNT; i++)
         {
-            Card card = create_random_card(i, 3);
-            add_card(card, calculate_price(3));
+            Card card = create_random_card(0, i);
+            int value = 0;
+            foreach (IPieceEffect effect in ((PieceCard)card).piece_effects)
+                value += effect_data.Find(x => x.piece_effect.GetType() == effect.GetType()).value;
+            add_card(card, calculate_price(value));
         }
     }
 
