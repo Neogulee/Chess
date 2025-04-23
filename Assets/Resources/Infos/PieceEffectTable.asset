@@ -15,19 +15,34 @@ MonoBehaviour:
   effects:
   - piece_effect:
       rid: 6373417380800102700
+    excluded_pieces: []
     value: 2
   - piece_effect:
       rid: 6373417380800102701
+    excluded_pieces: []
     value: 2
   - piece_effect:
       rid: 6373417380800102702
+    excluded_pieces: []
     value: -3
   - piece_effect:
       rid: 6373417380800102703
+    excluded_pieces: []
     value: 3
   - piece_effect:
       rid: 6373417380800102704
+    excluded_pieces: []
     value: -3
+  - piece_effect:
+      rid: 6373417512493383766
+    excluded_pieces:
+    - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    - {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+    value: 0
+  - piece_effect:
+      rid: 6373417512493383767
+    excluded_pieces: []
+    value: 4
   references:
     version: 2
     RefIds:
@@ -45,4 +60,10 @@ MonoBehaviour:
       data: 
     - rid: 6373417380800102704
       type: {class: SlowEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383766
+      type: {class: FlipEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383767
+      type: {class: AccelerationEffect, ns: , asm: Assembly-CSharp}
       data: 

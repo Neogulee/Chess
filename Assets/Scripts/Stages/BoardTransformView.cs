@@ -40,7 +40,7 @@ public class BoardTransformView : MonoBehaviour
     private void on_destroyed()
     {
         Locator.action_manager.enqueue(() => {
-            Invoke("destroy", 0.01f);
+            Invoke("destroy", 0.15f);
             return Task.CompletedTask;
         });
     }

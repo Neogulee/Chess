@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6633ee4ba888ffd4db843b29d5eb8d54, type: 3}
+  m_Name: Enemy2
+  m_EditorClassIdentifier: 
+  deck:
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects:
+    - rid: 6373417512493383750
+    - rid: 6373417512493383755
+  - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+    effects:
+    - rid: 6373417512493383751
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects:
+    - rid: 6373417512493383752
+  - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
+    effects:
+    - rid: 6373417512493383753
+  references:
+    version: 2
+    RefIds:
+    - rid: 6373417512493383750
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383751
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383752
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383753
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383755
+      type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
+      data: 

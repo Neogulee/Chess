@@ -9,6 +9,7 @@ public struct PieceEffectData
 {
     [SerializeReference]
     public IPieceEffect piece_effect;
+    public List<PieceInfo> excluded_pieces;
     public int value;
 }
 

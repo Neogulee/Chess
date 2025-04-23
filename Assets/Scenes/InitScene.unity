@@ -642,21 +642,41 @@ MonoBehaviour:
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects:
     - rid: 6373417380572562221
-    - rid: 6373417380572562219
+    - rid: 6373417512493383778
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects:
+    - rid: 6373417512493383773
   - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
     effects: []
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
-    effects: []
+    effects:
+    - rid: 6373417512493383775
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects: []
+    effects:
+    - rid: 6373417512493383776
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects:
+    - rid: 6373417512493383769
   references:
     version: 2
     RefIds:
-    - rid: 6373417380572562219
-      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
-      data: 
     - rid: 6373417380572562221
       type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383769
+      type: {class: FlipEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383773
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383775
+      type: {class: DrawEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383776
+      type: {class: AccelerationEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417512493383778
+      type: {class: SlowEffect, ns: , asm: Assembly-CSharp}
       data: 
 --- !u!1 &1043884786
 GameObject:
@@ -902,6 +922,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d69822df046c73419438b40763acc64, type: 2}
   - {fileID: 11400000, guid: 770c2870f0fdd7d40b41f618f2bcfcf2, type: 2}
   - {fileID: 11400000, guid: 360854f28ee688145a626b9b692f6f2f, type: 2}
+  - {fileID: 11400000, guid: 85c90dfad78f0974ea4ee088205f3e02, type: 2}
+  - {fileID: 11400000, guid: 6a96a15e33cdf3f44bd478dbb7f1f03c, type: 2}
 --- !u!1 &1251172709
 GameObject:
   m_ObjectHideFlags: 0

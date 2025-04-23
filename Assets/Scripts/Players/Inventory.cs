@@ -13,7 +13,7 @@ public class Inventory : IInventory
 {
     public event Action on_balance_changed;
     
-    private int _balance = 200;
+    private int _balance = 50;
     public int balance {
         get { return _balance; }
         set {

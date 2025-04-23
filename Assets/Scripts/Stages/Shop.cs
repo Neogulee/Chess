@@ -76,6 +76,7 @@ public class Shop : IShop
         System.Random random = new();
         PieceInfo info = piece_infos[random.Next(piece_infos.Count - 1)];
         var piece_effects = effect_data
+                .Where(x => !x.excluded_pieces.Contains(info))
                 .Select(x => x.piece_effect)
                 .OrderBy(x => random.Next())
                 .Take(effects_cnt)

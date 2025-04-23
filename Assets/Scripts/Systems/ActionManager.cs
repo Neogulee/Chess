@@ -6,6 +6,7 @@ using UnityEngine;
 using Utils;
 
 
+
 public interface IActionManager
 {
     public bool is_running { get; }
@@ -17,7 +18,8 @@ public interface IActionManager
 public class ActionManager: IActionManager
 {
     public bool is_running { get; private set; }
-    private Queue<Func<Task>> actions_queue = new();
+    private Queue<Func<Task>> actions_queue = new(), deferred_queue = new();
+    private bool is_deferred = false;
 
     public ActionManager()
     {
@@ -26,7 +28,7 @@ public class ActionManager: IActionManager
 
     public void enqueue(Func<Task> action)
     {
-        actions_queue.Enqueue(action);
+        (is_deferred ? deferred_queue : actions_queue).Enqueue(action);
     }
     
     public async Task run()

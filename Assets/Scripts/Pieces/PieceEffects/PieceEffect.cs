@@ -20,7 +20,10 @@ public abstract class PieceEffect : IPieceEffect
         piece.add_effect(this);
     }
 
-    public abstract void remove_effect();
+    public virtual void remove_effect()
+    {
+        
+    }
 
     public IPieceEffect clone()
     {

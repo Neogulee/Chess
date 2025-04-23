@@ -11,7 +11,7 @@ public interface IPiece
     public List<IPieceEffect> effects { get; }
     
     public bool is_destroyed { get; }
-    public bool is_flipped { get; }
+    public bool is_flipped { get; set; }
 
     public bool take_damage(IPiece attacker);
     public void move();
@@ -37,7 +37,7 @@ public class Piece : IBoardComponent, IPiece
     public List<IPieceEffect> effects { get; private set; } = new();
 
     public bool is_destroyed { get; private set; } = false;
-    public bool is_flipped { get; private set; } = false;
+    public bool is_flipped { get; set; } = false;
 
     public event Action on_destroyed, on_reached, on_effect_updated;
     public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; } = new();
