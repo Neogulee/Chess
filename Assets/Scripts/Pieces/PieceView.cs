@@ -11,18 +11,20 @@ public class PieceView : MonoBehaviour
     private Piece piece = null;
     private SpriteRenderer sprite_renderer = null;
     private TextMeshPro effect_icons;
+    private BoardTransformView board_transform_view = null;
 
     void Awake()
     {
         sprite_renderer = GetComponent<SpriteRenderer>();
         effect_icons = transform.Find("Effects").GetComponent<TextMeshPro>();
+        board_transform_view = GetComponent<BoardTransformView>();
     }
 
     public void init(Piece piece)
     {
         this.piece = piece;
         sprite_renderer.sprite = piece.team == Team.WHITE ? piece.info.white_sprite : piece.info.black_sprite;
-        piece.board_transform.destroyed += on_destroyed;
+        board_transform_view.on_object_destroyed += on_object_destroyed;
         piece.on_effect_updated += on_effect_updated;
     }
 
@@ -31,11 +33,8 @@ public class PieceView : MonoBehaviour
         effect_icons.text = Locator.piece_effect_icon_manager.get_icon_string(piece.effects);
     }
 
-    private void on_destroyed()
+    private void on_object_destroyed()
     {
-        Locator.action_manager.enqueue(() => {
-            FactoryLocator.vfx_factory.create(destroy_vfx);
-            return Task.CompletedTask;
-        });
+        FactoryLocator.vfx_factory.create(destroy_vfx);
     }
 }

@@ -33,7 +33,7 @@ public interface ITransformListener
 
 public class BoardTransform : IBoardTransform
 {
-    public event Action<Vector2Int> moved, jumped;
+    public event Action<Vector2Int> moved, jumped, is_failed_move;
     public event Action destroyed;
     public Vector2Int pos { get; set; }
     public IBoard board { get; private set; }
@@ -88,10 +88,12 @@ public class BoardTransform : IBoardTransform
 
     public bool move_to(Vector2Int pos)
     {
-        if (!board.is_available_pos(pos))
+        if (!board.is_available_pos(pos)) {
+            is_failed_move?.Invoke(pos);
             return false;
-        
-        Vector2Int last_pos = this.pos;
+        }
+     
+        Vector2Int last_pos = this.pos;   
         this.pos = pos;
         moved?.Invoke(last_pos);
         return true;
@@ -99,8 +101,10 @@ public class BoardTransform : IBoardTransform
 
     public bool jump(Vector2Int pos)
     {
-        if (!board.is_available_pos(pos))
+        if (!board.is_available_pos(pos)) {
+            is_failed_move?.Invoke(pos);
             return false;
+        }
 
         Vector2Int last_pos = this.pos;
         this.pos = pos;
