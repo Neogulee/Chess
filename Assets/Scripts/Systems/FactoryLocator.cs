@@ -3,7 +3,6 @@ using UnityEditor;
 using UnityEngine;
 
 
-[InitializeOnLoad]
 public static class FactoryLocator
 {
     public static PieceEffectFactory piece_effect_factory = new();

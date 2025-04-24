@@ -5,17 +5,19 @@ using UnityEngine;
 
 public interface IBoardTransform
 {
-    public event Action<Vector2Int> moved, jumped;
     public Vector2Int pos { get; set; }
     public IBoard board { get; }
+    public IMoveStrategy move_strategy { get; set; }
     public void update();
     public void add_component(IBoardComponent component);
     public T get_component<T>() where T : IBoardComponent;
     public void destroy();
+    public bool is_out_of_range(Vector2Int dir, Axis axis=Axis.XY);
     public BoardTransform check_dir(Vector2Int dir);
     public bool move(Vector2Int dir);
     public bool move_to(Vector2Int pos);
-    public bool jump(Vector2Int pos); 
+    
+    public event Action<Vector2Int, Vector2Int> on_moved, on_failed_move; // (last_pos, dir), (target_pos, dir)
 }
 
 
@@ -25,19 +27,17 @@ public interface IBoardComponent
     public void update();
 }
 
-public interface ITransformListener
-{
-    public void on_move();
-    public void on_jump();
-}
 
 public class BoardTransform : IBoardTransform
 {
-    public event Action<Vector2Int> moved, jumped, is_failed_move;
-    public event Action destroyed;
     public Vector2Int pos { get; set; }
     public IBoard board { get; private set; }
+    public IMoveStrategy move_strategy { get; set; } = new DefaultMoveStrategy();
     private Dictionary<Type, IBoardComponent> components = new();
+    
+    public event Action<Vector2Int, Vector2Int> on_moved, on_failed_move;
+    public event Action destroyed;
+
     public BoardTransform(IBoard board, Vector2Int pos)
     {
         this.board = board;
@@ -59,9 +59,9 @@ public class BoardTransform : IBoardTransform
 
     public void add_component(IBoardComponent component)
     {
-        System.Type key = component.GetType();
+        Type key = component.GetType();
         if (components.ContainsKey(key))
-            throw new System.Exception(string.Format("Component {0} already exists.", key.ToString()));
+            throw new Exception(string.Format("Component {0} already exists.", key.ToString()));
         
         components[key] = component;
         component.board_transform = this;
@@ -69,46 +69,40 @@ public class BoardTransform : IBoardTransform
 
     public T get_component<T>() where T : IBoardComponent
     {
-        System.Type key = typeof(T);
+        Type key = typeof(T);
         if (components.ContainsKey(key))
             return (T)components[key];
         return default;
     }
+    
+    public bool is_out_of_range(Vector2Int dir, Axis axis=Axis.XY)
+    {
+        Vector2Int target = move_strategy.calculate_pos(board, pos, dir);
+        return board.is_out_of_range(target, axis);
+    }
 
     public BoardTransform check_dir(Vector2Int dir)
     {
-        Vector2Int new_pos = pos + dir;
-        return board.get_transform(new_pos);
+        Vector2Int target = move_strategy.calculate_pos(board, pos, dir);
+        return board.get_transform(target);
     }
 
     public bool move(Vector2Int dir)
     {
-        return move_to(pos + dir);
-    }
-
-    public bool move_to(Vector2Int pos)
-    {
-        if (!board.is_available_pos(pos)) {
-            is_failed_move?.Invoke(pos);
+        Vector2Int target = move_strategy.calculate_pos(board, pos, dir);
+        if (!board.is_available_pos(target)) {
+            on_failed_move?.Invoke(target, dir);
             return false;
         }
      
-        Vector2Int last_pos = this.pos;   
-        this.pos = pos;
-        moved?.Invoke(last_pos);
+        Vector2Int last_pos = pos;   
+        pos = target;
+        on_moved?.Invoke(last_pos, dir);
         return true;
     }
 
-    public bool jump(Vector2Int pos)
+    public bool move_to(Vector2Int target)
     {
-        if (!board.is_available_pos(pos)) {
-            is_failed_move?.Invoke(pos);
-            return false;
-        }
-
-        Vector2Int last_pos = this.pos;
-        this.pos = pos;
-        jumped?.Invoke(last_pos);
-        return true;
+        return move(target - pos);
     }
 }

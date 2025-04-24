@@ -11,11 +11,13 @@ using Unity.Properties;
 [CustomPropertyDrawer(typeof(IPieceEffect))]
 public class PieceEffectSelector : PropertyDrawer
 {
+    private PieceEffectPool piece_effect_pool = new();
+    
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         EditorGUI.BeginProperty(position, label, property);
 
-        var types = Locator.piece_effect_pool.piece_effect_types ?? new();
+        var types = piece_effect_pool.piece_effect_types ?? new();
         Type last_type = property.managedReferenceValue?.GetType();
 
         int idx = types.FindIndex(x => x == last_type);

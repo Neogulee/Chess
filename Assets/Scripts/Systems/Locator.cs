@@ -3,7 +3,6 @@ using UnityEditor;
 using UnityEngine;
 
 
-[InitializeOnLoad]
 public static class Locator
 {
     public static IPlayer player;
@@ -15,7 +14,6 @@ public static class Locator
     public static IActionManager action_manager = new ActionManager();
     public static IStageManager stage_manager;
     public static ILevelManager level_manager;
-    public static PieceEffectPool piece_effect_pool = new();
     public static Enemy enemy;
     public static Dictionary<Team, IPlayer> players = new() {{ Team.WHITE, new Player() }, { Team.BLACK, null }};
     public static IPieceEffectIconManager piece_effect_icon_manager;

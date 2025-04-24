@@ -4,7 +4,7 @@ using UnityEngine;
 using Utils;
 
 
-public interface IPiece
+public interface IPiece : IBoardComponent
 {
     public PieceInfo info { get; }
     public Team team { get; }
@@ -29,7 +29,7 @@ public enum Team
     BLACK = 1
 }
 
-public class Piece : IBoardComponent, IPiece
+public class Piece : IPiece
 {
     public PieceInfo info { get; private set; }
     public BoardTransform board_transform { get; set; }
@@ -95,7 +95,7 @@ public class Piece : IBoardComponent, IPiece
             Vector2Int next_pos = board_transform.pos + dir;
             
             dir.y = Mathf.Clamp(next_pos.y, 0, board.height - 1) - board_transform.pos.y;
-            if (board.is_out_of_range(next_pos, Axis.X)) {
+            if (board_transform.is_out_of_range(dir, Axis.X)) {
                 is_flipped ^= true;
                 dir.x *= -1;
             }
@@ -106,8 +106,10 @@ public class Piece : IBoardComponent, IPiece
                 if (target_piece.team != team)
                     target_piece.take_damage(this);
                     
-                board_transform.move(dir);
-                check_goal_reached();
+                if (!is_destroyed) {
+                    board_transform.move(dir);
+                    check_goal_reached();
+                }
                 break;
             }
             else

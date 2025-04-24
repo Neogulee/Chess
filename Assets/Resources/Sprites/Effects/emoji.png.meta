@@ -272,6 +272,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: emoji_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e56639a3216684dbe3ada0d5cfe913
+      internalID: -1889610142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -294,6 +316,7 @@ TextureImporter:
       emoji_5: 1554854721
       emoji_6: -1684987794
       emoji_7: 724479321
+      emoji_8: -1889610142
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

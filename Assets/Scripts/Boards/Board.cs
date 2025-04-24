@@ -31,7 +31,7 @@ public interface IBoard
 
 public class Board : IBoard
 {
-    [SerializeField] public int width { get; private set; } = 3;
+    [SerializeField] public int width { get; private set; } = 4;
     [SerializeField] public int height { get; private set; } = 6;
     private List<BoardTransform> transforms = new();
     

@@ -651,12 +651,14 @@ MonoBehaviour:
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
     effects:
     - rid: 6373417512493383775
+    - rid: 6373417540641095776
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
-    - rid: 6373417512493383776
+    - rid: 6373417540641095774
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
     - rid: 6373417512493383769
+    - rid: 6373417540641095778
   references:
     version: 2
     RefIds:
@@ -672,11 +674,17 @@ MonoBehaviour:
     - rid: 6373417512493383775
       type: {class: DrawEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417512493383776
-      type: {class: AccelerationEffect, ns: , asm: Assembly-CSharp}
-      data: 
     - rid: 6373417512493383778
       type: {class: SlowEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417540641095774
+      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417540641095776
+      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417540641095778
+      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
       data: 
 --- !u!1 &1043884786
 GameObject:
