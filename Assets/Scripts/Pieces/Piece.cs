@@ -15,11 +15,13 @@ public interface IPiece : IBoardComponent
 
     public bool take_damage(IPiece attacker);
     public void move();
+    public void move(List<Vector2Int> moves);
     public void add_effect(IPieceEffect effect);
 
-    public event Action on_destroyed, on_reached, on_effect_updated;
-    public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; }
-    public List<Func<bool, bool>> on_before_moved { get; }
+    public event Action on_destroyed, on_reached, on_effect_updated, on_post_attack;
+    public event Action<IPiece> on_pre_attack;
+    public List<Func<(IPiece attacker, bool damage), bool>> pre_damage_handlers { get; }
+    public List<Func<bool, bool>> pre_move_handlers { get; }
 }
 
 
@@ -28,6 +30,7 @@ public enum Team
     WHITE = 0,
     BLACK = 1
 }
+
 
 public class Piece : IPiece
 {
@@ -39,9 +42,10 @@ public class Piece : IPiece
     public bool is_destroyed { get; private set; } = false;
     public bool is_flipped { get; set; } = false;
 
-    public event Action on_destroyed, on_reached, on_effect_updated;
-    public List<Func<(IPiece attacker, bool damage), bool>> on_before_damage { get; } = new();
-    public List<Func<bool, bool>> on_before_moved { get; } = new();
+    public event Action on_destroyed, on_reached, on_effect_updated, on_post_attack;
+    public event Action<IPiece> on_pre_attack;
+    public List<Func<(IPiece attacker, bool damage), bool>> pre_damage_handlers { get; } = new();
+    public List<Func<bool, bool>> pre_move_handlers { get; } = new();
 
     public Piece(PieceInfo info, Team team)
     {
@@ -60,7 +64,7 @@ public class Piece : IPiece
             return false;
 
         bool damage = true;
-        foreach (var callback in on_before_damage)
+        foreach (var callback in pre_damage_handlers)
             damage = callback((attacker, damage));
         
         if (damage) {
@@ -73,17 +77,22 @@ public class Piece : IPiece
 
     public void move()
     {
+        move(info.moves);
+    }
+
+    public void move(List<Vector2Int> moves)
+    {
         if (Locator.stage_manager.turn_on_team != team || is_destroyed)
             return;
 
         bool will_move = true;
-        foreach (var callback in on_before_moved)
+        foreach (var callback in pre_move_handlers)
             will_move = callback(will_move);
 
         if (!will_move)
             return;
 
-        foreach (Vector2Int d in info.moves)
+        foreach (Vector2Int d in moves)
         {
             Vector2Int dir = d;
             dir.y = team == Team.WHITE ? dir.y : -dir.y;
@@ -103,6 +112,7 @@ public class Piece : IPiece
             BoardTransform target = board_transform.check_dir(dir);
             if (target != null) {
                 IPiece target_piece = target.get_component<Piece>();
+                on_pre_attack?.Invoke(target_piece);
                 if (target_piece.team != team)
                     target_piece.take_damage(this);
                     
@@ -110,6 +120,7 @@ public class Piece : IPiece
                     board_transform.move(dir);
                     check_goal_reached();
                 }
+                on_post_attack?.Invoke();
                 break;
             }
             else

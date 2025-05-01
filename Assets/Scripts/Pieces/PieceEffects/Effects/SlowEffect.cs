@@ -8,15 +8,15 @@ public class SlowEffect : PieceEffect
     public override void apply_effect(IPiece piece)
     {
         base.apply_effect(piece);
-        piece.on_before_moved.Add(on_before_moved);
+        piece.pre_move_handlers.Add(pre_move_handler);
     }
 
     public override void remove_effect()
     {
-        piece.on_before_moved.Remove(on_before_moved);
+        piece.pre_move_handlers.Remove(pre_move_handler);
     }
     
-    private bool on_before_moved(bool will_move)
+    private bool pre_move_handler(bool will_move)
     {
         if (!will_move)
             return false;

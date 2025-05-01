@@ -12,6 +12,7 @@ public class CardManagerView : MonoBehaviour
     private List<GameObject> hand = new();
     private GridPositioner positioner;
     private Card selected_card = null, entered_card = null;
+    private List<Vector2Int> highlighted_pos = new();
     void Awake()
     {
         positioner = GetComponent<GridPositioner>();
@@ -90,12 +91,12 @@ public class CardManagerView : MonoBehaviour
     {
         CardMouseEnterEvent args = (CardMouseEnterEvent)param;
         IStageManager stage_manager = Locator.stage_manager;
-
+    
         if (selected_card is null) {
             set_card_highlight(args.card, true);
             entered_card = args.card;
             if (stage_manager.turn_on_team == Team.WHITE && !stage_manager.is_running)
-                set_highlight_placable_squares(true);
+                highlight_placable_squares((PieceCard)args.card);
         }
     }
     
@@ -106,7 +107,7 @@ public class CardManagerView : MonoBehaviour
         entered_card = null;
         if (selected_card is null) {
             set_card_highlight(card, false);
-            set_highlight_placable_squares(false);
+            unhighlight_placable_squares();
         }
     }
 
@@ -117,7 +118,7 @@ public class CardManagerView : MonoBehaviour
         if (card == selected_card) {
             set_card_highlight(card, false);
             if (Locator.stage_manager.turn_on_team == Team.WHITE)
-                set_highlight_placable_squares(true);
+                highlight_placable_squares((PieceCard)card);
             selected_card = null;
         }
         else {
@@ -135,7 +136,7 @@ public class CardManagerView : MonoBehaviour
         Vector2Int pos = args.pos;
         if (selected_card is null
                 || board_view.board.get_transform(pos) is not null
-                || !board_view.board.get_placable_pos(Team.WHITE).Contains(pos)
+                || !get_placable_pos((PieceCard)selected_card).Contains(pos)
                 || stage_manager.turn_on_team == Team.BLACK
                 || stage_manager.is_running
                 || stage_manager.remain_placements == 0)
@@ -143,7 +144,7 @@ public class CardManagerView : MonoBehaviour
 
         Destroy(find_card_object(selected_card));
         card_manager.remove_from_hand(selected_card);
-        set_highlight_placable_squares(false);
+        unhighlight_placable_squares();
         PieceCard piece_card = (PieceCard)selected_card;
         FactoryLocator.piece_factory.create(piece_card.piece_info, pos, Team.WHITE, piece_card.piece_effects);
         stage_manager.remain_placements -= 1;
@@ -154,22 +155,30 @@ public class CardManagerView : MonoBehaviour
     private void on_turn_started(IEventParam param)
     {
         if (Locator.stage_manager.turn_on_team == Team.WHITE &&
-                (selected_card is not null || entered_card is not null))
-            set_highlight_placable_squares(true);
+                (selected_card ?? entered_card) is PieceCard piece_card)
+            highlight_placable_squares(piece_card);
         else
-            set_highlight_placable_squares(false);
+            unhighlight_placable_squares();
     }
 
     private void on_turn_ended(IEventParam param)
     {
-        set_highlight_placable_squares(false);
+        board_view.unhighlight_squares();
     }
 
-    private void set_highlight_placable_squares(bool enabled)
+    private List<Vector2Int> get_placable_pos(PieceCard piece_card)
     {
-        if (enabled && Locator.stage_manager.remain_placements > 0)
-            board_view.set_highlight_placable_squares(true);
-        else
-            board_view.set_highlight_placable_squares(false);
+        return board_view.board.get_placable_pos(piece_card.get_handlers<IPrePlacementHandler>(), Team.WHITE);
+    }
+
+    private void highlight_placable_squares(PieceCard piece_card)
+    {
+        if (Locator.stage_manager.remain_placements > 0)
+            board_view.highlight_placable_squares(piece_card.get_handlers<IPrePlacementHandler>());
+    }
+
+    private void unhighlight_placable_squares()
+    {
+        board_view.unhighlight_squares();
     }
 }

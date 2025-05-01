@@ -41,7 +41,8 @@ public class Enemy : Player
         Card card = remains[0];
         remains.RemoveAt(0);
         
-        List<Vector2Int> positions = Locator.board.get_placable_pos(Team.BLACK);
+        var handlers = ((PieceCard)card).get_handlers<IPrePlacementHandler>();
+        List<Vector2Int> positions = Locator.board.get_placable_pos(handlers, Team.BLACK);
         if (positions.Count == 0)
             return;
             

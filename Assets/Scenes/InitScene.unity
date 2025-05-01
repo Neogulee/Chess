@@ -641,50 +641,58 @@ MonoBehaviour:
   deck:
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects:
-    - rid: 6373417380572562221
-    - rid: 6373417512493383778
+    - rid: 4774227953970839628
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects:
-    - rid: 6373417512493383773
+    - rid: 4774227953970839634
+    - rid: 4774227953970839633
   - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
-    effects: []
+    effects:
+    - rid: 4774227953970839635
+    - rid: 4774227953970839636
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
     effects:
-    - rid: 6373417512493383775
+    - rid: 6373417562806681675
     - rid: 6373417540641095776
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
-    - rid: 6373417540641095774
+    - rid: 6373417562806681672
+    - rid: 6373417562806681674
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
-    - rid: 6373417512493383769
-    - rid: 6373417540641095778
+    - rid: 4774227953970839629
   references:
     version: 2
     RefIds:
-    - rid: 6373417380572562221
-      type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
+    - rid: 4774227953970839628
+      type: {class: LightSquaredEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417512493383769
-      type: {class: FlipEffect, ns: , asm: Assembly-CSharp}
+    - rid: 4774227953970839629
+      type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417512493383773
-      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
+    - rid: 4774227953970839633
+      type: {class: AdvancedDevelopmentEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417512493383775
-      type: {class: DrawEffect, ns: , asm: Assembly-CSharp}
+    - rid: 4774227953970839634
+      type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417512493383778
-      type: {class: SlowEffect, ns: , asm: Assembly-CSharp}
+    - rid: 4774227953970839635
+      type: {class: AdvancedDevelopmentEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417540641095774
-      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
+    - rid: 4774227953970839636
+      type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
       data: 
     - rid: 6373417540641095776
       type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 6373417540641095778
+    - rid: 6373417562806681672
+      type: {class: KnockbackEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417562806681674
       type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6373417562806681675
+      type: {class: KnockbackEffect, ns: , asm: Assembly-CSharp}
       data: 
 --- !u!1 &1043884786
 GameObject:

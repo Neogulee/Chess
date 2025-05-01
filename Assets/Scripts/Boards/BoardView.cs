@@ -61,10 +61,17 @@ public class BoardView : MonoBehaviour
         return new Vector2(x, y);
     }
 
-    public void set_highlight_placable_squares(bool enabled)
+    public void highlight_placable_squares(HandlerManager<IPrePlacementHandler> handlers)
     {
-        foreach (Vector2Int pos in board.get_placable_pos(0))
+        foreach (Vector2Int pos in board.get_placable_pos(handlers, Team.WHITE))
             set_highlight(pos, enabled);
+    }
+
+    public void unhighlight_squares()
+    {
+        for (int y = 0; y < board.height; y++)
+            for (int x = 0; x < board.width; x++)
+                highlights[y][x].GetComponent<SpriteRenderer>().enabled = false;
     }
 
     private void on_click(Vector2Int pos)

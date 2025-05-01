@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -13,6 +14,12 @@ public enum Axis
 }
 
 
+public interface IPrePlacementHandler : IHandler
+{
+    public List<Vector2Int> handle_pre_placement(List<Vector2Int> positions, Team team);
+}
+
+
 public interface IBoard
 {
     public int width { get; }
@@ -21,8 +28,9 @@ public interface IBoard
     public void add(BoardTransform target);
     public void remove(BoardTransform target);
     public BoardTransform get_transform(Vector2Int pos);
-    public List<Vector2Int> get_placable_pos(Team team);
+    public List<Vector2Int> get_placable_pos(HandlerManager<IPrePlacementHandler> handlers, Team team);
     public int get_back_rank(Team team);
+    public int get_dir(Team team);
     public bool is_back_rank(Team team, int y);
     public bool is_out_of_range(Vector2Int pos, Axis axis=Axis.XY);
     public bool is_available_pos(Vector2Int pos);
@@ -67,22 +75,28 @@ public class Board : IBoard
         return null;
     }
     
-    public List<Vector2Int> get_placable_pos(Team team)
+    public List<Vector2Int> get_placable_pos(HandlerManager<IPrePlacementHandler> handlers, Team team)
     {
-        List<Vector2Int> ret = new();
+        List<Vector2Int> positions = new();
         int y = get_back_rank(team);
         for (int x = 0; x < width; x++)
-        {
-            Vector2Int pos = new(x, y);
-            if (is_available_pos(pos))
-                ret.Add(pos);
-        }
-        return ret;
+            positions.Add(new(x, y));
+        
+        foreach (var handler in handlers)
+            positions = handler.handle_pre_placement(positions, team);
+        
+        positions = positions.Where(x => is_available_pos(x)).ToList();
+        return positions;
     }
     
     public int get_back_rank(Team team)
     {
         return team == Team.WHITE ? 0 : height - 1;
+    }
+
+    public int get_dir(Team team)
+    {
+        return team == Team.WHITE ? 1 : -1;
     }
 
     public bool is_back_rank(Team team, int y)

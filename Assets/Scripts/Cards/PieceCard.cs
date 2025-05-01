@@ -38,4 +38,9 @@ public class PieceCard : Card
         piece_effects.Remove(effect);
         on_effects_updated?.Invoke();
     }
+
+    public HandlerManager<T> get_handlers<T>() where T : IHandler
+    {
+        return new HandlerManager<T>(piece_effects.OfType<T>());
+    }
 }

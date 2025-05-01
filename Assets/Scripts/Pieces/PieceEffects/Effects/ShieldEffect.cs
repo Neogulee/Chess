@@ -7,15 +7,15 @@ public class ShieldEffect : PieceEffect
     public override void apply_effect(IPiece piece)
     {
         base.apply_effect(piece);
-        piece.on_before_damage.Add(on_before_damage);
+        piece.pre_damage_handlers.Add(pre_damage_handler);
     }
 
     public override void remove_effect()
     {
-        piece.on_before_damage.Remove(on_before_damage);
+        piece.pre_damage_handlers.Remove(pre_damage_handler);
     }
 
-    private bool on_before_damage((IPiece attacker, bool damage) args)
+    private bool pre_damage_handler((IPiece attacker, bool damage) args)
     {
         (IPiece attacker, bool damage) = args;
 
