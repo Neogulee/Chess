@@ -661,6 +661,9 @@ MonoBehaviour:
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
     - rid: 4774227953970839629
+  - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+    effects:
+    - rid: 4774227953970839638
   references:
     version: 2
     RefIds:
@@ -681,6 +684,9 @@ MonoBehaviour:
       data: 
     - rid: 4774227953970839636
       type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 4774227953970839638
+      type: {class: BerserkEffect, ns: , asm: Assembly-CSharp}
       data: 
     - rid: 6373417540641095776
       type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}

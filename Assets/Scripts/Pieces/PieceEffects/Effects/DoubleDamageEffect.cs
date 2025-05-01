@@ -12,11 +12,12 @@ public class DoubleDamageEffect : PieceEffect
 
     public override void remove_effect()
     {
+        base.remove_effect();
         piece.on_reached -= on_reached;
     }
     
     private void on_reached()
     {
-        Locator.players[1 - piece.team]?.take_damage(1);
+        Locator.players[piece.team.get_opponent()]?.take_damage(1);
     }
 }

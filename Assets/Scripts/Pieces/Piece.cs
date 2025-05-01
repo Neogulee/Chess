@@ -8,6 +8,7 @@ public interface IPiece : IBoardComponent
 {
     public PieceInfo info { get; }
     public Team team { get; }
+    public Team target_team { get; set; }
     public List<IPieceEffect> effects { get; }
     
     public bool is_destroyed { get; }
@@ -25,10 +26,26 @@ public interface IPiece : IBoardComponent
 }
 
 
+[Flags]
 public enum Team
 {
-    WHITE = 0,
-    BLACK = 1
+    NONE = 0,
+    WHITE = 1,
+    BLACK = 2
+}
+
+
+public static class TeamExtensions
+{
+    public static Team get_opponent(this Team team) 
+    {
+        return (Team.WHITE | Team.BLACK) ^ team;
+    }
+
+    public static bool is_single(this Team team)
+    {
+        return team != Team.NONE && (team & (team - 1)) == 0;
+    }
 }
 
 
@@ -37,6 +54,7 @@ public class Piece : IPiece
     public PieceInfo info { get; private set; }
     public BoardTransform board_transform { get; set; }
     public Team team { get; private set; }
+    public Team target_team { get; set; }
     public List<IPieceEffect> effects { get; private set; } = new();
 
     public bool is_destroyed { get; private set; } = false;
@@ -49,8 +67,12 @@ public class Piece : IPiece
 
     public Piece(PieceInfo info, Team team)
     {
+        if (!team.is_single())
+            throw new ArgumentException($"{team} is not a single flag.", nameof(team));
+            
         this.info = info;
         this.team = team;
+        target_team = team.get_opponent();
     }
 
     public void update()
@@ -95,7 +117,7 @@ public class Piece : IPiece
         foreach (Vector2Int d in moves)
         {
             Vector2Int dir = d;
-            dir.y = team == Team.WHITE ? dir.y : -dir.y;
+            dir.y = Locator.board.get_dir(team);
             
             if (is_flipped)
                 dir.x *= -1;
@@ -113,7 +135,7 @@ public class Piece : IPiece
             if (target != null) {
                 IPiece target_piece = target.get_component<Piece>();
                 on_pre_attack?.Invoke(target_piece);
-                if (target_piece.team != team)
+                if (target_team.HasFlag(target_piece.team))
                     target_piece.take_damage(this);
                     
                 if (!is_destroyed) {
@@ -133,7 +155,7 @@ public class Piece : IPiece
 
     public bool check_goal_reached()
     {
-        Team opponent = 1 - team;
+        Team opponent = team.get_opponent();
         if (Locator.board.is_back_rank(opponent, board_transform.pos.y)) {
             is_destroyed = true;
             Locator.players[opponent].take_damage(1);

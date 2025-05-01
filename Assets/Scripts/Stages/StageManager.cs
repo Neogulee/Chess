@@ -57,7 +57,7 @@ public class StageManager : MonoBehaviour, IStageManager
             return;
         }
             
-        turn_on_team = (Team)((int)turn_on_team ^ 1);
+        turn_on_team = turn_on_team.get_opponent();
 
         start_turn();
 

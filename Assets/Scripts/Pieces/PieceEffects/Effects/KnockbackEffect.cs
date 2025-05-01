@@ -12,6 +12,7 @@ public class KnockbackEffect : PieceEffect
 
     public override void remove_effect()
     {
+        base.remove_effect();
         piece.on_pre_attack -= on_pre_attack;
     }
 

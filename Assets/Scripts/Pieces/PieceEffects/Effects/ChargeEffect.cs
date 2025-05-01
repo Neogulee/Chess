@@ -13,6 +13,7 @@ public class ChargeEffect : PieceEffect
 
     public override void remove_effect()
     {
+        base.remove_effect();
         piece.pre_move_handlers.Remove(pre_move_handler);
     }
     

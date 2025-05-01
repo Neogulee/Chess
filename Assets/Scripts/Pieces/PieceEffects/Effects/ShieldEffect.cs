@@ -12,6 +12,7 @@ public class ShieldEffect : PieceEffect
 
     public override void remove_effect()
     {
+        base.remove_effect();
         piece.pre_damage_handlers.Remove(pre_damage_handler);
     }
 

@@ -1005,7 +1005,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0b903d9666d89949bdd7d2ab7e5a331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 0
+  team: 1
   icon_prefab: {fileID: 7314710679562795256, guid: abb3a91cb9a3cac4d931fcb6553c5dda, type: 3}
 --- !u!4 &1094347759
 Transform:
@@ -1132,7 +1132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0b903d9666d89949bdd7d2ab7e5a331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 1
+  team: 2
   icon_prefab: {fileID: 7314710679562795256, guid: abb3a91cb9a3cac4d931fcb6553c5dda, type: 3}
 --- !u!4 &1501195711
 Transform:

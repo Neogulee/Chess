@@ -12,6 +12,7 @@ public class PainEffect : PieceEffect
 
     public override void remove_effect()
     {
+        base.remove_effect();
         piece.on_destroyed -= on_destroyed;
     }
     
