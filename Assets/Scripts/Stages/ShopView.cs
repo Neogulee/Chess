@@ -8,9 +8,6 @@ using UnityEngine;
 public class ShopView : MonoBehaviour
 {
     public IShop shop { get; private set; }
-
-    [SerializeField]
-    private PieceEffectTable effect_table;
     [SerializeField] 
     private List<PieceInfo> piece_infos;
     [SerializeField]
@@ -23,7 +20,7 @@ public class ShopView : MonoBehaviour
         positioner = GetComponent<GridPositioner>();
         positioner.element_size = FactoryLocator.card_object_factory.card_size;
 
-        shop = new Shop(effect_table, piece_infos);
+        shop = new Shop(piece_infos);
         shop.on_card_added += on_card_added;
         shop.on_card_removed += on_card_removed;
         shop.init_products();

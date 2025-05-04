@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
 [CreateAssetMenu(fileName = "PieceEffectInfo", menuName = "Scriptable Objects/PieceEffectInfo")]
 public class PieceEffectInfo : ScriptableObject
 {
-    // string name;
-    int value;
+    public string effect_name, description;
+    public int value;
+    public List<PieceInfo> excluded_pieces;
 }

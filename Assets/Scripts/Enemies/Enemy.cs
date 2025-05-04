@@ -32,25 +32,34 @@ public class Enemy : Player
 
     public void update()
     {
-        if (Locator.stage_manager.turn_on_team == Team.WHITE)
-            return;
-            
-        if (remains.Count == 0)
-            init_cards();
+        IStageManager stage_manager = Locator.stage_manager;
 
-        Card card = remains[0];
-        remains.RemoveAt(0);
+        if (stage_manager.turn_on_team == Team.WHITE)
+            return;
         
-        var handlers = ((PieceCard)card).get_handlers<IPrePlacementHandler>();
+        while (stage_manager.remain_placements-- > 0)
+        {
+            if (remains.Count == 0)
+                init_cards();
+
+            Card card = remains[0];
+            remains.RemoveAt(0);
+
+            place_piece(card as PieceCard);
+        }
+
+        Locator.event_manager.notify(new EndTurnEvent());
+    }
+
+    public void place_piece(PieceCard piece_card)
+    {
+        var handlers = piece_card.get_handlers<IPrePlacementHandler>();
         List<Vector2Int> positions = Locator.board.get_placable_pos(handlers, Team.BLACK);
         if (positions.Count == 0)
             return;
             
         Vector2Int pos = positions[Random.Range(0, positions.Count - 1)];
-        PieceCard piece_card = (PieceCard)card;
         FactoryLocator.piece_factory.create(piece_card.piece_info, pos, Team.BLACK, piece_card.piece_effects);
-
-        Locator.event_manager.notify(new EndTurnEvent());
     }
 
     public void shuffle()

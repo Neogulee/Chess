@@ -8,9 +8,24 @@ using UnityEngine.UIElements;
 using Unity.Properties;
 
 
-public class PieceEffectPool
+public interface IPieceEffectPool
 {
-    public readonly List<Type> piece_effect_types;
+    public List<Type> piece_effect_types { get; }
+    public List<PieceEffectInfo> piece_effect_infos { get; }
+    public PieceEffectInfo get_info(Type type);
+    public PieceEffectInfo get_info<T>();
+    public Type get_type(PieceEffectInfo info);
+}
+
+
+public class PieceEffectPool : IPieceEffectPool
+{
+    private const string INFOS_PATH = "Infos/PieceEffects";
+
+    public List<Type> piece_effect_types { get; }
+    public List<PieceEffectInfo> piece_effect_infos { get; }
+    private readonly Dictionary<Type, PieceEffectInfo> infos_dict = new();
+    private readonly Dictionary<string, Type> str_to_type = new();
     public PieceEffectPool()
     {
         piece_effect_types = Assembly.GetExecutingAssembly().GetTypes()
@@ -18,5 +33,32 @@ public class PieceEffectPool
                                !type.IsInterface &&
                                !type.IsAbstract)
                 .ToList();
+        piece_effect_infos = Resources.LoadAll<PieceEffectInfo>(INFOS_PATH).ToList();
+        
+        
+        foreach (Type type in piece_effect_types)
+            str_to_type[type.Name] = type;
+        
+        foreach (var info in piece_effect_infos)
+        {
+            str_to_type.TryGetValue(info.name, out Type type);
+            if (type is not null)
+                infos_dict[str_to_type[info.name]] = info;
+        }
+    }
+
+    public PieceEffectInfo get_info(Type type)
+    {
+        return infos_dict[type];
+    }
+
+    public PieceEffectInfo get_info<T>()
+    {
+        return get_info(typeof(T));
+    }
+    
+    public Type get_type(PieceEffectInfo info)
+    {
+        return str_to_type[info.name];
     }
 }

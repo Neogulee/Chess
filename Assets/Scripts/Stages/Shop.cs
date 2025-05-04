@@ -26,12 +26,13 @@ public class Shop : IShop
 
     private Dictionary<Card, int> prices = new();
     private List<PieceInfo> piece_infos;
-    private List<PieceEffectData> effect_data;
+    private List<PieceEffectInfo> effect_infos;
 
-    public Shop(PieceEffectTable table, List<PieceInfo> piece_infos)
+    public Shop(List<PieceInfo> piece_infos)
     {
         this.piece_infos = piece_infos;
-        effect_data = table.effects.OrderBy(x => x.value).ToList();
+        var infos = Locator.piece_effect_pool.piece_effect_infos;
+        effect_infos = infos.OrderBy(x => x.value).ToList();
     }
 
     public void init_products()
@@ -41,7 +42,7 @@ public class Shop : IShop
             Card card = create_random_card(0, i);
             int value = 0;
             foreach (IPieceEffect effect in ((PieceCard)card).piece_effects)
-                value += effect_data.Find(x => x.piece_effect.GetType() == effect.GetType()).value;
+                value += Locator.piece_effect_pool.get_info(effect.GetType()).value;
             add_card(card, calculate_price(value));
         }
     }
@@ -75,12 +76,13 @@ public class Shop : IShop
     {
         System.Random random = new();
         PieceInfo info = piece_infos[random.Next(piece_infos.Count - 1)];
-        var piece_effects = effect_data
+        var piece_effects = effect_infos
                 .Where(x => !x.excluded_pieces.Contains(info))
-                .Select(x => x.piece_effect)
+                .Select(x => FactoryLocator.piece_effect_factory.create(Locator.piece_effect_pool.get_type(x)))
                 .OrderBy(x => random.Next())
                 .Take(effects_cnt)
                 .ToList();
+        
         Card card = FactoryLocator.card_factory.create(new CardData(info, piece_effects));
         return card;
     }
