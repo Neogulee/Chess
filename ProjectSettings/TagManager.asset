@@ -50,5 +50,8 @@ TagManager:
   - name: Deck
     uniqueID: 3173173541
     locked: 0
+  - name: ObjectUI
+    uniqueID: 3509239447
+    locked: 0
   m_RenderingLayers:
   - Default

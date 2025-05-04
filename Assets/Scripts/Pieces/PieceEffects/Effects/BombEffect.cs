@@ -4,6 +4,7 @@ using UnityEngine;
 public class BombEffect : PieceEffect
 {
     private IPiece attacker = null;
+    private bool is_destroyed = false;
 
     public override void apply_effect(IPiece piece)
     {
@@ -27,6 +28,16 @@ public class BombEffect : PieceEffect
     
     private void on_destroyed()
     {
+        is_destroyed = true;
+        attacker.on_post_attack += on_post_attack;
+    }
+
+    private void on_post_attack()
+    {
+        if (!is_destroyed)
+            return;
+            
         attacker?.take_damage(piece);
+        attacker.on_post_attack -= on_post_attack;
     }
 }

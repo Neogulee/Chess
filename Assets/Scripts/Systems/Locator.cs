@@ -18,4 +18,5 @@ public static class Locator
     public static Dictionary<Team, IPlayer> players = new() {{ Team.WHITE, new Player() }, { Team.BLACK, null }};
     public static IPieceEffectIconManager piece_effect_icon_manager;
     public static IFadeManager fade_manager;
+    public static ArrowDrawer arrow_drawer;
 }

@@ -1,37 +1,31 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 
 public interface IStageManager
 {
     public event Action on_stage_ended;
+    public void start_stage();
     public bool is_running { get; }
     public Team turn_on_team { get; }
     public int remain_placements { get; set; }
 }
 
 
-public class StageManager : MonoBehaviour, IStageManager
+public class StageManager : IStageManager
 {
+    [SerializeField]
+    private BoardView board_view;
     public event Action on_stage_ended;
     public bool is_running { get; private set; } = false;
     public Team turn_on_team { get; private set; } = Team.WHITE;
     public int _remain_placements = 1;
-    void Awake()
-    {
-        Invoke("init", 0.02f);
-        Locator.event_manager.register<EndTurnEvent>(end_turn);
-        Locator.stage_manager = this;
-    }
 
-    void OnDestroy()
+    public void start_stage()
     {
-        Locator.stage_manager = null;
-    }
-    
-    public void init()
-    {
+        Locator.event_manager.register<EndTurnEvent>(end_turn);
         Locator.card_manager.init_deck(Locator.deck);
         Locator.card_manager.draw(3);
     }

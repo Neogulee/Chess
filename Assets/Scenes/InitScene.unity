@@ -491,6 +491,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   duration: 0.5
+--- !u!1 &899967536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 899967537}
+  - component: {fileID: 899967538}
+  m_Layer: 0
+  m_Name: Arrow Drawer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &899967537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899967536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1303998689}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &899967538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899967536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32d99765328badb438cf71b04ffa6f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arrow_prefab: {fileID: 7278329753337678593, guid: 6ed90d0801ada744a82000a1dc2955ff, type: 3}
+  width: 0.2
 --- !u!1 &913310239
 GameObject:
   m_ObjectHideFlags: 0
@@ -664,6 +710,9 @@ MonoBehaviour:
   - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
     effects:
     - rid: 4774227953970839638
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects:
+    - rid: 4774228001999814727
   references:
     version: 2
     RefIds:
@@ -687,6 +736,9 @@ MonoBehaviour:
       data: 
     - rid: 4774227953970839638
       type: {class: BerserkEffect, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 4774228001999814727
+      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
       data: 
     - rid: 6373417540641095776
       type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
@@ -1132,6 +1184,7 @@ Transform:
   - {fileID: 1779660309}
   - {fileID: 1235572935}
   - {fileID: 1911381680}
+  - {fileID: 899967537}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1546560453

@@ -24,6 +24,7 @@ public interface IBoard
 {
     public int width { get; }
     public int height { get; }
+    public List<BoardTransform> transforms { get; }
     public void update();
     public void add(BoardTransform target);
     public void remove(BoardTransform target);
@@ -41,7 +42,7 @@ public class Board : IBoard
 {
     [SerializeField] public int width { get; private set; } = 4;
     [SerializeField] public int height { get; private set; } = 6;
-    private List<BoardTransform> transforms = new();
+    public List<BoardTransform> transforms { get; } = new();
     
     public void update()
     {

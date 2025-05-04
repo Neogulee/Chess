@@ -17,6 +17,7 @@ public interface IPiece : IBoardComponent
     public bool take_damage(IPiece attacker);
     public void move();
     public void move(List<Vector2Int> moves);
+    public Vector2Int get_next_pos(Vector2Int move);
     public void add_effect(IPieceEffect effect);
 
     public event Action on_destroyed, on_reached, on_effect_updated, on_post_attack;
@@ -116,21 +117,9 @@ public class Piece : IPiece
 
         foreach (Vector2Int d in moves)
         {
-            Vector2Int dir = d;
-            dir.y = Locator.board.get_dir(team);
-            
-            if (is_flipped)
-                dir.x *= -1;
+            Vector2Int dir = get_next_pos(d);
+            is_flipped = (dir.x * d.x < 0) ^ is_flipped ? !is_flipped : is_flipped;
 
-            IBoard board = board_transform.board;
-            Vector2Int next_pos = board_transform.pos + dir;
-            
-            dir.y = Mathf.Clamp(next_pos.y, 0, board.height - 1) - board_transform.pos.y;
-            if (board_transform.is_out_of_range(dir, Axis.X)) {
-                is_flipped ^= true;
-                dir.x *= -1;
-            }
-                
             BoardTransform target = board_transform.check_dir(dir);
             if (target != null) {
                 IPiece target_piece = target.get_component<Piece>();
@@ -151,6 +140,23 @@ public class Piece : IPiece
             if (is_destroyed || check_goal_reached())
                 break;
         }        
+    }
+
+    public Vector2Int get_next_pos(Vector2Int dir)
+    {
+        dir.y *= Locator.board.get_dir(team);
+        
+        if (is_flipped)
+            dir.x *= -1;
+
+        IBoard board = board_transform.board;
+        Vector2Int next_pos = board_transform.pos + dir;
+        
+        dir.y = Mathf.Clamp(next_pos.y, 0, board.height - 1) - board_transform.pos.y;
+        if (board_transform.is_out_of_range(dir, Axis.X))
+            dir.x *= -1;
+
+        return dir;
     }
 
     public bool check_goal_reached()

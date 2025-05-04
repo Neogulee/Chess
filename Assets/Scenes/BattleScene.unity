@@ -625,7 +625,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 0000000035f8d1b289dfc50c
+  m_ApplyToSortingLayers: 0000000089dfc50c35f8d1b225c922bd97be2ad1
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -727,7 +727,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 789601218}
-  - component: {fileID: 789601217}
+  - component: {fileID: 789601219}
   m_Layer: 0
   m_Name: Stage Manager
   m_TagString: Untagged
@@ -735,19 +735,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &789601217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 789601216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf1109786993b474bb500776e700cd68, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _remain_placements: 1
 --- !u!4 &789601218
 Transform:
   m_ObjectHideFlags: 0
@@ -763,6 +750,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &789601219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789601216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33b8fbc2ce9019743b34617558c6e57e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  board_view: {fileID: 165038132}
 --- !u!1 &840424004
 GameObject:
   m_ObjectHideFlags: 0

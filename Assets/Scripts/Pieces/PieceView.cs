@@ -42,11 +42,11 @@ public class PieceView : MonoBehaviour
 
     private void on_pre_attack(IPiece target)
     {
-        Locator.action_manager.begin_batch_enqueue();
+        // Locator.action_manager.begin_batch_enqueue();
     }
 
     private void on_post_attack()
     {
-        Locator.action_manager.end_batch_enqueue();
+        // Locator.action_manager.end_batch_enqueue();
     }
 }

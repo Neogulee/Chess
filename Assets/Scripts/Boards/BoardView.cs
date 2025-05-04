@@ -61,6 +61,12 @@ public class BoardView : MonoBehaviour
         return new Vector2(x, y);
     }
 
+    public Vector2 get_world_pos(Vector2Int pos)
+    {
+        Vector2 local_pos = get_local_pos(pos);
+        return transform.localToWorldMatrix * new Vector4(local_pos.x, local_pos.y, 0.0f, 1);
+    }
+
     public void highlight_placable_squares(HandlerManager<IPrePlacementHandler> handlers)
     {
         foreach (Vector2Int pos in board.get_placable_pos(handlers, Team.WHITE))
