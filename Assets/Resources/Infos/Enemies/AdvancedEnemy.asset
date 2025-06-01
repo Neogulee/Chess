@@ -14,21 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-    effects:
-    - rid: 6373417380572561724
+    effects: []
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects: []
   - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
-    effects:
-    - rid: 6373417535796674632
+    effects: []
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
     effects: []
-  references:
-    version: 2
-    RefIds:
-    - rid: 6373417380572561724
-      type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 6373417535796674632
-      type: {class: DoubleDamageEffect, ns: , asm: Assembly-CSharp}
-      data: 

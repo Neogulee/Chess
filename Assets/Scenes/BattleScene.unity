@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 165038133}
   - component: {fileID: 165038132}
+  - component: {fileID: 165038134}
   m_Layer: 0
   m_Name: Board
   m_TagString: Untagged
@@ -170,6 +171,20 @@ Transform:
   - {fileID: 516009883}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &165038134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165038131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2938db207437cf442a7c041edf1d8705, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  board_view: {fileID: 165038132}
+  team: 1
 --- !u!1 &416772547
 GameObject:
   m_ObjectHideFlags: 0
@@ -702,7 +717,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefab: {fileID: 4123151643291139081, guid: 452ca62dbdff02b48880344b8769edaf, type: 3}
-  board_view: {fileID: 165038132}
 --- !u!4 &692217442
 Transform:
   m_ObjectHideFlags: 0
@@ -718,51 +732,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &789601216
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 789601218}
-  - component: {fileID: 789601219}
-  m_Layer: 0
-  m_Name: Stage Manager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &789601218
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 789601216}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.14724976, y: -0.76818573, z: 0.037363876}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &789601219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 789601216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 33b8fbc2ce9019743b34617558c6e57e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  board_view: {fileID: 165038132}
 --- !u!1 &840424004
 GameObject:
   m_ObjectHideFlags: 0
@@ -874,8 +843,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1048502017}
-  - component: {fileID: 1048502019}
   - component: {fileID: 1048502018}
+  - component: {fileID: 1048502020}
   m_Layer: 0
   m_Name: Card Manager
   m_TagString: Untagged
@@ -916,7 +885,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   element_size: {x: 0, y: 0}
   count: {x: 0, y: 0}
---- !u!114 &1048502019
+--- !u!114 &1048502020
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -925,10 +894,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1048502016}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8353ec2bb9d44548a9c0be89ad7ed60, type: 3}
+  m_Script: {fileID: 11500000, guid: efed59c9df4a45844bce97c12f103d02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  board_view: {fileID: 165038132}
 --- !u!1 &1094347756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1005,7 +973,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0b903d9666d89949bdd7d2ab7e5a331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 1
   icon_prefab: {fileID: 7314710679562795256, guid: abb3a91cb9a3cac4d931fcb6553c5dda, type: 3}
 --- !u!4 &1094347759
 Transform:
@@ -1031,6 +998,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1474333275}
+  - component: {fileID: 1474333276}
+  - component: {fileID: 1474333277}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -1056,6 +1025,40 @@ Transform:
   - {fileID: 2064288156}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1474333276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474333274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5972bd4308f7e1469064f0795bcff22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  board_view: {fileID: 165038132}
+--- !u!114 &1474333277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474333274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a068b117d24f75842bf690bd2dc7af5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team_views:
+  - team: 1
+    card_manager_view: {fileID: 1048502020}
+    board_highlighter: {fileID: 165038134}
+    hp_view: {fileID: 1094347758}
+  - team: 2
+    card_manager_view: {fileID: 0}
+    board_highlighter: {fileID: 0}
+    hp_view: {fileID: 1501195710}
 --- !u!1 &1501195708
 GameObject:
   m_ObjectHideFlags: 0
@@ -1132,7 +1135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0b903d9666d89949bdd7d2ab7e5a331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 2
   icon_prefab: {fileID: 7314710679562795256, guid: abb3a91cb9a3cac4d931fcb6553c5dda, type: 3}
 --- !u!4 &1501195711
 Transform:
@@ -1251,6 +1253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afcb0d7ea291a04493c360ce44d05e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  team: 1
 --- !u!61 &2064288158
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1304,7 +1307,6 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 165038133}
-  - {fileID: 789601218}
   - {fileID: 692217442}
   - {fileID: 1474333275}
   - {fileID: 840424008}

@@ -386,7 +386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 248c3d10c50434a43a7374226c4a28b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initial_scene: 1
+  initial_scene: 0
 --- !u!4 &337715400
 Transform:
   m_ObjectHideFlags: 0
@@ -685,63 +685,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deck:
-  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
-    - rid: 4774227953970839628
-    - rid: 4774228025814548560
-  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-    effects:
-    - rid: 4774227953970839634
-    - rid: 4774227953970839633
+    - {fileID: 11400000, guid: a09944860b4ea514cbf0c6800b19b7b5, type: 2}
+    - {fileID: 11400000, guid: 883bdc4e3792a2c41b6a7666e8874535, type: 2}
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
+    effects: []
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects:
-    - rid: 4774228024656658503
-  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774228025814548557
-    - rid: 4774228025814548562
-  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774227953970839629
+    - {fileID: 11400000, guid: 8d8d6aee33dec534a9a930181eb4ceba, type: 2}
   - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
     effects:
-    - rid: 4774227953970839638
+    - {fileID: 11400000, guid: f99222b53116a5447921a74fe5d6a3bf, type: 2}
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects:
-    - rid: 4774228001999814727
-  references:
-    version: 2
-    RefIds:
-    - rid: 4774227953970839628
-      type: {class: LightSquaredEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774227953970839629
-      type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774227953970839633
-      type: {class: AdvancedDevelopmentEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774227953970839634
-      type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774227953970839638
-      type: {class: BerserkEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228001999814727
-      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658503
-      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228025814548557
-      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228025814548560
-      type: {class: ChargeEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228025814548562
-      type: {class: LightSquaredEffect, ns: , asm: Assembly-CSharp}
-      data: 
+    - {fileID: 11400000, guid: f53e8df2bd3d18b49870b05043536543, type: 2}
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects:
+    - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
+    - {fileID: 11400000, guid: 653747c02e0a8c3458efddec8447b6db, type: 2}
 --- !u!1 &1043884786
 GameObject:
   m_ObjectHideFlags: 0
@@ -983,11 +945,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <enemies>k__BackingField:
+  - {fileID: 11400000, guid: 6d69822df046c73419438b40763acc64, type: 2}
   - {fileID: 11400000, guid: cd550c3ce83a956408aa0a698cc4e98d, type: 2}
+  - {fileID: 11400000, guid: c361b0d01c3ba48479c7050565ed6568, type: 2}
   - {fileID: 11400000, guid: 770c2870f0fdd7d40b41f618f2bcfcf2, type: 2}
-  - {fileID: 11400000, guid: 360854f28ee688145a626b9b692f6f2f, type: 2}
-  - {fileID: 11400000, guid: 85c90dfad78f0974ea4ee088205f3e02, type: 2}
-  - {fileID: 11400000, guid: 6a96a15e33cdf3f44bd478dbb7f1f03c, type: 2}
 --- !u!1 &1251172709
 GameObject:
   m_ObjectHideFlags: 0
@@ -1171,10 +1132,10 @@ Transform:
   m_Children:
   - {fileID: 1653519431}
   - {fileID: 1022738619}
-  - {fileID: 1779660309}
   - {fileID: 1235572935}
   - {fileID: 1911381680}
   - {fileID: 899967537}
+  - {fileID: 1691590125}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1546560453
@@ -1390,7 +1351,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   piece_card_prefab: {fileID: 2871341592292281284, guid: 6eb6ef70a0c8a834493300a088dd6e5a, type: 3}
---- !u!1 &1779660308
+--- !u!1 &1691590124
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1398,22 +1359,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1779660309}
-  - component: {fileID: 1779660310}
+  - component: {fileID: 1691590125}
+  - component: {fileID: 1691590126}
   m_Layer: 0
-  m_Name: System Managers
+  m_Name: Managers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1779660309
+--- !u!4 &1691590125
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779660308}
+  m_GameObject: {fileID: 1691590124}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -1422,16 +1383,16 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1303998689}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1779660310
+--- !u!114 &1691590126
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779660308}
+  m_GameObject: {fileID: 1691590124}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e43c7ee47c48b2145894a93bbcc76dc4, type: 3}
+  m_Script: {fileID: 11500000, guid: 94a350eabe5366b4695cde742fb840e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1782390253

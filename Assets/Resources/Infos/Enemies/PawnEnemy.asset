@@ -14,26 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-    effects:
-    - rid: 6373417380800102691
-    - rid: 6373417380800102693
-  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-    effects:
-    - rid: 6373417380800102695
+    effects: []
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects: []
-  references:
-    version: 2
-    RefIds:
-    - rid: 6373417380800102691
-      type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
-      data:
-        <value>k__BackingField: 3
-    - rid: 6373417380800102693
-      type: {class: SlowEffect, ns: , asm: Assembly-CSharp}
-      data:
-        <value>k__BackingField: -3
-    - rid: 6373417380800102695
-      type: {class: BombEffect, ns: , asm: Assembly-CSharp}
-      data:
-        <value>k__BackingField: 3
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects: []

@@ -14,45 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774228024656658504
-  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774228024656658506
-  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774228024656658513
-    - rid: 4774228024656658517
-  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774228024656658516
-    - rid: 4774228024656658518
-  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects:
-    - rid: 4774228024656658520
+    effects: []
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects: []
-  references:
-    version: 2
-    RefIds:
-    - rid: 4774228024656658504
-      type: {class: AccelerationEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658506
-      type: {class: AdvancedDevelopmentEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658513
-      type: {class: DarkSquaredEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658516
-      type: {class: LightSquaredEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658517
-      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658518
-      type: {class: TeleportEffect, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4774228024656658520
-      type: {class: FlipEffect, ns: , asm: Assembly-CSharp}
-      data: 
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects: []
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects: []

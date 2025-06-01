@@ -9,11 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f892b2bf933b1e4282656693d0258a1, type: 3}
+  m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: PainEffect
   m_EditorClassIdentifier: 
-  effect_name: "\uACE0\uD1B5"
-  description: "\uC774 \uAE30\uBB3C\uC774 \uD30C\uAD34\uB420 \uB54C \uD50C\uB808\uC774\uC5B4\uC5D0\uAC8C
-    \uD53C\uD574 1\uC744 \uC785\uD799\uB2C8\uB2E4."
-  value: -3
+  effect_name: 
+  description: 
+  value: -2
   excluded_pieces: []

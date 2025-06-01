@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f892b2bf933b1e4282656693d0258a1, type: 3}
+  m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: AccelerationEffect
   m_EditorClassIdentifier: 
   effect_name: "\uAC00\uC18D"
-  description: "\uAE30\uBB3C\uC744 1\uAC1C \uB354 \uBC30\uCE58\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+  description: 
   value: 4
   excluded_pieces: []

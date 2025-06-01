@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f892b2bf933b1e4282656693d0258a1, type: 3}
+  m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: FlipEffect
   m_EditorClassIdentifier: 
-  effect_name: "\uBC18\uC804"
-  description: "\uCD08\uAE30 \uC774\uB3D9 \uBC29\uD5A5\uC774 \uC67C\uCABD\uC774 \uB429\uB2C8\uB2E4."
+  effect_name: 
+  description: 
   value: 0
   excluded_pieces:
   - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
