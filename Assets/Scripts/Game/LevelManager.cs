@@ -58,12 +58,14 @@ public class LevelManager : MonoBehaviour, ILevelManager
         IPlayerController human_controller = new HumanPlayer(
             human_player,
             human_card_manager,
-            placement_system
+            placement_system,
+            system_manager.piece_factory
         );
         IPlayerController ai_controller = new AIPlayer(
             ai_player,
             ai_card_manager,
-            placement_system
+            placement_system,
+            system_manager.piece_factory
         );
 
         Dictionary<Team, IPlayerController> controllers = new() {
@@ -76,7 +78,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
             controllers
         );
 
-        ViewLocator.ui_manager.init(system_manager, board);
+        ViewLocator.view_manager.init(system_manager, board);
         StageLocator.stage_ui_manager.init(stage_state, controllers);
         stage_manager.on_stage_ended += on_stage_ended;
         system_manager.late_init();

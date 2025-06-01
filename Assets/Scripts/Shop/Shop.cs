@@ -34,8 +34,7 @@ public class Shop : IShop
     public Shop(List<PieceInfo> piece_infos)
     {
         this.piece_infos = piece_infos;
-        var infos = Locator.piece_effect_pool.piece_effect_infos;
-        effect_infos = infos.OrderBy(x => x.value).ToList();
+        effect_infos = PieceEffectPool.piece_effect_infos.OrderBy(x => x.value).ToList();
     }
 
     public void init_products()

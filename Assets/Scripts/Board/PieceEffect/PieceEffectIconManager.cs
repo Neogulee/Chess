@@ -8,29 +8,17 @@ using UnityEngine;
 
 namespace Board.PieceEffect
 {
-    public interface IPieceEffectIconManager
-    {
-        public string get_icon_string(List<IPieceEffect> effects);
-        public string get_icon_string(List<PieceEffectInfo> effects);
-    }
-
-    public class PieceEffectIconManager : MonoBehaviour, IPieceEffectIconManager
+    public static class PieceEffectIconManager
     {
         private const string EFFECT_CLASS_SUFFIX = "Effect";
-        private TMP_SpriteAsset effect_sprite_asset;
+        private static readonly TMP_SpriteAsset effect_sprite_asset = TMP_Settings.defaultSpriteAsset;
 
-        void Awake()
-        {
-            Locator.piece_effect_icon_manager = this;
-            effect_sprite_asset = TMP_Settings.defaultSpriteAsset;
-        }
-
-        public string get_icon_string(List<IPieceEffect> effects)
+        public static string get_icon_string(List<IPieceEffect> effects)
         {
             return get_icon_string(effects.Select(x => x.info).ToList());
         }
 
-        public string get_icon_string(List<PieceEffectInfo> effects)
+        public static string get_icon_string(List<PieceEffectInfo> effects)
         {
             string text = "";
             foreach (var effect in effects)

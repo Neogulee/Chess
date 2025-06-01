@@ -6,24 +6,28 @@ using UnityEngine;
 
 namespace Board
 {
-    public class UIManager : MonoBehaviour
+    public class ViewManager : MonoBehaviour
     {
         [SerializeField]
         private BoardView board_view;
+        [SerializeField]
+        private PieceObjcetFactory piece_object_factory;
         private DirectionDrawer direction_drawer;
         private IBoard board;
 
         void Awake()
         {
-            ViewLocator.ui_manager = this;
+            ViewLocator.view_manager = this;
         }
 
         public void init(ISystemManager system_manager, IBoard board)
         {
             ViewLocator.init();
             this.board = board;
+            ViewLocator.view_manager = this;
             ViewLocator.object_manager.init(system_manager.get_system<EntitySystem>());
             ViewLocator.board_view = board_view;
+            ViewLocator.piece_object_factory = piece_object_factory;
             board_view.init(board.width, board.height);
             direction_drawer = new(system_manager.get_system<PieceSystem>());
 

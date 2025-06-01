@@ -10,25 +10,17 @@ using Unity.Properties;
 
 namespace Board.PieceEffect
 {
-    public interface IPieceEffectPool
-    {
-        public List<Type> piece_effect_types { get; }
-        public List<PieceEffectInfo> piece_effect_infos { get; }
-        public PieceEffectInfo get_info(Type type);
-        public PieceEffectInfo get_info<T>();
-        public Type get_type(PieceEffectInfo info);
-    }
-
-
-    public class PieceEffectPool : IPieceEffectPool
+    public static class PieceEffectPool
     {
         private const string INFOS_PATH = "Infos/PieceEffects";
 
-        public List<Type> piece_effect_types { get; }
-        public List<PieceEffectInfo> piece_effect_infos { get; }
-        private readonly Dictionary<Type, PieceEffectInfo> infos_dict = new();
-        private readonly Dictionary<string, Type> str_to_type = new();
-        public PieceEffectPool()
+        public static readonly List<Type> piece_effect_types;
+        public static readonly List<PieceEffectInfo> piece_effect_infos;
+
+        private static readonly Dictionary<Type, PieceEffectInfo> infos_dict = new();
+        private static readonly Dictionary<string, Type> str_to_type = new();
+        
+        static PieceEffectPool()
         {
             piece_effect_types = Assembly.GetExecutingAssembly().GetTypes()
                     .Where(type => typeof(IPieceEffect).IsAssignableFrom(type) &&
@@ -36,11 +28,11 @@ namespace Board.PieceEffect
                                    !type.IsAbstract)
                     .ToList();
             piece_effect_infos = Resources.LoadAll<PieceEffectInfo>(INFOS_PATH).ToList();
-        
-        
+
+
             foreach (Type type in piece_effect_types)
                 str_to_type[type.Name] = type;
-        
+
             foreach (var info in piece_effect_infos)
             {
                 str_to_type.TryGetValue(info.name, out Type type);
@@ -49,17 +41,17 @@ namespace Board.PieceEffect
             }
         }
 
-        public PieceEffectInfo get_info(Type type)
+        public static PieceEffectInfo get_info(Type type)
         {
             return infos_dict[type];
         }
 
-        public PieceEffectInfo get_info<T>()
+        public static PieceEffectInfo get_info<T>()
         {
             return get_info(typeof(T));
         }
     
-        public Type get_type(PieceEffectInfo info)
+        public static Type get_type(PieceEffectInfo info)
         {
             return str_to_type[info.name];
         }

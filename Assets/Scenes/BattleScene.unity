@@ -1038,6 +1038,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   board_view: {fileID: 165038132}
+  piece_object_factory: {fileID: 692217441}
 --- !u!114 &1474333277
 MonoBehaviour:
   m_ObjectHideFlags: 0

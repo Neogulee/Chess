@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Board;
+using Board.PieceEffect;
 using TMPro;
 using UnityEngine;
 using UnityEngine.VFX;
@@ -26,6 +27,6 @@ public class PieceView : MonoBehaviour
 
     public void on_effect_updated()
     {
-        effect_icons.text = Locator.piece_effect_icon_manager.get_icon_string(piece.effects);
+        effect_icons.text = PieceEffectIconManager.get_icon_string(piece.effects);
     }
 }

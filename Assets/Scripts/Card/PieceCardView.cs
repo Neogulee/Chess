@@ -1,4 +1,5 @@
 using System;
+using Board.PieceEffect;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +24,6 @@ public class PieceCardView : CardView
 
     public void update_effect_icons()
     {
-        effect_icons.text = Locator.piece_effect_icon_manager.get_icon_string(piece_card.piece_effects);
+        effect_icons.text = PieceEffectIconManager.get_icon_string(piece_card.piece_effects);
     }
 }

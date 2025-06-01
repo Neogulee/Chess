@@ -10,8 +10,12 @@ public class HumanPlayer : PlayerController
     private IStageState stage_state;
     private ITurnState turn_state;
 
-    public HumanPlayer(IPlayer player, ICardManager card_manager, PlacementSystem placement_system)
-            : base(player, card_manager, placement_system)
+    public HumanPlayer(
+        IPlayer player,
+        ICardManager card_manager,
+        PlacementSystem placement_system,
+        PieceFactory piece_factory)
+            : base(player, card_manager, placement_system, piece_factory)
     { 
         StageLocator.event_manager.register<CardSelectedEvent>(on_card_selected);
         StageLocator.event_manager.register<SquareClickedEvent>(on_square_clicked);

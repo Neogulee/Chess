@@ -17,6 +17,7 @@ namespace Board
         public void end_turn(IStageState stage_state, ITurnState turn_state);
         public void late_init();
         public T get_system<T>() where T : ISystem;
+        public PieceFactory piece_factory { get; }
     }
 
 
@@ -31,7 +32,7 @@ namespace Board
         private PlacementSystem placement_system;
         private TransformSystem transform_system;
         private EntitySystem entity_system;
-        private PieceFactory piece_factory;
+        public PieceFactory piece_factory { get; private set; }
         private PieceEffectFactory piece_effect_factory;
 
         public SystemManager(IBoard board)
@@ -40,11 +41,10 @@ namespace Board
             transform_system = new();
             entity_system = new(board);
             piece_system = new(entity_system, transform_system, piece_handler_system);
-            piece_effect_factory = new(this, Locator.piece_effect_pool);
+            piece_effect_factory = new(this);
             piece_effect_system = new(piece_effect_factory);
             piece_factory = new(entity_system, piece_effect_system);
             placement_system = new(piece_effect_factory);
-            FactoryLocator.piece_factory = piece_factory;
 
             systems.Add(piece_system);
             systems.Add(piece_effect_system);
