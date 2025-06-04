@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: TeleportEffect
   m_EditorClassIdentifier: 
-  effect_name: 
-  description: 
+  effect_name: "\uD154\uB808\uD3EC\uD2B8"
+  description: "\uBCF4\uB4DC \uC88C\uC6B0 \uACBD\uACC4\uB97C \uB118\uC5B4\uAC08 \uC218
+    \uC788\uC2B5\uB2C8\uB2E4."
   value: 0
   excluded_pieces:
   - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}

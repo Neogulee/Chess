@@ -48,6 +48,8 @@ public class DirectionDrawer
             foreach (Vector2Int move in piece.info.moves)
             {
                 current += piece_system.get_next_move(board, entity, move);
+                if (board.is_out_of_range(current))
+                    break;
 
                 Vector2 to = board_view.get_world_pos(current);
                 var (color, offset) = arrows_info[piece.team];

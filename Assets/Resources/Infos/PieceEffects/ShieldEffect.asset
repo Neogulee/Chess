@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: ShieldEffect
   m_EditorClassIdentifier: 
-  effect_name: 
-  description: 
+  effect_name: "\uBCF4\uD638\uB9C9"
+  description: "\uCCAB \uBC88\uC9F8 \uD53C\uD574\uB97C \uB9C9\uC2B5\uB2C8\uB2E4."
   value: 4
   excluded_pieces: []

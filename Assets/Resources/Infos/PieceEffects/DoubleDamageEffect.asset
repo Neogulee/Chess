@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: DoubleDamageEffect
   m_EditorClassIdentifier: 
   effect_name: 
-  description: 
+  description: "\uC801 \uC9C4\uD615\uC5D0 \uB3C4\uCC29\uD588\uC744 \uB54C, \uD50C\uB808\uC774\uC5B4\uC5D0\uAC8C
+    \uD53C\uD574\uB97C 1 \uB354 \uC785\uD799\uB2C8\uB2E4."
   value: 2
   excluded_pieces: []

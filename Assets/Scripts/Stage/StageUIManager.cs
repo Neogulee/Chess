@@ -11,6 +11,7 @@ public struct TeamView
     public CardManagerView card_manager_view;
     public BoardHighlighter board_highlighter;
     public HPView hp_view;
+    public DescriptView descript_view;
 }
 
 
@@ -31,6 +32,7 @@ public class StageUIManager : MonoBehaviour
             view.card_manager_view?.init(stage_state.get_card_manager(view.team));
             view.board_highlighter?.init(controllers[view.board_highlighter.team], stage_state.board);
             view.hp_view?.init(stage_state.get_player(view.team));
+            view.descript_view?.init(stage_state.board);
         }
     }
 }

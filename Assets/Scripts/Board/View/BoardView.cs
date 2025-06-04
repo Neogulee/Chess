@@ -38,9 +38,10 @@ public class BoardView : MonoBehaviour
                 square.transform.localPosition = get_local_pos(new Vector2Int(x, y));
                 square.transform.localScale = new Vector3(square_width, square_height);
                 int tx = x, ty = y;
-                square.GetComponent<SquareView>().mouse_down += () => {
-                    on_click(new Vector2Int(tx, ty));
-                };
+                SquareView square_view = square.GetComponent<SquareView>();
+                square_view.mouse_down += () => { on_clicked(new Vector2Int(tx, ty)); };
+                square_view.mouse_entered += () => { on_mouse_entered(new Vector2Int(tx, ty)); };
+                square_view.mouse_exited += () => { on_mouse_exited(new Vector2Int(tx, ty)); };
                 squares.Last().Add(square);
 
                 GameObject highlight = Instantiate(highlight_prefab, square.transform);
@@ -79,8 +80,18 @@ public class BoardView : MonoBehaviour
                     renderer.enabled = false;
     }
 
-    private void on_click(Vector2Int pos)
+    private void on_clicked(Vector2Int pos)
     {
         StageLocator.event_manager.notify(new SquareClickedEvent(pos));
+    }
+
+    private void on_mouse_entered(Vector2Int pos)
+    {
+        StageLocator.event_manager.notify(new SquareMouseEnteredEvent(pos));
+    }
+    
+    private void on_mouse_exited(Vector2Int pos)
+    {
+        StageLocator.event_manager.notify(new SquareMouseExitedEvent(pos));
     }
 }

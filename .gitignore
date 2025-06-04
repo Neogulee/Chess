@@ -63,3 +63,5 @@ UserSettings/
 .vsconfig
 ProjectSettings/SceneTemplateSettings.json
 ProjectSettings/ShaderGraphSettings.asset
+
+omnisharp.json

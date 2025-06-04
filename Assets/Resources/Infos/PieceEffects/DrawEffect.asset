@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: DrawEffect
   m_EditorClassIdentifier: 
-  effect_name: 
-  description: 
+  effect_name: "\uB4DC\uB85C\uC6B0"
+  description: "\uBC30\uCE58\uD588\uC744 \uB54C \uCE74\uB4DC\uB97C 1 \uC7A5 \uBF51\uC2B5\uB2C8\uB2E4."
   value: 3
   excluded_pieces: []

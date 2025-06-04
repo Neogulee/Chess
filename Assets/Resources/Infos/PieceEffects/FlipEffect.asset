@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 894169398ccb4d5468547498f239c7bb, type: 3}
   m_Name: FlipEffect
   m_EditorClassIdentifier: 
-  effect_name: 
-  description: 
+  effect_name: "\uBC18\uC804"
+  description: "\uCD08\uAE30 \uC774\uB3D9 \uBC29\uD5A5\uC774 \uBC18\uB300\uC785\uB2C8\uB2E4."
   value: 0
   excluded_pieces:
   - {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}

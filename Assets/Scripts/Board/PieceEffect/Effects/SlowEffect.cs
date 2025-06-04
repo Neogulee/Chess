@@ -6,7 +6,7 @@ namespace Board.PieceEffect
 {
     public class SlowEffect : PieceEffect, IPreMoveHandler
     {
-        private bool is_moved_last = true;
+        private bool is_moved_last = false;
 
         public void on_pre_move(PieceContext context, ref bool will_move)
         {

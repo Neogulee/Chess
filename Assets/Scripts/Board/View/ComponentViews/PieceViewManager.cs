@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.VFX;
 
 
-public class PieceEffectViewManager : ComponentViewManager<PieceEffectSystem, Piece, PieceView>
+public class PieceViewManager : ComponentViewManager<PieceEffectSystem, Piece, PieceView>
 {
     public override void bind(PieceEffectSystem system)
     {
