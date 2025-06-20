@@ -12,6 +12,9 @@ public interface ICardManager
     public Card draw();
     public List<Card> draw(int count);
     public void remove_from_hand(Card card);
+    public void remove_from_hand(int idx);
+    public int count { get; }
+    public int max_count { get; }
 }
 
 
@@ -21,6 +24,7 @@ public class CardManager : ICardManager
     private readonly List<Card> deck;
     private List<Card> hand = new();
     private List<Card> draw_pile;
+    public int max_count { get; private set; } = 6;
 
     public CardManager(List<Card> deck)
     {
@@ -36,12 +40,14 @@ public class CardManager : ICardManager
 
     public void shuffle()
     {
-        var random = new System.Random();
-        draw_pile = draw_pile.OrderBy(x => random.Next()).Take(draw_pile.Count).ToList();
+        draw_pile = draw_pile.OrderBy(x => Locator.random.Next()).Take(draw_pile.Count).ToList();
     }
 
     public Card draw()
     {
+        if (count >= max_count)
+            return null;
+            
         if (draw_pile.Count == 0)
             refill_draw_pile();
 
@@ -71,5 +77,16 @@ public class CardManager : ICardManager
 
         hand.Remove(card);
         on_card_removed?.Invoke(card);
+    }
+
+    public void remove_from_hand(int idx)
+    {
+        if (0 <= idx && idx < count)
+            remove_from_hand(hand[idx]);
+    }
+
+    public int count
+    {
+        get { return hand.Count(); }
     }
 }

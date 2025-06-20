@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 
 
+public interface IEventParam { }
+
+
 public interface IEventManager
 {
     public void register<T>(Action<T> action) where T : IEventParam;

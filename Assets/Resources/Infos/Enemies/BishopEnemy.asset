@@ -14,10 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects: []
+    effects:
+    - {fileID: 11400000, guid: 883bdc4e3792a2c41b6a7666e8874535, type: 2}
+    - {fileID: 11400000, guid: ae4d153eed593714fb1ad520ce049be4, type: 2}
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects: []
+    effects:
+    - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
+    - {fileID: 11400000, guid: 653747c02e0a8c3458efddec8447b6db, type: 2}
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects: []
+    effects:
+    - {fileID: 11400000, guid: 4bd48a86dabcdd14083169f9b882153f, type: 2}
+    - {fileID: 11400000, guid: f53e8df2bd3d18b49870b05043536543, type: 2}
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
-    effects: []
+    effects:
+    - {fileID: 11400000, guid: eeea3b5efe915264abb2a7bbab1706fc, type: 2}
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects:
+    - {fileID: 11400000, guid: 8d8d6aee33dec534a9a930181eb4ceba, type: 2}
+    - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
+    effects:
+    - {fileID: 11400000, guid: 883bdc4e3792a2c41b6a7666e8874535, type: 2}
+    - {fileID: 11400000, guid: a09944860b4ea514cbf0c6800b19b7b5, type: 2}

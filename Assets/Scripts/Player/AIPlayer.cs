@@ -25,7 +25,7 @@ public class AIPlayer : PlayerController
             if (positions.Count() == 0)
                 break;
 
-            Vector2Int pos = positions[UnityEngine.Random.Range(0, positions.Count() - 1)];
+            Vector2Int pos = positions[Locator.random.Next(positions.Count())];
             place_piece(stage_state.board, pos, card as PieceCard);
         }
 

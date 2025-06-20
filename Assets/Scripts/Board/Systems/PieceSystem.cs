@@ -6,6 +6,12 @@ using UnityEngine;
 
 namespace Board
 {
+    public enum PieceDestructionType
+    {
+        DEFAULT,
+        REACHED
+    };
+
     public class PieceSystem : ISystem
     {
         private EntitySystem entity_system;
@@ -25,7 +31,8 @@ namespace Board
         public void update(IStageState stage_state, ITurnState turn_state)
         {
             var entities = stage_state.board.get_entities<Piece>().ToList();
-            entities.Sort((a, b) => {
+            entities.Sort((a, b) =>
+            {
                 var ta = a.transform;
                 var tb = b.transform;
                 if (ta.pos.y != tb.pos.y)
@@ -43,13 +50,12 @@ namespace Board
                     turn_state
                 );
                 move(context);
-                // Debug.Log($"{context.piece.info.name}, {context.entity.transform.pos}");
             }
         }
 
-        public void destroy(PieceContext context)
+        public void destroy(PieceContext context, PieceDestructionType destruction_type=PieceDestructionType.DEFAULT)
         {
-            piece_handler_system.on_destroyed(context);
+            piece_handler_system.on_destroyed(context, destruction_type);
             context.piece.is_destroyed = true;
             entity_system.destroy(context.entity);
         }
@@ -71,7 +77,7 @@ namespace Board
 
             if (damage)
                 destroy(target_context);
-                
+
             return damage;
         }
 
@@ -101,13 +107,15 @@ namespace Board
                 piece.is_flipped = (dir.x * d.x < 0) ^ piece.is_flipped ? !piece.is_flipped : piece.is_flipped;
 
                 IEntity target = transform_system.check_dir(board, entity.transform, dir);
-                if (target != null) {
+                if (target != null)
+                {
                     Piece target_piece = target.get_component<Piece>();
                     piece_handler_system.on_pre_attack(context, target);
                     if (piece.target_team.HasFlag(target_piece.team))
                         attack(context, target);
-                    
-                    if (!piece.is_destroyed) {
+
+                    if (!piece.is_destroyed)
+                    {
                         transform_system.move(board, entity, dir);
                         check_goal_reached(context);
                     }
@@ -119,7 +127,7 @@ namespace Board
 
                 if (piece.is_destroyed || check_goal_reached(context))
                     break;
-            }        
+            }
         }
 
         public Vector2Int get_next_move(IBoard board, IEntity entity, Vector2Int dir)
@@ -127,7 +135,7 @@ namespace Board
             Piece piece = entity.get_component<Piece>();
 
             dir.y *= board.get_dir(piece.team);
-        
+
             if (piece.is_flipped)
                 dir.x *= -1;
 
@@ -147,14 +155,15 @@ namespace Board
             IStageState stage_state = context.stage_state;
 
             Team opponent = piece.team.get_opponent();
-            if (stage_state.board.is_back_rank(opponent, entity.transform.pos.y)) {
-                destroy(context);
+            if (stage_state.board.is_back_rank(opponent, entity.transform.pos.y))
+            {
+                destroy(context, PieceDestructionType.REACHED);
                 stage_state.get_player(piece.team.get_opponent()).take_damage(1);
                 piece_handler_system.on_reached(context);
                 return true;
             }
             return false;
         }
-    
+
     }
 }

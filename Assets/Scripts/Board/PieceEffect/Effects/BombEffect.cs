@@ -12,9 +12,10 @@ namespace Board.PieceEffect
             this.attacker = attacker;
         }
 
-        public void on_destroyed(PieceContext context)
+        public void on_destroyed(PieceContext context, PieceDestructionType destruction_type)
         {
-            system_manager.get_system<PieceSystem>().attack(context, attacker);
+            if (destruction_type == PieceDestructionType.DEFAULT)
+                system_manager.get_system<PieceSystem>().attack(context, attacker);
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Board;
 using Board.PieceEffect;
+using Unity.VisualScripting;
 
 
 public class PieceCard : Card
@@ -19,7 +20,7 @@ public class PieceCard : Card
     public PieceCard(PieceInfo piece_info, List<PieceEffectInfo> piece_effects)
     {
         this.piece_info = piece_info;
-        this.piece_effects = piece_effects;
+        this.piece_effects = new(piece_effects);
     }
 
     public override Card clone()

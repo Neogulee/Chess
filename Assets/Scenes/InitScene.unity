@@ -687,8 +687,8 @@ MonoBehaviour:
   deck:
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
-    - {fileID: 11400000, guid: a09944860b4ea514cbf0c6800b19b7b5, type: 2}
     - {fileID: 11400000, guid: 883bdc4e3792a2c41b6a7666e8874535, type: 2}
+    - {fileID: 11400000, guid: ae4d153eed593714fb1ad520ce049be4, type: 2}
   - info: {fileID: 11400000, guid: 4019be5e80002b949b68180fa5b6c2c8, type: 2}
     effects: []
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
@@ -946,9 +946,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <enemies>k__BackingField:
   - {fileID: 11400000, guid: 6d69822df046c73419438b40763acc64, type: 2}
-  - {fileID: 11400000, guid: cd550c3ce83a956408aa0a698cc4e98d, type: 2}
-  - {fileID: 11400000, guid: c361b0d01c3ba48479c7050565ed6568, type: 2}
   - {fileID: 11400000, guid: 770c2870f0fdd7d40b41f618f2bcfcf2, type: 2}
+  - {fileID: 11400000, guid: cd550c3ce83a956408aa0a698cc4e98d, type: 2}
+  - {fileID: 11400000, guid: 360854f28ee688145a626b9b692f6f2f, type: 2}
 --- !u!1 &1251172709
 GameObject:
   m_ObjectHideFlags: 0

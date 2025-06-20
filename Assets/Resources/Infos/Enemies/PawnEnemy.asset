@@ -14,8 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-    effects: []
+    effects:
+    - {fileID: 11400000, guid: c75f7f9dc9425c947b2e2ba82a04af3c, type: 2}
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects:
+    - {fileID: 11400000, guid: f53e8df2bd3d18b49870b05043536543, type: 2}
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
     effects: []
   - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
-    effects: []
+    effects:
+    - {fileID: 11400000, guid: a09944860b4ea514cbf0c6800b19b7b5, type: 2}
+  - info: {fileID: 11400000, guid: 99e98fdf412707b4c888a29ac9297d51, type: 2}
+    effects:
+    - {fileID: 11400000, guid: eeea3b5efe915264abb2a7bbab1706fc, type: 2}
+    - {fileID: 11400000, guid: 8d8d6aee33dec534a9a930181eb4ceba, type: 2}

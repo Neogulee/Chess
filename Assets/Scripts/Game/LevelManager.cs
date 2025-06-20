@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -42,18 +43,22 @@ public class LevelManager : MonoBehaviour, ILevelManager
         ISystemManager system_manager = new SystemManager(board);
         PlacementSystem placement_system = system_manager.get_system<PlacementSystem>();
 
-        IPlayer ai_player = new Player(Team.BLACK, 1);
+        IPlayer ai_player = new Player(Team.BLACK, 10);
         ICardManager human_card_manager = new CardManager(Locator.deck.get_cards());
         ICardManager ai_card_manager = new CardManager(
             enemies[current_stage].deck
                     .Select(card => FactoryLocator.card_factory.create(card) as Card).ToList()
         );
-
+        
         IStageState stage_state = new StageState(
             board,
             new() { { Team.WHITE, human_player }, { Team.BLACK, ai_player } },
             new() { { Team.WHITE, human_card_manager }, { Team.BLACK, ai_card_manager } }
         );
+        
+        new DamageOnPieceDestroyedRule().init(stage_state, Team.BLACK);
+        IStageRuleManager stage_rule_manager = new StageRuleManager();
+        stage_rule_manager.create_random_rule(stage_state);
 
         IPlayerController human_controller = new HumanPlayer(
             human_player,
@@ -79,7 +84,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
         );
 
         ViewLocator.view_manager.init(system_manager, board);
-        StageLocator.stage_ui_manager.init(stage_state, controllers);
+        StageLocator.stage_ui_manager.init(stage_state, controllers, stage_rule_manager);
         stage_manager.on_stage_ended += on_stage_ended;
         system_manager.late_init();
 

@@ -29,7 +29,7 @@ namespace Board
 
     public interface IDestroyedHandler : IPieceHandler
     { 
-        public void on_destroyed(PieceContext context);
+        public void on_destroyed(PieceContext context, PieceDestructionType type);
     }
 
     public interface IReachedHandler : IPieceHandler

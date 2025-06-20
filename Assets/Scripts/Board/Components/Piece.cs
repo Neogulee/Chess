@@ -12,13 +12,14 @@ namespace Board
     {
         NONE = 0,
         WHITE = 1,
-        BLACK = 2
+        BLACK = 2,
+        ALL = 3,
     }
 
 
     public static class TeamExtensions
     {
-        public static Team get_opponent(this Team team) 
+        public static Team get_opponent(this Team team)
         {
             return (Team.WHITE | Team.BLACK) ^ team;
         }
@@ -26,6 +27,12 @@ namespace Board
         public static bool is_single(this Team team)
         {
             return team != Team.NONE && (team & (team - 1)) == 0;
+        }
+
+        public static IEnumerable<Team> split_flags(this Team team)
+        {
+            for (int val = (int)team; val != 0; val &= val - 1)
+                yield return (Team)(val & -val);
         }
     }
 

@@ -34,7 +34,7 @@ public class Shop : IShop
     public Shop(List<PieceInfo> piece_infos)
     {
         this.piece_infos = piece_infos;
-        effect_infos = PieceEffectPool.piece_effect_infos.OrderBy(x => x.value).ToList();
+        effect_infos = PieceEffectPool.get_infos().OrderBy(x => x.value).ToList();
     }
 
     public void init_products()
@@ -76,7 +76,7 @@ public class Shop : IShop
 
     private Card create_random_card(int value, int effects_cnt)
     {
-        System.Random random = new();
+        System.Random random = Locator.random;
         PieceInfo info = piece_infos[random.Next(piece_infos.Count - 1)];
         var piece_effects = effect_infos
                 .Where(x => !x.excluded_pieces.Contains(info))

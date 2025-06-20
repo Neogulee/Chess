@@ -18,14 +18,19 @@ public struct TeamView
 public class StageUIManager : MonoBehaviour
 {
     [SerializeField]
-    List<TeamView> team_views = new();
+    private List<TeamView> team_views = new();
+    [SerializeField]
+    private StageRuleView stage_rule_view;
 
     void Awake()
     {
         StageLocator.stage_ui_manager = this;
     }
 
-    public void init(IStageState stage_state, Dictionary<Team, IPlayerController> controllers)
+    public void init(
+            IStageState stage_state,
+            Dictionary<Team, IPlayerController> controllers,
+            IStageRuleManager stage_rule_manager)
     {
         foreach (TeamView view in team_views)
         {
@@ -34,5 +39,7 @@ public class StageUIManager : MonoBehaviour
             view.hp_view?.init(stage_state.get_player(view.team));
             view.descript_view?.init(stage_state.board);
         }
+
+        stage_rule_view?.init(stage_rule_manager);
     }
 }
