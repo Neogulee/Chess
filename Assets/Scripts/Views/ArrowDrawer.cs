@@ -14,7 +14,7 @@ public class ArrowDrawer : MonoBehaviour
         Locator.arrow_drawer = this;    
     }
 
-    public GameObject draw(Vector2 from, Vector2 to, Color color=new Color(), Vector2 offset=new Vector2())
+    public GameObject draw(Vector2 from, Vector2 to, Color color = new Color(), Vector2 offset = new Vector2())
     {
         GameObject arrow = Instantiate(arrow_prefab, transform);
 

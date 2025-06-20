@@ -33,6 +33,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
     {
         human_player = new Player(Team.WHITE, 5);
         human_player.on_hp_depleted += lose_game;
+        Locator.player = human_player;
     }
 
     public async void start_stage()

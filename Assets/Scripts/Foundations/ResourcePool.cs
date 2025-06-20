@@ -34,7 +34,7 @@ public class ResourcePool<TInfo, TClass>
 
     public TInfo get_info(Type type)
     {
-        return infos_dict[type];
+        return infos_dict.ContainsKey(type) ? infos_dict[type] : null;
     }
 
     public TInfo get_info<T>()

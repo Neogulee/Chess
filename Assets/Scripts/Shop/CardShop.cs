@@ -6,7 +6,7 @@ using Board.PieceEffect;
 using UnityEngine;
 
 
-public interface IShop
+public interface ICardShop
 {
     public event Action<Card> on_card_added, on_card_removed;
     public List<Card> cards { get; }
@@ -18,7 +18,7 @@ public interface IShop
 }
 
 
-public class Shop : IShop
+public class CardShop : ICardShop
 {
     public const int CARD_COUNT =  4;
     public const int BASE_PRICE = 50, PRICE_PER_VALUE = 20, MIN_PRICE = 10;
@@ -31,7 +31,7 @@ public class Shop : IShop
     private List<PieceInfo> piece_infos;
     private List<PieceEffectInfo> effect_infos;
 
-    public Shop(List<PieceInfo> piece_infos)
+    public CardShop(List<PieceInfo> piece_infos)
     {
         this.piece_infos = piece_infos;
         effect_infos = PieceEffectPool.get_infos().OrderBy(x => x.value).ToList();

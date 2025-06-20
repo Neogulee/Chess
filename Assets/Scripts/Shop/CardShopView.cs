@@ -6,9 +6,9 @@ using TMPro;
 using UnityEngine;
 
 
-public class ShopView : MonoBehaviour
+public class CardShopView : MonoBehaviour
 {
-    public IShop shop { get; private set; }
+    public ICardShop shop { get; private set; }
     [SerializeField] 
     private List<PieceInfo> piece_infos;
     [SerializeField]
@@ -21,7 +21,7 @@ public class ShopView : MonoBehaviour
         positioner = GetComponent<GridPositioner>();
         positioner.element_size = FactoryLocator.card_object_factory.card_size;
 
-        shop = new Shop(piece_infos);
+        shop = new CardShop(piece_infos);
         shop.on_card_added += on_card_added;
         shop.on_card_removed += on_card_removed;
         shop.init_products();
