@@ -386,7 +386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 248c3d10c50434a43a7374226c4a28b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initial_scene: 1
+  initial_scene: 0
 --- !u!4 &337715400
 Transform:
   m_ObjectHideFlags: 0
@@ -704,6 +704,10 @@ MonoBehaviour:
     effects:
     - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
     - {fileID: 11400000, guid: 653747c02e0a8c3458efddec8447b6db, type: 2}
+  - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+    effects:
+    - {fileID: 11400000, guid: 5ead82c229eb7e24f9d2cb3ce3141384, type: 2}
+    - {fileID: 11400000, guid: 5528d1445fb93c24f8f2225aeb12b908, type: 2}
 --- !u!1 &1043884786
 GameObject:
   m_ObjectHideFlags: 0
@@ -948,6 +952,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d69822df046c73419438b40763acc64, type: 2}
   - {fileID: 11400000, guid: 770c2870f0fdd7d40b41f618f2bcfcf2, type: 2}
   - {fileID: 11400000, guid: cd550c3ce83a956408aa0a698cc4e98d, type: 2}
+  - {fileID: 11400000, guid: 2c3974f96b9d4c143a347ec2d61ae58e, type: 2}
   - {fileID: 11400000, guid: 360854f28ee688145a626b9b692f6f2f, type: 2}
 --- !u!1 &1251172709
 GameObject:
@@ -1063,7 +1068,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.13333334, g: 0.13333334, b: 0.13333334, a: 0.9529412}
+  m_Color: {r: 0.13333334, g: 0.13333334, b: 0.13333334, a: 0.98039216}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

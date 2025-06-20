@@ -114,12 +114,11 @@ namespace Board
                     if (piece.target_team.HasFlag(target_piece.team))
                         attack(context, target);
 
-                    if (!piece.is_destroyed)
-                    {
+                    if (!piece.is_destroyed) {
                         transform_system.move(board, entity, dir);
                         check_goal_reached(context);
                     }
-                    piece_handler_system.on_post_attack(context);
+                    piece_handler_system.on_post_attack(context, target);
                     break;
                 }
                 else

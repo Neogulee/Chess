@@ -44,7 +44,7 @@ namespace Board
 
     public interface IPostAttackHandler : IPieceHandler
     { 
-        public void on_post_attack(PieceContext context);
+        public void on_post_attack(PieceContext context, IEntity target);
     }
 
     public interface IPreAttackHandler : IPieceHandler

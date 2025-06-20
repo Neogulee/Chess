@@ -12,6 +12,7 @@ namespace Board
 
     public interface ISystemManager
     {
+        public IBoard board { get; }
         public event Action on_turn_started, on_turn_ended;
         public void start_turn(IStageState stage_state, ITurnState turn_state);
         public void end_turn(IStageState stage_state, ITurnState turn_state);
@@ -24,6 +25,7 @@ namespace Board
     public class SystemManager : ISystemManager
     {
         public event Action on_turn_started, on_turn_ended;
+        public IBoard board { get; private set; }
 
         private List<ISystem> systems = new();        
         private PieceSystem piece_system;
@@ -37,6 +39,7 @@ namespace Board
 
         public SystemManager(IBoard board)
         {
+            this.board = board;
             piece_handler_system = new();
             transform_system = new();
             entity_system = new(board);

@@ -47,14 +47,14 @@ public class DirectionDrawer
             Vector2 from = board_view.get_world_pos(start);
             foreach (Vector2Int move in piece.info.moves)
             {
-                current += piece_system.get_next_move(board, entity, move);
-                if (board.is_out_of_range(current))
+                var next = piece_system.get_next_move(board, entity, move);
+                if (board.is_out_of_range(current + next))
                     break;
-
-                Vector2 to = board_view.get_world_pos(current);
-                var (color, offset) = arrows_info[piece.team];
-                arrows.Add(Locator.arrow_drawer.draw(from, to, color, offset));
+                current += next;
             }
+            Vector2 to = board_view.get_world_pos(current);
+            var (color, offset) = arrows_info[piece.team];
+            arrows.Add(Locator.arrow_drawer.draw(from, to, color, offset));
         }
     }
 

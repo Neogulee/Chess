@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Board.PieceEffect
 {
-    public class AccelerationEffect : PieceEffect, IAppliedHandler
+    public class BroadAttackEffect : PieceEffect, IAppliedHandler
     {
         public void on_applied(PieceContext context)
         {

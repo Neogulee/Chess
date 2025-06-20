@@ -31,10 +31,10 @@ namespace Board
                 handler?.on_pre_damage(context, attacker, ref damage);
         }
 
-        public void on_post_attack(PieceContext context)
+        public void on_post_attack(PieceContext context, IEntity target)
         {
             foreach (var handler in get_handlers<IPostAttackHandler>(context.piece))
-                handler?.on_post_attack(context);
+                handler?.on_post_attack(context, target);
         }
     
         public void on_reached(PieceContext context)
