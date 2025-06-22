@@ -10,8 +10,8 @@ public class DirectionDrawer
 {
     private PieceSystem piece_system;
     private Dictionary<Team, (Color, Vector2)> arrows_info = new() {
-        {Team.WHITE, (new Color(1.0f, 0.9f, 0.4f, 0.85f), new Vector2(0.1f, 0.0f))},
-        {Team.BLACK, (new Color(1.0f, 0.8f, 0.3f, 0.85f), new Vector2(-0.1f, 0.0f))}
+        {Team.WHITE, (new Color(1.0f, 0.9f, 0.4f, 0.85f), new Vector2(0.0f, 0.0f))},
+        {Team.BLACK, (new Color(1.0f, 0.8f, 0.3f, 0.85f), new Vector2(0.0f, 0.0f))}
     };
     private List<GameObject> arrows = new();
 
@@ -41,20 +41,10 @@ public class DirectionDrawer
             if (piece is null)
                 continue;
 
-            Vector2Int start = transform.pos;
-            Vector2Int current = start;
-
-            Vector2 from = board_view.get_world_pos(start);
-            foreach (Vector2Int move in piece.info.moves)
-            {
-                var next = piece_system.get_next_move(board, entity, move);
-                if (board.is_out_of_range(current + next))
-                    break;
-                current += next;
-            }
-            Vector2 to = board_view.get_world_pos(current);
+            Vector2 from = board_view.get_world_pos(transform.pos);
+            Vector2 to = board_view.get_world_pos(piece_system.get_next_pos(board, entity));
             var (color, offset) = arrows_info[piece.team];
-            arrows.Add(Locator.arrow_drawer.draw(from, to, color, offset));
+            arrows.Add(Locator.arrow_drawer.draw(from, to, color, offset, piece.team == Team.WHITE ? 0.5f : 0.0f));
         }
     }
 

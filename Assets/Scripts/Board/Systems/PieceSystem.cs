@@ -129,7 +129,7 @@ namespace Board
             }
         }
 
-        public Vector2Int get_next_move(IBoard board, IEntity entity, Vector2Int dir)
+        public Vector2Int get_next_move(IBoard board, IEntity entity, Vector2Int dir, Vector2Int start)
         {
             Piece piece = entity.get_component<Piece>();
 
@@ -138,13 +138,33 @@ namespace Board
             if (piece.is_flipped)
                 dir.x *= -1;
 
-            Vector2Int start = entity.transform.pos;
             Vector2Int next_pos = start + dir;
             dir.y = Mathf.Clamp(next_pos.y, 0, board.height - 1) - start.y;
             if (transform_system.is_out_of_range(board, entity.transform, dir, Axis.X))
                 dir.x *= -1;
 
             return dir;
+        }
+
+        public Vector2Int get_next_move(IBoard board, IEntity entity, Vector2Int dir)
+        {
+            return get_next_move(board, entity, dir, entity.transform.pos);
+        }
+
+        public Vector2Int get_next_pos(IBoard board, IEntity entity)
+        {
+            Piece piece = entity.get_component<Piece>();
+            bool is_flipped = piece.is_flipped;
+            Vector2Int pos = entity.transform.pos;
+
+            foreach (Vector2Int d in piece.info.moves)
+            {
+                Vector2Int dir = get_next_move(board, entity, d, pos);
+                is_flipped = (dir.x * d.x < 0) ^ is_flipped ? !is_flipped : is_flipped;
+                pos += dir;
+            }
+
+            return pos;
         }
 
         public bool check_goal_reached(PieceContext context)
