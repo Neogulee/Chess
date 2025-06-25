@@ -17,10 +17,16 @@ public class HandlerManager<T> : IEnumerable where T : IHandler
     private readonly SortedSet<(int priority, T handler)> handlers;
 
     public HandlerManager() { handlers = new(); }
-    
+
     public HandlerManager(IEnumerable<T> collection)
     {
-        handlers = new(collection.Select(x => (x.priority, x)));
+        handlers = new(
+            collection.Select(x => (x.priority, x)),
+            Comparer<(int priority, T handler)>.Create((a, b) => {
+                int ret = a.priority.CompareTo(b.priority);
+                return ret == 0 ? a.handler.GetType().Name.CompareTo(b.handler.GetType().Name) : ret;
+            })
+        );
     }
 
     public void add(T handler)

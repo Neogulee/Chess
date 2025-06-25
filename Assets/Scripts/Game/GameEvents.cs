@@ -50,3 +50,12 @@ public class StartTurnEvent : IEventParam
 
 public class EndTurnEvent : IEventParam { }
 public class LoadSceneEvent : IEventParam { }
+
+public class UseCardEvent : IEventParam
+{
+    public Card card;
+    public UseCardEvent(Card card)
+    {
+        this.card = card;
+    }
+}

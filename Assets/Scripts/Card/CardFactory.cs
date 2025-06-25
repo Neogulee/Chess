@@ -6,14 +6,15 @@ using Board.PieceEffect;
 using UnityEngine;
 
 
+public interface ICardData { }
+
+
 [Serializable]
-public class CardData
+public class PieceCardData : ICardData
 {
     public PieceInfo info;
-    // [SerializeReference]
-    // public List<IPieceEffect> effects;
     public List<PieceEffectInfo> effects;
-    public CardData(PieceInfo info, List<PieceEffectInfo> effects)
+    public PieceCardData(PieceInfo info, List<PieceEffectInfo> effects)
     {
         this.info = info;
         this.effects = effects;
@@ -21,10 +22,25 @@ public class CardData
 }
 
 
+[Serializable]
+public class SpellCardData : ICardData
+{
+    public SpellInfo info;
+    public SpellCardData(SpellInfo info)
+    {
+        this.info = info;
+    }
+}
+
+
 public class CardFactory
 {
-    public PieceCard create(CardData data)
+    public Card create(ICardData data)
     {
-        return new PieceCard(data.info, data.effects);
+        if (data is PieceCardData piece_data)
+            return new PieceCard(piece_data.info, piece_data.effects);
+        else if (data is SpellCardData spell_data)
+            return new SpellCard(spell_data.info);
+        return null;
     }
 }

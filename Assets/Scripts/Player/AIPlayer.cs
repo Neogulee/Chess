@@ -13,11 +13,14 @@ public class AIPlayer : PlayerController
         IPlayer player,
         ICardManager card_manager,
         PlacementSystem placement_system,
-        PieceFactory piece_factory)
-            : base(player, card_manager, placement_system, piece_factory) { }
+        PieceFactory piece_factory,
+        SpellFactory spell_factory)
+            : base(player, card_manager, placement_system, piece_factory, spell_factory) { }
 
     public override void update(IStageState stage_state, ITurnState turn_state)
     {
+        base.update(stage_state, turn_state);
+
         while (turn_state.remain_placements-- > 0)
         {
             Card card = card_manager.draw();

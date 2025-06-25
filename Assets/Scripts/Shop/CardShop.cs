@@ -84,7 +84,7 @@ public class CardShop : ICardShop
                 .Take(effects_cnt)
                 .ToList();
         
-        Card card = FactoryLocator.card_factory.create(new CardData(info, piece_effects));
+        Card card = FactoryLocator.card_factory.create(new PieceCardData(info, piece_effects));
         return card;
     }
 

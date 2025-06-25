@@ -31,13 +31,13 @@ namespace Board
             board_view.init(board.width, board.height);
             direction_drawer = new(system_manager.get_system<PieceSystem>());
 
-            system_manager.on_turn_started += on_turn_started;
+            system_manager.on_turn_started += update_view;
             system_manager.on_turn_ended += on_turn_ended;
         }
 
-        public void on_turn_started()
+        public void update_view()
         {
-            direction_drawer.start_turn(board);
+            direction_drawer.update(board);
         }
 
         public void on_turn_ended()

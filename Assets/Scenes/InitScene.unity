@@ -704,10 +704,12 @@ MonoBehaviour:
     effects:
     - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
     - {fileID: 11400000, guid: 653747c02e0a8c3458efddec8447b6db, type: 2}
-  - info: {fileID: 11400000, guid: 2cd415d9499e03c4993b81aa16399a3b, type: 2}
+  - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects:
-    - {fileID: 11400000, guid: 5ead82c229eb7e24f9d2cb3ce3141384, type: 2}
-    - {fileID: 11400000, guid: 5528d1445fb93c24f8f2225aeb12b908, type: 2}
+    - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
+    - {fileID: 11400000, guid: eeea3b5efe915264abb2a7bbab1706fc, type: 2}
+  spell_deck:
+  - info: {fileID: 11400000, guid: 28217e6bbf82e784bbdaa8c12e2a3f09, type: 2}
 --- !u!1 &1043884786
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,6 +1358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   piece_card_prefab: {fileID: 2871341592292281284, guid: 6eb6ef70a0c8a834493300a088dd6e5a, type: 3}
+  spell_card_prefab: {fileID: 2871341592292281284, guid: 731d9384c3e5b9e4e8e1312e99112ed4, type: 3}
 --- !u!1 &1691590124
 GameObject:
   m_ObjectHideFlags: 0

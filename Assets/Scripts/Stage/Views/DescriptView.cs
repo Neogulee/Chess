@@ -10,7 +10,7 @@ public class DescriptView : MonoBehaviour
 {
     private TextMeshProUGUI text;
     private IBoard board = null;
-    private PieceCard selected_card = null;
+    private Card selected_card = null;
     private Piece selected_piece = null;
 
     void Awake()
@@ -44,10 +44,22 @@ public class DescriptView : MonoBehaviour
         text.text = str;
     }
 
+    private void update_text(SpellInfo spell_info)
+    {
+        if (text == null)
+            return;
+
+        string str = spell_info.name + "\n";
+        str += spell_info.description;
+        text.text = str;
+    }
+
     private void update_description()
     {
-        if (selected_card != null)
-            update_text(selected_card.piece_info, selected_card.piece_effects);
+        if (selected_card is PieceCard piece_card)
+            update_text(piece_card.piece_info, piece_card.piece_effects);
+        else if (selected_card is SpellCard spell_card)
+            update_text(spell_card.spell_info);
         else if (selected_piece != null)
             update_text(selected_piece.info, selected_piece.effects.Select(x => x.info));
         else
@@ -56,10 +68,7 @@ public class DescriptView : MonoBehaviour
 
     private void on_card_selected(CardSelectedEvent param)
     {
-        if (param.card is PieceCard piece_card)
-            selected_card = piece_card;
-        else
-            selected_card = null;
+        selected_card = param.card;
         update_description();
     }
 

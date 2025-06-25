@@ -20,8 +20,9 @@ public class DirectionDrawer
         this.piece_system = piece_system;
     }
 
-    public void start_turn(IBoard board)
+    public void update(IBoard board)
     {
+        erase_next_moves();
         draw_next_moves(board);
     }
 

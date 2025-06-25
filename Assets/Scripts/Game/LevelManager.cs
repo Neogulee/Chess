@@ -21,6 +21,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
     public List<EnemyInfo> enemies { get; private set; } = new();
     public int current_stage { get; private set; } = 0;
     public IPlayer human_player;
+    private SpellFactory spell_factory = new();
 
     private IStageManager stage_manager;
     void Awake()
@@ -50,13 +51,13 @@ public class LevelManager : MonoBehaviour, ILevelManager
             enemies[current_stage].deck
                     .Select(card => FactoryLocator.card_factory.create(card) as Card).ToList()
         );
-        
+
         IStageState stage_state = new StageState(
             board,
             new() { { Team.WHITE, human_player }, { Team.BLACK, ai_player } },
             new() { { Team.WHITE, human_card_manager }, { Team.BLACK, ai_card_manager } }
         );
-        
+
         new DamageOnPieceDestroyedRule().init(stage_state, Team.BLACK);
         IStageRuleManager stage_rule_manager = new StageRuleManager();
         stage_rule_manager.create_random_rule(stage_state);
@@ -65,19 +66,21 @@ public class LevelManager : MonoBehaviour, ILevelManager
             human_player,
             human_card_manager,
             placement_system,
-            system_manager.piece_factory
+            system_manager.piece_factory,
+            spell_factory
         );
         IPlayerController ai_controller = new AIPlayer(
             ai_player,
             ai_card_manager,
             placement_system,
-            system_manager.piece_factory
+            system_manager.piece_factory,
+            spell_factory
         );
 
         Dictionary<Team, IPlayerController> controllers = new() {
             { Team.WHITE, human_controller }, { Team.BLACK, ai_controller }
         };
-        
+
         stage_manager = new StageManager(
             system_manager,
             stage_state,
@@ -86,13 +89,14 @@ public class LevelManager : MonoBehaviour, ILevelManager
 
         ViewLocator.view_manager.init(system_manager, board);
         StageLocator.stage_ui_manager.init(stage_state, controllers, stage_rule_manager);
+        StageLocator.event_manager.register<UseCardEvent>(on_card_used);
         stage_manager.on_stage_ended += on_stage_ended;
         system_manager.late_init();
 
         stage_manager.start_stage();
         human_card_manager.draw(3);
     }
-    
+
     public void lose_game()
     {
 
@@ -100,7 +104,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
 
     public void win_game()
     {
-        
+
     }
 
     private void on_stage_ended(Team team)
@@ -117,5 +121,10 @@ public class LevelManager : MonoBehaviour, ILevelManager
             Locator.inventory.balance += 70;
             Locator.fade_manager.load_scene(SceneName.SHOP);
         }
+    }
+
+    private void on_card_used(UseCardEvent param)
+    {
+        ViewLocator.view_manager.update_view();
     }
 }
