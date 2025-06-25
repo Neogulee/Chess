@@ -13,10 +13,10 @@ public class HumanPlayer : PlayerController
     public HumanPlayer(
         IPlayer player,
         ICardManager card_manager,
-        PlacementSystem placement_system,
+        ISystemManager system_manager,
         PieceFactory piece_factory,
         SpellFactory spell_factory)
-            : base(player, card_manager, placement_system, piece_factory, spell_factory)
+            : base(player, card_manager, system_manager, piece_factory, spell_factory)
     { 
         StageLocator.event_manager.register<CardSelectedEvent>(on_card_selected);
         StageLocator.event_manager.register<SquareClickedEvent>(on_square_clicked);
@@ -46,12 +46,10 @@ public class HumanPlayer : PlayerController
             place_piece(board, pos, piece_card);
         }
         else if (selected_card is SpellCard spell_card) {
-            ISpell spell = spell_factory.create(spell_card.spell_info);
-            if (!spell.check_available(stage_state, turn_state, player, pos))
+            if (!use_spell(board, pos, spell_card))
                 return;
-
+                
             turn_state.remain_placements--;
-            use_spell(board, pos, spell_card);
         }
     }
 

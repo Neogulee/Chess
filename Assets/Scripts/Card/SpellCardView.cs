@@ -19,7 +19,7 @@ public class SpellCardView : CardView
         var info = spell_card.spell_info;
         spell_image = transform.Find("Image").GetComponent<Image>();
         spell_image.sprite = info.sprite;
-        description = transform.Find("Description").GetComponent<TextMeshProUGUI>();
-        description.text = info.description;
+        // description = transform.Find("Description").GetComponent<TextMeshProUGUI>();
+        // description.text = info.description;
     }
 }

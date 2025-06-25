@@ -12,10 +12,10 @@ public class AIPlayer : PlayerController
     public AIPlayer(
         IPlayer player,
         ICardManager card_manager,
-        PlacementSystem placement_system,
+        ISystemManager system_manager,
         PieceFactory piece_factory,
         SpellFactory spell_factory)
-            : base(player, card_manager, placement_system, piece_factory, spell_factory) { }
+            : base(player, card_manager, system_manager, piece_factory, spell_factory) { }
 
     public override void update(IStageState stage_state, ITurnState turn_state)
     {

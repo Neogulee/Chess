@@ -123,7 +123,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: spells
+  - name: Frame_0
     originalName: 
     pivot: {x: 0.49074075, y: -0.107142866}
     alignment: 9
@@ -131,11 +131,32 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
+      x: 137
       y: 4
       width: 108
       height: 112
     spriteID: bc3b6cabc6dabeb4c8e24ae17b6168ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 137, y: 4}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.49600002, y: -0.032520324}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 125
+      height: 123
+    spriteID: 5cfabf13d82d1004bb759368c552cc67
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,7 +174,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: spells
+    - name: Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -162,6 +183,15 @@ ScriptedImporter:
         width: 108
         height: 112
       spriteId: bc3b6cabc6dabeb4c8e24ae17b6168ec
+    - name: Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 2
+        y: 4
+        width: 125
+        height: 123
+      spriteId: 5cfabf13d82d1004bb759368c552cc67
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -181,4 +211,4 @@ ScriptedImporter:
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 128, y: 128}
-  previousTextureSize: {x: 128, y: 128}
+  previousTextureSize: {x: 256, y: 256}

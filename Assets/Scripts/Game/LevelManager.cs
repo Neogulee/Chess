@@ -65,14 +65,14 @@ public class LevelManager : MonoBehaviour, ILevelManager
         IPlayerController human_controller = new HumanPlayer(
             human_player,
             human_card_manager,
-            placement_system,
+            system_manager,
             system_manager.piece_factory,
             spell_factory
         );
         IPlayerController ai_controller = new AIPlayer(
             ai_player,
             ai_card_manager,
-            placement_system,
+            system_manager,
             system_manager.piece_factory,
             spell_factory
         );
@@ -126,5 +126,6 @@ public class LevelManager : MonoBehaviour, ILevelManager
     private void on_card_used(UseCardEvent param)
     {
         ViewLocator.view_manager.update_view();
+        StageLocator.action_manager.run();
     }
 }

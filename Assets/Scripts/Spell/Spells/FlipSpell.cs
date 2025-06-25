@@ -2,18 +2,16 @@ using Board;
 using UnityEngine;
 
 
-public class FlipSpell : Spell
+public class FlipSpell : TargetingSpell
 {
-    public override bool check_available(IStageState stage_state, ITurnState turn_state, IPlayer player, Vector2Int pos)
+    public FlipSpell() : base(TargetTeam.ALLY) { }
+
+    public override bool check_available(SpellContext context)
     {
-        IEntity entity = stage_state?.board?.get_entity(pos);
-        if (entity is null)
+        if (!base.check_available(context))
             return false;
 
-        Piece piece = entity.get_component<Piece>();
-        if (piece is null)
-            return false;
-
+        Piece piece = context.stage_state.board.get_entity(context.pos).get_component<Piece>();
         foreach (var move in piece.info.moves)
             if (move.x != 0)
                 return true;
@@ -21,13 +19,13 @@ public class FlipSpell : Spell
         return false;
     }
 
-    public override void use(IStageState stage_state, ITurnState turn_state, IPlayer player, Vector2Int pos)
+    public override void use_on_target(SpellContext context, IEntity target)
     {
-        if (!check_available(stage_state, turn_state, player, pos))
+        if (!check_available(context))
             return;
 
-        Piece piece = stage_state.board.get_entity(pos).get_component<Piece>();
+        Piece piece = target.get_component<Piece>();
         piece.is_flipped = !piece.is_flipped;
-        stage_state.get_card_manager(player.team).draw();
+        context.stage_state.get_card_manager(context.player.team).draw();
     }
 }
