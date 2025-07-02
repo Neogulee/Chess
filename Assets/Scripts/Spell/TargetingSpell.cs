@@ -7,7 +7,8 @@ using UnityEngine;
 public enum TargetTeam
 {
     ALLY = 1,
-    ENEMY = 2
+    ENEMY = 2,
+    ALL = 3
 }
 
 public abstract class TargetingSpell : Spell

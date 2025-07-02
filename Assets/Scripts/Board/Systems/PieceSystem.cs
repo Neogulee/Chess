@@ -60,6 +60,9 @@ namespace Board
 
         public void destroy(PieceContext context, PieceDestructionType destruction_type=PieceDestructionType.DEFAULT)
         {
+            if (context.piece is null)
+                return;
+                
             piece_handler_system.on_destroyed(context, destruction_type);
             context.piece.is_destroyed = true;
             entity_system.destroy(context.entity);
@@ -67,7 +70,7 @@ namespace Board
 
         public bool attack(PieceContext context, IEntity target)
         {
-            if (context.piece.is_destroyed)
+            if (context.piece?.is_destroyed == true)
                 return false;
 
             IEntity attacker = context.entity;

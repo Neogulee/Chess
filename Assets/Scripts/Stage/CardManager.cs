@@ -11,6 +11,7 @@ public interface ICardManager
     public void shuffle();
     public Card draw();
     public List<Card> draw(int count);
+    public void add_to_hand(Card card);
     public void remove_from_hand(Card card);
     public void remove_from_hand(int idx);
     public int count { get; }
@@ -68,6 +69,12 @@ public class CardManager : ICardManager
         for (int i = 0; i < count; i++)
             cards.Add(draw());
         return cards;
+    }
+
+    public void add_to_hand(Card card)
+    {
+        hand.Add(card);
+        on_card_drawn?.Invoke(card);
     }
 
     public void remove_from_hand(Card card)

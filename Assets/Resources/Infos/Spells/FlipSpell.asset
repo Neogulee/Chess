@@ -15,4 +15,4 @@ MonoBehaviour:
   spell_name: Flip
   description: "\uAE30\uBB3C\uC758 \uC774\uB3D9 \uBC29\uD5A5\uC744 \uBC18\uC804\uC2DC\uD0B5\uB2C8\uB2E4.
     \uCE74\uB4DC\uB97C 1\uC7A5 \uBF51\uC2B5\uB2C8\uB2E4."
-  sprite: {fileID: -884477967, guid: 3ceb290e1aba05548a59ef969b778c15, type: 3}
+  sprite: {fileID: -2128673671, guid: 3ceb290e1aba05548a59ef969b778c15, type: 3}

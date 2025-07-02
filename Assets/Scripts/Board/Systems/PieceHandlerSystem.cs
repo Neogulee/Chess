@@ -10,7 +10,9 @@ namespace Board
     {   
         public IEnumerable<T> get_handlers<T>(Piece piece) where T : IPieceHandler
         {
-            return piece?.effects?.OfType<T>();
+            if (piece is null || piece.effects is null)
+                return new List<T>();
+            return piece.effects.OfType<T>();
         }
 
         public void on_pre_move(PieceContext context, ref bool will_move)
@@ -47,7 +49,9 @@ namespace Board
         {
             foreach (var handler in get_handlers<IDestroyedHandler>(context.piece))
                 handler?.on_destroyed(context, type);
-            StageLocator.event_manager.notify(new PieceDestroyedEvent(context.piece, type));
+            
+            if (context.piece is not null)
+                StageLocator.event_manager.notify(new PieceDestroyedEvent(context.piece, type));
         }
  
         public void on_effect_updated(PieceContext context)

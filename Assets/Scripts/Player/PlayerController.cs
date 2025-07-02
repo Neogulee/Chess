@@ -57,9 +57,9 @@ public abstract class PlayerController : IPlayerController
 
     public virtual void place_piece(IBoard board, Vector2Int pos, PieceCard piece_card)
     {
+        card_manager.remove_from_hand(piece_card);
         IEntity entity = piece_factory.create(piece_card.piece_info, pos, player.team, piece_card.piece_effects);
         ViewLocator.piece_object_factory.create(entity);
-        card_manager.remove_from_hand(piece_card);
         StageLocator.event_manager.notify(new UseCardEvent(piece_card));
     }
 
@@ -67,11 +67,11 @@ public abstract class PlayerController : IPlayerController
     {
         ISpell spell = spell_factory.create(spell_card.spell_info);
         SpellContext spell_state = new(system_manager, stage_state, turn_state, player, pos);
+        card_manager.remove_from_hand(spell_card);
         if (!spell.check_available(spell_state))
             return false;
 
         spell.use(spell_state);
-        card_manager.remove_from_hand(spell_card);
         StageLocator.event_manager.notify(new UseCardEvent(spell_card));
         return true;
     }

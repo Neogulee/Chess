@@ -709,12 +709,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
     - {fileID: 11400000, guid: eeea3b5efe915264abb2a7bbab1706fc, type: 2}
   spell_deck:
-  - info: {fileID: 11400000, guid: 07dd5a203dbebe4489b8e96710870ba9, type: 2}
-  - info: {fileID: 11400000, guid: a7b292a305929f44bac856a58793d1e0, type: 2}
   - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
-  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
-  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
-  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
+  - info: {fileID: 11400000, guid: 663ea584f3746f849a6560f4ec507eea, type: 2}
+  - info: {fileID: 11400000, guid: cc3989b0322fc83499ba6a7541465088, type: 2}
+  - info: {fileID: 11400000, guid: 0cab8a29d7699c943929adf2014ab405, type: 2}
+  - info: {fileID: 11400000, guid: 3993aedf37b4e1747a30298e4314e773, type: 2}
+  - info: {fileID: 11400000, guid: 2e8d68737dc4d0249a21176af1a91343, type: 2}
 --- !u!1 &1043884786
 GameObject:
   m_ObjectHideFlags: 0

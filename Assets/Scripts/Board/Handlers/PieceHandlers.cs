@@ -14,7 +14,7 @@ namespace Board
         public ITurnState turn_state;
 
         public PieceContext(IEntity entity, IStageState stage_state, ITurnState turn_state)
-            : this(entity.get_component<Piece>(), entity, stage_state, turn_state) { }
+            : this(entity?.get_component<Piece>(), entity, stage_state, turn_state) { }
 
         public PieceContext(Piece piece, IEntity entity, IStageState stage_state, ITurnState turn_state)
         {

@@ -14,7 +14,7 @@ namespace Board.PieceEffect
 
         public void on_destroyed(PieceContext context, PieceDestructionType destruction_type)
         {
-            if (destruction_type == PieceDestructionType.DEFAULT)
+            if (destruction_type == PieceDestructionType.DEFAULT && attacker is not null)
                 system_manager.get_system<PieceSystem>().attack(context, attacker);
         }
     }

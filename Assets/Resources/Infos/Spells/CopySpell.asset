@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c66b5ebb103d4c45abe4becdb98d8e9, type: 3}
+  m_Name: CopySpell
+  m_EditorClassIdentifier: 
+  spell_name: Copy
+  description: "\uB300\uC0C1 \uAE30\uBB3C\uC744 \uBCF5\uC0AC\uD574\uC11C \uD328\uB85C
+    \uAC00\uC838\uC635\uB2C8\uB2E4."
+  sprite: {fileID: -884477967, guid: 3ceb290e1aba05548a59ef969b778c15, type: 3}
