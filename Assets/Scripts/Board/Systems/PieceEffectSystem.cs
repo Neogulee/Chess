@@ -19,7 +19,12 @@ namespace Board
 
         public void apply_effect(PieceContext context, PieceEffectInfo effect_info)
         {
+            Piece piece = context.piece;
+
             IPieceEffect piece_effect = piece_effect_factory.create(effect_info);
+            if (piece.effects.Find(x => x.GetType() == piece_effect.GetType()) is not null)
+                return;
+
             context.piece.effects.Add(piece_effect);
             if (piece_effect is IAppliedHandler handler)
                 handler.on_applied(context);

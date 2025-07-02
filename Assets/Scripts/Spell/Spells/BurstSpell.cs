@@ -9,7 +9,6 @@ public class BurstSpell : TargetingSpell
     public override void use_on_target(SpellContext context, IEntity target)
     {
         PieceSystem piece_system = context.system_manager.get_system<PieceSystem>();
-        Piece piece = target.get_component<Piece>();
 
         PieceContext piece_context = new(target, context.stage_state, context.turn_state);
         for (int y = -1; y <= 1; y++)

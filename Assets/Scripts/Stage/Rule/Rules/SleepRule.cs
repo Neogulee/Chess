@@ -5,9 +5,11 @@ using Board.PieceEffect;
 
 public class EventSleepEffect : SleepEffect { }
 
+
 public class SleepRule : StageRule
 {
     private PieceEffectInfo sleep_effect = PieceEffectPool.get_info<EventSleepEffect>();
+
     public override void init(IStageState stage_state, Team target_team)
     {
         base.init(stage_state, target_team);

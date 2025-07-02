@@ -44,7 +44,12 @@ namespace Board
 
             foreach (var entity in entities)
             {
+                Piece piece = entity.get_component<Piece>();
+                if (piece.team != turn_state.turn_on_team)
+                    continue;
+
                 PieceContext context = new(
+                    piece,
                     entity,
                     stage_state,
                     turn_state
@@ -95,7 +100,7 @@ namespace Board
             if (piece.is_destroyed)
                 return;
 
-            bool will_move = piece.team == context.turn_state.turn_on_team;
+            bool will_move = true;
             piece_handler_system.on_pre_move(context, ref will_move);
 
             if (!will_move)

@@ -12,11 +12,9 @@ public class DamageOnPieceDestroyedRule : StageRule
 
     private void on_piece_destroyed(PieceDestroyedEvent param)
     {
-        foreach (Team team in target_team.split_flags())
-        {
-            IPlayer player = stage_state.get_player(team);
-            if (param.piece?.team == team && param.destruction_type == PieceDestructionType.DEFAULT)
-                player?.take_damage(1);
-        }
+        Team team = param.piece.team;
+        IPlayer player = stage_state.get_player(team);
+        if (target_team.HasFlag(team) && param.destruction_type == PieceDestructionType.DEFAULT)
+            player?.take_damage(1);
     }
 }

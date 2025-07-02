@@ -709,8 +709,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 291b970447e2de54dbf6b1732acbc142, type: 2}
     - {fileID: 11400000, guid: eeea3b5efe915264abb2a7bbab1706fc, type: 2}
   spell_deck:
-  - info: {fileID: 11400000, guid: 28217e6bbf82e784bbdaa8c12e2a3f09, type: 2}
-  - info: {fileID: 11400000, guid: 121e0f80c3257564cb7053c6fd947535, type: 2}
+  - info: {fileID: 11400000, guid: 07dd5a203dbebe4489b8e96710870ba9, type: 2}
+  - info: {fileID: 11400000, guid: a7b292a305929f44bac856a58793d1e0, type: 2}
+  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
+  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
+  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
+  - info: {fileID: 11400000, guid: 877966442424aec46ac65f29a623a9a5, type: 2}
 --- !u!1 &1043884786
 GameObject:
   m_ObjectHideFlags: 0

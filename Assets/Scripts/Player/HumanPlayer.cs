@@ -33,13 +33,15 @@ public class HumanPlayer : PlayerController
 
     private void on_square_clicked(SquareClickedEvent param)
     {
+        if (turn_state.turn_on_team != player.team
+                || turn_state.remain_placements <= 0)
+            return;
+
         IBoard board = stage_state.board;
         Vector2Int pos = param.pos;
         if (selected_card is PieceCard piece_card) {
             if (board.get_entity(pos) is not null
-                    || !get_placable_pos(board, piece_card).Contains(pos)
-                    || turn_state.turn_on_team != player.team
-                    || turn_state.remain_placements <= 0)
+                    || !get_placable_pos(board, piece_card).Contains(pos))
                 return;
 
             turn_state.remain_placements--;
