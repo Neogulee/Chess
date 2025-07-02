@@ -9,7 +9,7 @@ public class BoardHighlighter : MonoBehaviour
     private BoardView board_view;
 
     public Team team;
-    private IReadOnlyList<Vector2Int> highlighted_pos = new List<Vector2Int>();
+    private PieceCard selected_card = null;
     private bool highlight_enabled = false;
     private IPlayerController player_controller = null;
     private IBoard board = null;
@@ -32,17 +32,17 @@ public class BoardHighlighter : MonoBehaviour
     private void update_highlight_squares()
     {
         board_view?.unhighlight_squares();
-        if (highlight_enabled)
-            foreach (var pos in highlighted_pos)
+        if (highlight_enabled && turn_state?.remain_placements > 0 && selected_card is not null)
+            foreach (var pos in player_controller.get_placable_pos(board, selected_card))
                 board_view?.set_highlight(pos, true);
     }
 
     private void on_card_selected(CardSelectedEvent param)
     {
-        if (param.card is PieceCard piece_card && turn_state?.remain_placements > 0)
-            highlighted_pos = player_controller.get_placable_pos(board, piece_card);
+        if (param.card is PieceCard piece_card)
+            selected_card = piece_card;
         else
-            highlighted_pos = new List<Vector2Int>();
+            selected_card = null;
             
         update_highlight_squares();
     }
