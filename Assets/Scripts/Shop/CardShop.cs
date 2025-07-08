@@ -20,7 +20,7 @@ public interface ICardShop
 
 public class CardShop : ICardShop
 {
-    public const int CARD_COUNT =  4;
+    public const int CARD_COUNT =  4, SPELL_COUNT = 2;
     public const int BASE_PRICE = 50, PRICE_PER_VALUE = 20, MIN_PRICE = 10;
     
     public event Action<Card> on_card_added, on_card_removed;
@@ -46,6 +46,13 @@ public class CardShop : ICardShop
             foreach (PieceEffectInfo info in ((PieceCard)card).piece_effects)
                 value += info.value;
             add_card(card, calculate_price(value));
+        }
+
+        for (int i = 0; i < SPELL_COUNT; i++)
+        {
+            SpellInfo info = SpellPool.get_info(Locator.random.Next(SpellPool.count));
+            Card card = FactoryLocator.card_factory.create(new SpellCardData(info));
+            add_card(card, 80);
         }
     }
 

@@ -12,7 +12,7 @@ namespace Board
         {
             if (piece is null || piece.effects is null)
                 return new List<T>();
-            return piece.effects.OfType<T>();
+            return new List<T>(piece.effects.OfType<T>());
         }
 
         public void on_pre_move(PieceContext context, ref bool will_move)

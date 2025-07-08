@@ -11,6 +11,8 @@ public class BurstSpell : TargetingSpell
         PieceSystem piece_system = context.system_manager.get_system<PieceSystem>();
 
         PieceContext piece_context = new(target, context.stage_state, context.turn_state);
+        PieceContext attack_context = new(null, context.stage_state, context.turn_state);
+        piece_system.destroy(piece_context);
         for (int y = -1; y <= 1; y++)
         {
             for (int x = -1; x <= 1; x++)
@@ -27,9 +29,8 @@ public class BurstSpell : TargetingSpell
                 if (neighbor is null)
                     continue;
 
-                piece_system.attack(piece_context, entity);
+                piece_system.attack(attack_context, entity);
             }
         }
-        piece_system.destroy(piece_context);
     }
 }

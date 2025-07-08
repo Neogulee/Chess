@@ -37,7 +37,7 @@ namespace Board
         [SerializeField]
         public int width { get; private set; } = 4;
         [SerializeField]
-        public int height { get; private set; } = 6;
+        public int height { get; private set; } = 7;
         private List<IEntity> entities = new();
 
         public void add(IEntity target)

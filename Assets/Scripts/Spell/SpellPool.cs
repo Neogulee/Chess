@@ -6,23 +6,36 @@ using System.Linq;
 public static class SpellPool
 {
     private static ResourcePool<SpellInfo, ISpell> resource_pool = new("Infos/Spells");
+    private static List<SpellInfo> infos;
     private static Dictionary<SpellInfo, ISpell> spells;
 
     static SpellPool()
     {
+        infos = resource_pool.get_infos()
+                .Where(x => resource_pool.get_type(x) is not null).ToList();
+
         spells = new(
-            resource_pool.get_infos()
-                .Select(info => (info, resource_pool.get_type(info)))
-                .Where(x => x.Item2 is not null)
-                .Select(x => new KeyValuePair<SpellInfo, ISpell>(
-                    x.info, (ISpell)Activator.CreateInstance(x.Item2))
+            infos.Select(
+                x => new KeyValuePair<SpellInfo, ISpell>(
+                    x, (ISpell)Activator.CreateInstance(resource_pool.get_type(x))
                 )
+            )
         );
-        
+
     }
 
     public static ISpell get(SpellInfo info)
     {
         return spells[info];
+    }
+    
+    public static SpellInfo get_info(int idx)
+    {
+        return infos[idx];
+    }
+
+    public static int count
+    {
+        get { return spells.Count; }
     }
 }

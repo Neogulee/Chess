@@ -25,7 +25,7 @@ public class CardShopView : MonoBehaviour
         shop.on_card_added += on_card_added;
         shop.on_card_removed += on_card_removed;
         shop.init_products();
-        positioner.count = new Vector2Int(shop.cards.Count, 1);
+        positioner.count = new Vector2Int((shop.cards.Count + 1) / 2, 2);
         
         StageLocator.event_manager.register<CardClickedEvent>(on_card_click);
         Invoke("init", 0.01f);

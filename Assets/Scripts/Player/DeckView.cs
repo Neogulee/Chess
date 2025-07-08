@@ -1,27 +1,25 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 
 public class DeckView : MonoBehaviour
 {
-    private GridPositioner positioner;
-    private GameObject background;
+    private GridLayoutGroup layout;
+    private GameObject background, viewport;
     private List<GameObject> cards = new();
     private bool is_enabled = false;
+    private LayoutResizer layout_resizer;
 
     void Awake()
     {
-        positioner = GetComponent<GridPositioner>();
+        viewport = transform.Find("Viewport").gameObject;
+        layout = viewport.transform.Find("Layout").GetComponent<GridLayoutGroup>();
+        layout_resizer = layout.GetComponent<LayoutResizer>();
         background = transform.Find("Background").gameObject;
         background.SetActive(false);
-        Invoke("init", 0.01f);
-    }
-
-    private void init()
-    {
-        positioner.element_size = FactoryLocator.card_object_factory.card_size;
+        viewport.SetActive(false);
     }
     
     public void toggle()
@@ -37,23 +35,25 @@ public class DeckView : MonoBehaviour
     public void show_cards()
     {
         IDeck deck = Locator.deck;
-        
+
         background.SetActive(true);
+        viewport.SetActive(true);
         for (int i = 0; i < deck.count; i++)
         {
             GameObject card_object = FactoryLocator.card_object_factory.create(deck.get_card(i));
             cards.Add(card_object);
-            card_object.transform.SetParent(transform);
-            card_object.transform.localPosition = positioner.get_pos(i);
+            card_object.transform.SetParent(layout.transform);
 
             SortingGroup sorting_group = card_object.GetComponent<SortingGroup>();
             sorting_group.sortingOrder = 5;
         }
+        layout_resizer.resize();
     }
     
     public void remove_cards()
     {
         background.SetActive(false);
+        viewport.SetActive(false);
         foreach (GameObject card in cards)
             Destroy(card);
     }
