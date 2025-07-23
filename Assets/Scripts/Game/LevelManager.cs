@@ -22,8 +22,8 @@ public class LevelManager : MonoBehaviour, ILevelManager
     public int current_stage { get; private set; } = 0;
     public IPlayer human_player;
     private SpellFactory spell_factory = new();
-
     private IStageManager stage_manager;
+
     void Awake()
     {
         Locator.level_manager = this;

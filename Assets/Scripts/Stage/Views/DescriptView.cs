@@ -33,13 +33,13 @@ public class DescriptView : MonoBehaviour
         if (text == null)
             return;
 
-        string str = piece_info.name;
+        string str = "<size=38>" + piece_info.name + "</size>\n\n";
         foreach (var effect in effects)
         {
-            str += "\n";
             str += PieceEffectIconManager.get_icon_string(effect);
             str += effect.effect_name + ": ";
             str += effect.description;
+            str += "\n";
         }
         text.text = str;
     }
@@ -49,7 +49,7 @@ public class DescriptView : MonoBehaviour
         if (text == null)
             return;
 
-        string str = spell_info.name + "\n";
+        string str = "<size=38>" + spell_info.spell_name + "</size>\n\n";
         str += spell_info.description;
         text.text = str;
     }

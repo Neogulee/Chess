@@ -41,6 +41,7 @@ public class DeckView : MonoBehaviour
         for (int i = 0; i < deck.count; i++)
         {
             GameObject card_object = FactoryLocator.card_object_factory.create(deck.get_card(i));
+            card_object.GetComponent<CardView>().click_enabled = false;
             cards.Add(card_object);
             card_object.transform.SetParent(layout.transform);
 

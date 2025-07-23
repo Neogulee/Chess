@@ -30,6 +30,7 @@ public class CardShop : ICardShop
     private Dictionary<Card, int> prices = new();
     private List<PieceInfo> piece_infos;
     private List<PieceEffectInfo> effect_infos;
+    private CardSelectionManager card_selection_manager = new();
 
     public CardShop(List<PieceInfo> piece_infos)
     {

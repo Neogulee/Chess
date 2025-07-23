@@ -1,5 +1,6 @@
 using UnityEngine.SceneManagement;
 
+
 public static class StageLocator
 {
     public static IEventManager event_manager = null;
