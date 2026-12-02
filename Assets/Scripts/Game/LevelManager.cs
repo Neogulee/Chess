@@ -25,7 +25,7 @@ public interface ILevelManager
 // Composition root of the game: builds each stage and moves between stages and the shop.
 public class LevelManager : MonoBehaviour, ILevelManager
 {
-    private const int PLAYER_HP = 5, ENEMY_HP = 10, STAGE_REWARD = 70, INITIAL_HAND = 3;
+    private const int PLAYER_HP = 5, STAGE_REWARD = 70, INITIAL_HAND = 3;
 
     public event Action<GameResult> on_game_ended;
     [field: SerializeField]
@@ -76,10 +76,10 @@ public class LevelManager : MonoBehaviour, ILevelManager
         IEventManager events = StageLocator.event_manager;
         IActionManager action_manager = StageLocator.action_manager;
 
-        IBoard board = new Board.Board();
+        IBoard board = GameRules.create_board();
         ISystemManager system_manager = new SystemManager(board);
 
-        IPlayer ai_player = new Player(Team.BLACK, ENEMY_HP);
+        IPlayer ai_player = new Player(Team.BLACK, enemies[current_stage].hp);
         ICardManager human_card_manager = new CardManager(Locator.deck.get_cards());
         ICardManager ai_card_manager = new CardManager(
             enemies[current_stage].deck.Select(data => FactoryLocator.card_factory.create(data)).ToList()
@@ -94,7 +94,8 @@ public class LevelManager : MonoBehaviour, ILevelManager
         StageEventBridge.connect(system_manager, stage_state);
 
         IStageRuleManager stage_rule_manager = new StageRuleManager();
-        stage_rule_manager.add(new DamageOnPieceDestroyedRule(), stage_state, Team.BLACK);
+        if (GameRules.PIECE_LOSS_COSTS_HP)
+            stage_rule_manager.add(new DamageOnPieceDestroyedRule(), stage_state, Team.BLACK);
         stage_rule_manager.create_random_rule(stage_state);
 
         Dictionary<Team, IPlayerController> controllers = new() {
@@ -105,6 +106,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
         stage_manager = new StageManager(system_manager, stage_state, controllers, events, action_manager);
 
         ViewLocator.view_manager.init(system_manager, board);
+        ViewLocator.view_manager.set_forecast_source(stage_state, stage_rule_manager);
         StageLocator.stage_ui_manager.init(stage_state, controllers, stage_rule_manager);
         events.register<UseCardEvent>(on_card_used);
         stage_manager.on_stage_ended += on_stage_ended;

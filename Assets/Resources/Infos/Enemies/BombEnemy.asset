@@ -30,3 +30,4 @@ MonoBehaviour:
     effects:
     - {fileID: 11400000, guid: c75f7f9dc9425c947b2e2ba82a04af3c, type: 2}
     - {fileID: 11400000, guid: f53e8df2bd3d18b49870b05043536543, type: 2}
+  hp: 4

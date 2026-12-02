@@ -14,12 +14,22 @@ namespace ChessSim
         public int player_hp = 5, enemy_hp = 10, initial_hand = 3;
         // The enemy loses 1 HP whenever one of its pieces is destroyed (current game rule).
         public bool enemy_piece_loss_damage = true;
+        // Use each enemy's own HP (EnemyInfo.hp) instead of enemy_hp.
+        public bool use_enemy_data_hp = false;
 
         public override string ToString() => name;
 
         // "WxH" followed by any of: -straight -lane -zone2 -trade -wait -noloss -php7 -ehp8
         public static Variant parse(string spec)
         {
+            // The rules the game currently ships with (Board.GameRules) and the enemies' own HP.
+            if (spec == "game")
+                return new Variant {
+                    name = "game", width = GameRules.BOARD_WIDTH, height = GameRules.BOARD_HEIGHT,
+                    rules = GameRules.board_rules, enemy_piece_loss_damage = GameRules.PIECE_LOSS_COSTS_HP,
+                    use_enemy_data_hp = true,
+                };
+
             Variant v = new() { name = spec, rules = BoardRules.standard };
             string[] parts = spec.Split('-');
             string[] size = parts[0].Split('x');
@@ -81,7 +91,7 @@ namespace ChessSim
         private readonly PieceSystem piece_system;
         private readonly Dictionary<Piece, PieceDestructionType> destroyed = new();
 
-        public Match(Variant variant, List<PieceCardData> white_deck, List<PieceCardData> black_deck, IPolicy white, IPolicy black)
+        public Match(Variant variant, List<PieceCardData> white_deck, List<PieceCardData> black_deck, IPolicy white, IPolicy black, int enemy_data_hp = 0)
         {
             board = new Board.Board(variant.width, variant.height, variant.rules.clone());
             system_manager = new SystemManager(board);
@@ -92,7 +102,7 @@ namespace ChessSim
                 board,
                 new Dictionary<Team, IPlayer> {
                     { Team.WHITE, new Player(Team.WHITE, variant.player_hp) },
-                    { Team.BLACK, new Player(Team.BLACK, variant.enemy_hp) },
+                    { Team.BLACK, new Player(Team.BLACK, variant.use_enemy_data_hp && enemy_data_hp > 0 ? enemy_data_hp : variant.enemy_hp) },
                 },
                 new Dictionary<Team, ICardManager> { { Team.WHITE, cards[Team.WHITE] }, { Team.BLACK, cards[Team.BLACK] } },
                 new EventManager()

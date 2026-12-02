@@ -21,6 +21,12 @@ public static class BattleLayoutBuilder
 
     private const float PIXELS_PER_UNIT = 108.0f;  // 1080 px over an orthographic size of 5
     private const float SQUARE = 100.0f / PIXELS_PER_UNIT;
+    // The board area of the mockup: centered at x 960, y 412 (from the top), 100 px squares, 10 px frame.
+    private const float BOARD_CENTER_Y = 412.0f;
+    private static float frame_width => Board.GameRules.BOARD_WIDTH * 100.0f + 20.0f;
+    private static float frame_height => Board.GameRules.BOARD_HEIGHT * 100.0f + 20.0f;
+    private static float frame_top => BOARD_CENTER_Y - frame_height / 2.0f;
+    private static float frame_bottom => BOARD_CENTER_Y + frame_height / 2.0f;
 
     private static readonly Color BACKGROUND = Hex(0x1E2326);
     private static readonly Color BOARD_FRAME = Hex(0x1A1F22);
@@ -52,7 +58,7 @@ public static class BattleLayoutBuilder
         }
         if (canvas.transform.Find(HUD_NAME) != null)
         {
-            EditorUtility.DisplayDialog("Battle Layout", "이미 적용되어 있습니다. 다시 적용하려면 Battle HUD를 지우고 기존 오브젝트를 되돌려 주세요.", "확인");
+            EditorUtility.DisplayDialog("Battle Layout", "이미 적용되어 있습니다. 보드 크기만 맞추려면 Tools/Chess/Fit Board To Rules를 쓰세요.", "확인");
             return;
         }
 
@@ -96,6 +102,37 @@ public static class BattleLayoutBuilder
         Debug.Log("Battle layout applied. Check the Game view at 1920x1080 and save the scene.");
     }
 
+    // Re-fits the board frame and the board captions to Board.GameRules after the board size changed.
+    [MenuItem("Tools/Chess/Fit Board To Rules")]
+    public static void fit_board()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.name != SCENE_NAME)
+        {
+            EditorUtility.DisplayDialog("Battle Layout", $"{SCENE_NAME}를 먼저 열어 주세요.", "확인");
+            return;
+        }
+
+        setup_board(scene);
+        GameObject top = find(scene, $"Canvas/{HUD_NAME}/Enemy Side Caption");
+        GameObject bottom = find(scene, $"Canvas/{HUD_NAME}/Player Side Caption");
+        GameObject legend = find(scene, $"Canvas/{HUD_NAME}/Arrow Legend");
+        if (top != null)
+            move_rect(top, new Vector2(0, -(frame_top - 38)));
+        if (bottom != null)
+            move_rect(bottom, new Vector2(-(frame_width / 2 - 100), -(frame_bottom + 10)));
+        if (legend != null)
+            move_rect(legend, new Vector2(frame_width / 2 - 100, -(frame_bottom + 10)));
+        EditorSceneManager.MarkSceneDirty(scene);
+    }
+
+    private static void move_rect(GameObject go, Vector2 position)
+    {
+        RectTransform r = go.GetComponent<RectTransform>();
+        Undo.RecordObject(r, "Move " + go.name);
+        r.anchoredPosition = position;
+    }
+
     // ---------------------------------------------------------------- world
 
     private static void setup_camera(Scene scene)
@@ -116,7 +153,7 @@ public static class BattleLayoutBuilder
 
         // The board frame sits at x 750..1170, y 52..772 of the 1920x1080 reference.
         Undo.RecordObject(board.transform, "Board position");
-        board.transform.position = new Vector3(0.0f, (540.0f - 412.0f) / PIXELS_PER_UNIT, board.transform.position.z);
+        board.transform.position = new Vector3(0.0f, (540.0f - BOARD_CENTER_Y) / PIXELS_PER_UNIT, board.transform.position.z);
 
         BoardView board_view = board.GetComponent<BoardView>();
         if (board_view != null)
@@ -130,7 +167,7 @@ public static class BattleLayoutBuilder
         if (background != null)
         {
             Undo.RecordObject(background, "Board frame");
-            background.localScale = new Vector3(420.0f / PIXELS_PER_UNIT, 720.0f / PIXELS_PER_UNIT, 1.0f);
+            background.localScale = new Vector3(frame_width / PIXELS_PER_UNIT, frame_height / PIXELS_PER_UNIT, 1.0f);
             SpriteRenderer frame = background.GetComponent<SpriteRenderer>();
             if (frame != null)
             {
@@ -167,15 +204,15 @@ public static class BattleLayoutBuilder
     private static void build_board_captions(RectTransform hud)
     {
         // Centered on the board (x 960).
-        TextMeshProUGUI top = text(hud, "Enemy Side Caption", "적 진영  |  아군 기물이 도달하면 적 HP -1", 0, 0, 420, 30, 18, TeamPalette.enemy);
-        place(top.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(420, 30));
+        TextMeshProUGUI top = text(hud, "Enemy Side Caption", "적 진영  |  아군 기물이 도달하면 적 HP -1", 0, 0, 520, 30, 18, TeamPalette.enemy);
+        place(top.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -(frame_top - 38)), new Vector2(520, 30));
         top.alignment = TextAlignmentOptions.Center;
 
         TextMeshProUGUI bottom = text(hud, "Player Side Caption", "아군 배치 구역", 0, 0, 200, 30, 18, TeamPalette.player);
-        place(bottom.rectTransform, new Vector2(0.5f, 1), new Vector2(-110, -782), new Vector2(200, 30));
+        place(bottom.rectTransform, new Vector2(0.5f, 1), new Vector2(-(frame_width / 2 - 100), -(frame_bottom + 10)), new Vector2(200, 30));
 
         RectTransform legend = rect("Arrow Legend", hud);
-        place(legend, new Vector2(0.5f, 1), new Vector2(110, -782), new Vector2(200, 30));
+        place(legend, new Vector2(0.5f, 1), new Vector2(frame_width / 2 - 100, -(frame_bottom + 10)), new Vector2(200, 30));
         image(legend, "Player Arrow", TeamPalette.player, 40, 12, 24, 6, null);
         text(legend, "Player Label", "아군 이동", 70, 4, 70, 24, 16, MUTED);
         image(legend, "Enemy Arrow", TeamPalette.enemy, 130, 12, 24, 6, null);

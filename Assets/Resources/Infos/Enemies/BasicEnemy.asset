@@ -21,3 +21,4 @@ MonoBehaviour:
     effects: []
   - info: {fileID: 11400000, guid: b6a7ecf5909de9e4bbf2a0998798617d, type: 2}
     effects: []
+  hp: 5

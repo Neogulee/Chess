@@ -34,7 +34,7 @@ public class CardShop : ICardShop
     private readonly IDeck deck;
     // Used to reject effect combinations that leave no square to place the piece on.
     private readonly PlacementSystem placement_checker = new(new PieceEffectFactory(null));
-    private readonly IBoard empty_board = new Board.Board();
+    private readonly IBoard empty_board = GameRules.create_board();
 
     public CardShop(List<PieceInfo> piece_infos, IInventory inventory, IDeck deck)
     {

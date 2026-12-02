@@ -14,7 +14,7 @@ namespace ChessSim
     public class GameData
     {
         public List<PieceCardData> starter_deck = new();
-        public List<(string name, List<PieceCardData> deck)> enemies = new();
+        public List<(string name, List<PieceCardData> deck, int hp)> enemies = new();
 
         private readonly Dictionary<string, string> resource_paths = new();
 
@@ -29,7 +29,7 @@ namespace ChessSim
             foreach (string guid in read_guid_list(scene, "  <enemies>k__BackingField:"))
             {
                 EnemyInfo enemy = data.load<EnemyInfo>(guid);
-                data.enemies.Add((enemy.name, enemy.deck));
+                data.enemies.Add((enemy.name, enemy.deck, enemy.hp));
             }
             return data;
         }

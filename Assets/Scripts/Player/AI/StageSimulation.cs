@@ -14,6 +14,7 @@ public class StageSimulation
     public ISystemManager system_manager { get; }
     public bool is_over => TEAMS.Any(team => stage_state.get_player(team).is_depleted);
 
+    private readonly Dictionary<IEntity, IEntity> copies = new();
     private readonly Dictionary<Team, int> destroyed_pieces = new() { { Team.WHITE, 0 }, { Team.BLACK, 0 } };
 
     public StageSimulation(IStageState source, IEnumerable<IStageRule> rules)
@@ -47,6 +48,7 @@ public class StageSimulation
             IEntity copy = entity_system.create(piece.clone(system_manager));
             copy.transform.pos = entity.transform.pos;
             copy.transform.move_strategy = entity.transform.move_strategy;
+            copies[entity] = copy;
         }
     }
 
@@ -66,6 +68,12 @@ public class StageSimulation
         ITurnState turn_state = new TurnState(team, 0) { phase = TurnPhase.RESOLVING };
         system_manager.start_turn(stage_state, turn_state);
         system_manager.end_turn(stage_state, turn_state);
+    }
+
+    // The simulated copy of a piece entity of the source stage, or null.
+    public IEntity copy_of(IEntity source)
+    {
+        return copies.TryGetValue(source, out IEntity copy) ? copy : null;
     }
 
     public int get_destroyed_pieces(Team team)

@@ -28,6 +28,26 @@ public class DirectionDrawer
         erase_next_moves();
     }
 
+    // Arrows from a full simulation of this turn and the opponent's reply (move order and chains included).
+    // Pieces that will be destroyed get a fainter arrow up to where they fall.
+    public void update_forecast(IStageState stage_state, IEnumerable<IStageRule> rules, Team turn_team)
+    {
+        erase_next_moves();
+        BoardView board_view = ViewLocator.board_view;
+        foreach (PieceForecast forecast in TurnPreview.forecast(stage_state, rules, turn_team))
+        {
+            if (forecast.from == forecast.to)
+                continue;
+
+            var (color, offset) = arrows_info[forecast.team];
+            if (forecast.destroyed)
+                color.a *= 0.45f;
+            Vector2 from = board_view.get_world_pos(forecast.from);
+            Vector2 to = board_view.get_world_pos(forecast.to);
+            arrows.Add(Locator.arrow_drawer.draw(from, to, color, offset, forecast.team == Team.WHITE ? 0.5f : 0.0f));
+        }
+    }
+
     private void draw_next_moves(IBoard board)
     {
         BoardView board_view = ViewLocator.board_view;

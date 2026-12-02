@@ -1273,11 +1273,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <enemies>k__BackingField:
+  - {fileID: 11400000, guid: cd550c3ce83a956408aa0a698cc4e98d, type: 2}
   - {fileID: 11400000, guid: 6d69822df046c73419438b40763acc64, type: 2}
   - {fileID: 11400000, guid: 770c2870f0fdd7d40b41f618f2bcfcf2, type: 2}
-  - {fileID: 11400000, guid: cd550c3ce83a956408aa0a698cc4e98d, type: 2}
-  - {fileID: 11400000, guid: 2c3974f96b9d4c143a347ec2d61ae58e, type: 2}
   - {fileID: 11400000, guid: 360854f28ee688145a626b9b692f6f2f, type: 2}
+  - {fileID: 11400000, guid: 2c3974f96b9d4c143a347ec2d61ae58e, type: 2}
 --- !u!1 &1251172709
 GameObject:
   m_ObjectHideFlags: 0

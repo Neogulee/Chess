@@ -9,12 +9,9 @@ namespace ChessSim
 {
     public static class Program
     {
+        // "game" = the shipped rules. Add candidate variants next to it when experimenting.
         private static readonly string[] DEFAULT_VARIANTS = {
-            "4x7",
-            "5x5-trade-noloss-ehp4", "5x5-trade-noloss-ehp5", "5x5-trade-noloss-ehp6",
-            "5x5-trade-noloss-straight-ehp5",
-            "5x5-trade-ehp10", "5x5-trade-ehp14",
-            "5x5-trade-noloss-wait-ehp4",
+            "game", "4x7",
         };
 
         public static int Main(string[] args)
@@ -38,7 +35,7 @@ namespace ChessSim
             }
 
             GameData data = GameData.load();
-            Console.WriteLine($"Starter deck: {data.starter_deck.Count} piece cards. Enemies: {string.Join(", ", data.enemies.Select(e => $"{e.name}({e.deck.Count})"))}");
+            Console.WriteLine($"Starter deck: {data.starter_deck.Count} piece cards. Enemies: {string.Join(", ", data.enemies.Select(e => $"{e.name}(cards {e.deck.Count}, hp {e.hp})"))}");
             Console.WriteLine();
 
             Stopwatch watch = Stopwatch.StartNew();
@@ -65,7 +62,7 @@ namespace ChessSim
                     int s = seed * 100003 + e * 1009 + g;
                     UnityEngine_seed(s);
                     var smart_match = new Match(variant, data.starter_deck, data.enemies[e].deck,
-                        new LookaheadPolicy(new Random(s)), new LookaheadPolicy(new Random(s + 1))) { trace = trace && g == 0 };
+                        new LookaheadPolicy(new Random(s)), new LookaheadPolicy(new Random(s + 1)), data.enemies[e].hp) { trace = trace && g == 0 };
                     var smart = smart_match.run();
                     foreach (string example in smart.forced_examples)
                         Console.WriteLine($"[{variant.name} vs {data.enemies[e].name}] forced damage at {example}");
@@ -73,12 +70,12 @@ namespace ChessSim
 
                     UnityEngine_seed(s + 7);
                     var rand = new Match(variant, data.starter_deck, data.enemies[e].deck,
-                        new RandomPolicy(new Random(s + 2)), new LookaheadPolicy(new Random(s + 3))).run();
+                        new RandomPolicy(new Random(s + 2)), new LookaheadPolicy(new Random(s + 3)), data.enemies[e].hp).run();
                     report.add_random(e, rand);
 
                     UnityEngine_seed(s + 11);
                     var arrow = new Match(variant, data.starter_deck, data.enemies[e].deck,
-                        new ArrowPolicy(new Random(s + 4)), new LookaheadPolicy(new Random(s + 5))).run();
+                        new ArrowPolicy(new Random(s + 4)), new LookaheadPolicy(new Random(s + 5)), data.enemies[e].hp).run();
                     report.add_arrow(e, arrow);
                 }
             }

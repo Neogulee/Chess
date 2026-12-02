@@ -36,3 +36,4 @@ MonoBehaviour:
     effects:
     - {fileID: 11400000, guid: 883bdc4e3792a2c41b6a7666e8874535, type: 2}
     - {fileID: 11400000, guid: a09944860b4ea514cbf0c6800b19b7b5, type: 2}
+  hp: 5
