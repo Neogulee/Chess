@@ -73,5 +73,32 @@ namespace ChessTests
             Assert.AreEqual(new Vector2Int(2, 3), predicted);
             Assert.AreEqual(predicted, TestStage.pos(knight));
         }
+    
+
+        [Test]
+        public void TradeCollisions_BothPiecesFall()
+        {
+            var stage = new TestStage(rules: new BoardRules { collision = CollisionMode.TRADE });
+            stage.place("Pawn", 1, 2, Team.WHITE);
+            stage.place("Pawn", 1, 3, Team.BLACK);
+
+            stage.end_turn(Team.WHITE);
+
+            Assert.IsNull(stage.piece_at(1, 2));
+            Assert.IsNull(stage.piece_at(1, 3));
+        }
+
+        [Test]
+        public void TradeCollisions_ABlockerStopsAPieceFromReachingTheBackRank()
+        {
+            var stage = new TestStage(rules: new BoardRules { collision = CollisionMode.TRADE });
+            stage.place("Pawn", 2, 1, Team.BLACK);
+            stage.place("Pawn", 2, 0, Team.WHITE);
+
+            stage.end_turn(Team.BLACK);
+
+            Assert.AreEqual(5, stage.white.hp);
+            Assert.IsNull(stage.piece_at(2, 0));
+        }
     }
 }

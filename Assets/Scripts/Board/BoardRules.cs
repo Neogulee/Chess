@@ -18,6 +18,13 @@ namespace Board
         LANE,       // every piece advances straight in its lane; patterns only decide what it can capture
     }
 
+    // What happens to the attacker when it destroys the piece it runs into.
+    public enum CollisionMode
+    {
+        ATTACKER_WINS,  // the attacker takes the square
+        TRADE,          // both pieces are destroyed: a piece in the way always stops an attacker
+    }
+
     // Variable rules of the board, so that rule variants can be compared in simulations.
     public class BoardRules
     {
@@ -25,6 +32,7 @@ namespace Board
         public MovementMode movement = MovementMode.PATTERN;
         // How many ranks from the own back rank pieces can be placed on.
         public int placement_ranks = 1;
+        public CollisionMode collision = CollisionMode.ATTACKER_WINS;
 
         public static BoardRules standard => new();
 
@@ -36,6 +44,8 @@ namespace Board
         public override string ToString()
         {
             string name = movement == MovementMode.LANE ? "lane" : wall == WallMode.BOUNCE ? "bounce" : "straight";
+            if (collision == CollisionMode.TRADE)
+                name += "-trade";
             return placement_ranks > 1 ? $"{name}-zone{placement_ranks}" : name;
         }
 

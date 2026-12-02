@@ -223,6 +223,10 @@ namespace Board
             if (is_hostile(piece, target_piece))
                 result = attack(context, target);
 
+            // A trade: the attacker falls together with the piece it destroyed.
+            if (result == AttackResult.KILLED && board.rules.collision == CollisionMode.TRADE)
+                damage(context, context.entity);
+
             if (piece.is_destroyed)
                 return;
 

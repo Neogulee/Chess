@@ -17,7 +17,7 @@ namespace ChessSim
 
         public override string ToString() => name;
 
-        // "WxH" followed by any of: -straight -lane -zone2 -noloss -php7 -ehp8
+        // "WxH" followed by any of: -straight -lane -zone2 -trade -noloss -php7 -ehp8
         public static Variant parse(string spec)
         {
             Variant v = new() { name = spec, rules = BoardRules.standard };
@@ -32,6 +32,7 @@ namespace ChessSim
                 else if (part == "lane") v.rules.movement = MovementMode.LANE;
                 else if (part.StartsWith("zone")) v.rules.placement_ranks = int.Parse(part.Substring(4));
                 else if (part == "noloss") v.enemy_piece_loss_damage = false;
+                else if (part == "trade") v.rules.collision = CollisionMode.TRADE;
                 else if (part.StartsWith("php")) v.player_hp = int.Parse(part.Substring(3));
                 else if (part.StartsWith("ehp")) v.enemy_hp = int.Parse(part.Substring(3));
                 else throw new ArgumentException($"Unknown variant option '{part}' in '{spec}'.");
@@ -178,6 +179,12 @@ namespace ChessSim
                 .Where(x => x.piece.team == team && !x.piece.is_destroyed)
                 .Select(x => (x.entity, x.piece, predicted: piece_system.predict_destination(board, x.entity), flipped: x.piece.is_flipped))
                 .ToList();
+            // In trades, an arrow ending on an enemy means both pieces fall.
+            var predicted_trades = moving
+                .Where(m => board.rules.collision == CollisionMode.TRADE)
+                .Where(m => board.get_entity(m.predicted) is IEntity o && o != m.entity && o.get_component<Piece>()?.team == team.get_opponent())
+                .Select(m => m.piece)
+                .ToHashSet();
             destroyed.Clear();
 
             turn_state.phase = TurnPhase.RESOLVING;
@@ -194,9 +201,9 @@ namespace ChessSim
                 bool predicted_reach = board.is_back_rank(team.get_opponent(), m.predicted.y);
                 bool right;
                 if (destroyed.TryGetValue(m.piece, out PieceDestructionType type))
-                    right = type == PieceDestructionType.REACHED && predicted_reach;
+                    right = type == PieceDestructionType.REACHED ? predicted_reach : predicted_trades.Contains(m.piece);
                 else
-                    right = m.entity.transform.pos == m.predicted;
+                    right = m.entity.transform.pos == m.predicted && !predicted_trades.Contains(m.piece);
                 if (!m.piece.is_destroyed && m.piece.is_flipped != m.flipped)
                     stats.bounces++;
 

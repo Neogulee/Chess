@@ -10,9 +10,10 @@ namespace ChessSim
     public static class Program
     {
         private static readonly string[] DEFAULT_VARIANTS = {
-            "4x7", "4x7-noloss", "4x7-zone2", "4x7-noloss-zone2",
-            "5x5", "5x5-noloss", "5x5-zone2", "5x5-noloss-zone2",
-            "5x6-noloss-zone2",
+            "4x7", "4x7-trade", "4x7-trade-zone2",
+            "5x5", "5x5-trade", "5x5-trade-zone2",
+            "5x6-trade", "5x6-trade-zone2",
+            "5x5-trade-ehp7", "5x6-trade-ehp7",
         };
 
         public static int Main(string[] args)
@@ -28,7 +29,7 @@ namespace ChessSim
                     case "--variants": names = args[++i].Split(',').ToList(); break;
                     case "--help":
                         Console.WriteLine("Chess.Sim [--games N per enemy and policy] [--seed S] [--variants 4x7,5x5-noloss-zone2,...]");
-                        Console.WriteLine("Variant: WxH followed by any of -straight -lane -zone2 -noloss -php7 -ehp8");
+                        Console.WriteLine("Variant: WxH followed by any of -straight -lane -zone2 -trade -noloss -php7 -ehp8");
                         return 0;
                 }
             }
