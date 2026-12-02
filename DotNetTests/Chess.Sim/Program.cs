@@ -11,7 +11,7 @@ namespace ChessSim
     {
         // "game" = the shipped rules. Add candidate variants next to it when experimenting.
         private static readonly string[] DEFAULT_VARIANTS = {
-            "game", "4x7",
+            "game", "game-hpadd1", "game-php7", "4x7",
         };
 
         public static int Main(string[] args)
@@ -47,6 +47,7 @@ namespace ChessSim
             }
 
             Console.WriteLine(Report.summary_table(results));
+            Console.WriteLine(run_table(names, data, games, seed));
             Console.WriteLine(Report.stage_table(results, data));
             Console.WriteLine($"_{games} games per enemy and policy, seed {seed}, {watch.Elapsed.TotalSeconds:F0}s._");
             return 0;
@@ -80,6 +81,52 @@ namespace ChessSim
                 }
             }
             return report;
+        }
+
+        // Whole runs: the five stages in order, the player's HP carried over, +RUN_HEAL HP between stages
+        // (roughly a heart from the shop). Spells and new cards from the shop are not modelled.
+        private const int RUN_HEAL = 1;
+
+        private static string run_table(List<string> names, GameData data, int games, int seed)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"런 승률 (5스테이지 연속, HP 이월, 스테이지 사이 +{RUN_HEAL} HP, 주문/상점 카드 없음)");
+            sb.AppendLine();
+            sb.AppendLine("| 변형 | 플레이어 | 런 승률 | 평균 도달 스테이지 | 스테이지별 탈락 |");
+            sb.AppendLine("|---|---|---|---|---|");
+            foreach (string name in names)
+            {
+                Variant variant = Variant.parse(name);
+                foreach (string policy in new[] { "영리", "화살표" })
+                {
+                    int wins = 0, reached = 0;
+                    int[] lost_at = new int[data.enemies.Count];
+                    for (int g = 0; g < games * 2; g++)
+                    {
+                        int hp = variant.player_hp;
+                        int stage = 0;
+                        for (; stage < data.enemies.Count; stage++)
+                        {
+                            int s = seed * 7919 + g * 31 + stage;
+                            UnityEngine_seed(s);
+                            IPolicy white = policy == "영리" ? new LookaheadPolicy(new Random(s)) : new ArrowPolicy(new Random(s));
+                            var match = new Match(variant, data.starter_deck, data.enemies[stage].deck,
+                                white, new LookaheadPolicy(new Random(s + 1)), data.enemies[stage].hp, hp);
+                            var stats = match.run();
+                            hp = match.player(Team.WHITE).hp;
+                            if (!stats.white_won || hp <= 0)
+                                break;
+                            hp = Math.Min(variant.player_hp, hp + RUN_HEAL);
+                        }
+                        reached += Math.Min(stage + 1, data.enemies.Count);
+                        if (stage >= data.enemies.Count) wins++;
+                        else lost_at[stage]++;
+                    }
+                    int n = games * 2;
+                    sb.AppendLine($"| {variant.name} | {policy} | {wins * 100 / n}% | {(double)reached / n:F1} | {string.Join(" / ", lost_at.Select(x => $"{x * 100 / n}%"))} |");
+                }
+            }
+            return sb.ToString();
         }
 
         // Card shuffles use the game's shared random.

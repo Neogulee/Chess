@@ -16,25 +16,30 @@ namespace ChessSim
         public bool enemy_piece_loss_damage = true;
         // Use each enemy's own HP (EnemyInfo.hp) instead of enemy_hp.
         public bool use_enemy_data_hp = false;
+        public int enemy_hp_add = 0;
 
         public override string ToString() => name;
 
-        // "WxH" followed by any of: -straight -lane -zone2 -trade -wait -noloss -php7 -ehp8
+        // "WxH" or "game" followed by any of: -hpadd1 -straight -lane -zone2 -trade -wait -noloss -php7 -ehp8
         public static Variant parse(string spec)
         {
-            // The rules the game currently ships with (Board.GameRules) and the enemies' own HP.
-            if (spec == "game")
-                return new Variant {
-                    name = "game", width = GameRules.BOARD_WIDTH, height = GameRules.BOARD_HEIGHT,
-                    rules = GameRules.board_rules, enemy_piece_loss_damage = GameRules.PIECE_LOSS_COSTS_HP,
-                    use_enemy_data_hp = true,
-                };
-
             Variant v = new() { name = spec, rules = BoardRules.standard };
             string[] parts = spec.Split('-');
-            string[] size = parts[0].Split('x');
-            v.width = int.Parse(size[0]);
-            v.height = int.Parse(size[1]);
+            if (parts[0] == "game")
+            {
+                // The rules the game currently ships with (Board.GameRules) and the enemies' own HP.
+                v.width = GameRules.BOARD_WIDTH;
+                v.height = GameRules.BOARD_HEIGHT;
+                v.rules = GameRules.board_rules;
+                v.enemy_piece_loss_damage = GameRules.PIECE_LOSS_COSTS_HP;
+                v.use_enemy_data_hp = true;
+            }
+            else
+            {
+                string[] size = parts[0].Split('x');
+                v.width = int.Parse(size[0]);
+                v.height = int.Parse(size[1]);
+            }
             foreach (string part in parts.Skip(1))
             {
                 if (part == "bounce") v.rules.wall = WallMode.BOUNCE;
@@ -46,6 +51,7 @@ namespace ChessSim
                 else if (part == "wait") v.rules.fresh_pieces_wait = true;
                 else if (part.StartsWith("php")) v.player_hp = int.Parse(part.Substring(3));
                 else if (part.StartsWith("ehp")) v.enemy_hp = int.Parse(part.Substring(3));
+                else if (part.StartsWith("hpadd")) v.enemy_hp_add = int.Parse(part.Substring(5));
                 else throw new ArgumentException($"Unknown variant option '{part}' in '{spec}'.");
             }
             return v;
@@ -91,7 +97,7 @@ namespace ChessSim
         private readonly PieceSystem piece_system;
         private readonly Dictionary<Piece, PieceDestructionType> destroyed = new();
 
-        public Match(Variant variant, List<PieceCardData> white_deck, List<PieceCardData> black_deck, IPolicy white, IPolicy black, int enemy_data_hp = 0)
+        public Match(Variant variant, List<PieceCardData> white_deck, List<PieceCardData> black_deck, IPolicy white, IPolicy black, int enemy_data_hp = 0, int white_start_hp = 0)
         {
             board = new Board.Board(variant.width, variant.height, variant.rules.clone());
             system_manager = new SystemManager(board);
@@ -101,8 +107,8 @@ namespace ChessSim
             stage_state = new StageState(
                 board,
                 new Dictionary<Team, IPlayer> {
-                    { Team.WHITE, new Player(Team.WHITE, variant.player_hp) },
-                    { Team.BLACK, new Player(Team.BLACK, variant.use_enemy_data_hp && enemy_data_hp > 0 ? enemy_data_hp : variant.enemy_hp) },
+                    { Team.WHITE, white_start_hp > 0 ? new Player(Team.WHITE, variant.player_hp, white_start_hp) : new Player(Team.WHITE, variant.player_hp) },
+                    { Team.BLACK, new Player(Team.BLACK, (variant.use_enemy_data_hp && enemy_data_hp > 0 ? enemy_data_hp : variant.enemy_hp) + variant.enemy_hp_add) },
                 },
                 new Dictionary<Team, ICardManager> { { Team.WHITE, cards[Team.WHITE] }, { Team.BLACK, cards[Team.BLACK] } },
                 new EventManager()
