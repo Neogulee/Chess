@@ -11,10 +11,10 @@ namespace ChessSim
     {
         private static readonly string[] DEFAULT_VARIANTS = {
             "4x7",
-            "5x5-trade-noloss-ehp5",
-            "5x5-trade-noloss-wait-ehp5", "5x5-trade-noloss-wait-ehp4", "5x5-trade-noloss-wait-zone2-ehp5",
-            "4x7-trade-noloss-wait-ehp5", "5x6-trade-noloss-wait-ehp5", "5x6-trade-noloss-wait-ehp4",
-            "5x5-wait", "5x5-trade-wait",
+            "5x5-trade-noloss-ehp4", "5x5-trade-noloss-ehp5", "5x5-trade-noloss-ehp6",
+            "5x5-trade-noloss-straight-ehp5",
+            "5x5-trade-ehp10", "5x5-trade-ehp14",
+            "5x5-trade-noloss-wait-ehp4",
         };
 
         public static int Main(string[] args)
