@@ -15,6 +15,55 @@ permissions:
   checks: write
 
 jobs:
+  # The game rules compiled and tested on plain .NET: no Unity license needed.
+  dotnet:
+    name: Rules tests (.NET)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build and test
+        id: test
+        run: |
+          set -o pipefail
+          dotnet test DotNetTests/Chess.Tests/Chess.Tests.csproj \
+            --logger "GitHubActions;summary-include-passed=false" \
+            --logger "console;verbosity=normal" 2>&1 | tee dotnet-test.log
+
+      - name: Report to the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME: ${{ steps.test.outcome }}
+        run: |
+          {
+            echo "### Rules tests (.NET): ${OUTCOME}"
+            echo
+            echo "Commit: ${{ github.event.pull_request.head.sha }}"
+            echo
+            if grep -qE "error (CS|MSB|NU)[0-9]+" dotnet-test.log; then
+              echo "#### Build errors"
+              echo '```'
+              grep -oE "[^ ]*\.(cs|csproj)\([0-9]+,[0-9]+\): error [A-Z]+[0-9]+: .*" dotnet-test.log | sed -E 's#^.*/(Assets|DotNetTests)/#\1/#; s/ \[[^]]*\]$//' | sort -u | head -100
+              grep -E "error (MSB|NU)[0-9]+" dotnet-test.log | sort -u | head -20
+              echo '```'
+            fi
+            echo "#### Test output"
+            echo '```'
+            grep -vE "^\s*$" dotnet-test.log | tail -n 200
+            echo '```'
+          } | head -c 60000 > report.md
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --edit-last --body-file report.md \
+            || gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body-file report.md
+
   # Unity needs an activated license. Fail early with an explanation when it is not configured.
   license:
     name: Check Unity license
