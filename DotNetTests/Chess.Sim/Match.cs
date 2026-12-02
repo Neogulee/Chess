@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Board;
+using UnityEngine;
+
+namespace ChessSim
+{
+    public class Variant
+    {
+        public string name;
+        public int width = 4, height = 7;
+        public BoardRules rules = BoardRules.standard;
+        public int player_hp = 5, enemy_hp = 10, initial_hand = 3;
+
+        public override string ToString() => name;
+    }
+
+    public readonly struct Choice
+    {
+        public readonly PieceCard card;
+        public readonly Vector2Int pos;
+        public Choice(PieceCard card, Vector2Int pos) { this.card = card; this.pos = pos; }
+    }
+
+    // Everything measured in one match.
+    public class MatchStats
+    {
+        public bool white_won;
+        public int turns;
+        public int white_hp_lost;
+        public int piece_samples, pieces_on_board;      // board population at turn starts
+        public int predicted_pieces, correct_pieces;    // per moving piece
+        public int predicted_turns, correct_turns;      // whole turns (all moving pieces right)
+        public int moves, bounces;
+        public int white_decisions, meaningful_decisions;
+        public int white_damage_turns, forced_damage_turns;
+        public int chains;                              // resolves where a piece destroyed 2+ pieces or a destroyed piece's death changed another piece's outcome
+    }
+
+    // One stage: the player (WHITE) against an enemy deck (BLACK), with the real rules of the game.
+    public class Match
+    {
+        private const int MAX_TURNS = 80;
+
+        public readonly IBoard board;
+        public readonly SystemManager system_manager;
+        public readonly StageState stage_state;
+        public readonly StageRuleManager rule_manager = new();
+        public readonly Dictionary<Team, CardManager> cards = new();
+        public readonly Dictionary<Team, IPolicy> policies = new();
+        public readonly MatchStats stats = new();
+
+        private readonly PieceSystem piece_system;
+        private readonly Dictionary<Piece, PieceDestructionType> destroyed = new();
+
+        public Match(Variant variant, List<PieceCardData> white_deck, List<PieceCardData> black_deck, IPolicy white, IPolicy black)
+        {
+            board = new Board.Board(variant.width, variant.height, variant.rules.clone());
+            system_manager = new SystemManager(board);
+            CardFactory factory = new();
+            cards[Team.WHITE] = new CardManager(white_deck.Select(d => factory.create(d)).ToList());
+            cards[Team.BLACK] = new CardManager(black_deck.Select(d => factory.create(d)).ToList());
+            stage_state = new StageState(
+                board,
+                new Dictionary<Team, IPlayer> {
+                    { Team.WHITE, new Player(Team.WHITE, variant.player_hp) },
+                    { Team.BLACK, new Player(Team.BLACK, variant.enemy_hp) },
+                },
+                new Dictionary<Team, ICardManager> { { Team.WHITE, cards[Team.WHITE] }, { Team.BLACK, cards[Team.BLACK] } },
+                new EventManager()
+            );
+            StageEventBridge.connect(system_manager, stage_state);
+            rule_manager.add(new DamageOnPieceDestroyedRule(), stage_state, Team.BLACK);
+            piece_system = system_manager.get_system<PieceSystem>();
+            piece_system.on_piece_destroyed += (piece, type) => destroyed[piece] = type;
+            policies[Team.WHITE] = white;
+            policies[Team.BLACK] = black;
+            cards[Team.WHITE].draw(variant.initial_hand);
+        }
+
+        public IPlayer player(Team team) => stage_state.get_player(team);
+        public bool is_over => player(Team.WHITE).is_depleted || player(Team.BLACK).is_depleted;
+
+        public IReadOnlyList<Vector2Int> placable(Team team, PieceCard card)
+        {
+            return system_manager.get_system<PlacementSystem>().get_placable_pos(board, team, card.piece_effects);
+        }
+
+        public IEnumerable<Choice> choices(Team team)
+        {
+            foreach (PieceCard card in cards[team].hand.OfType<PieceCard>())
+                foreach (Vector2Int pos in placable(team, card))
+                    yield return new Choice(card, pos);
+        }
+
+        public MatchStats run()
+        {
+            Team team = Team.WHITE;
+            int white_hp_before_black = player(Team.WHITE).hp;
+            bool forced_pending = false;
+
+            while (!is_over && stats.turns < MAX_TURNS)
+            {
+                stats.turns++;
+                ITurnState turn_state = new TurnState(team, 1);
+                system_manager.start_turn(stage_state, turn_state);
+                stage_state.events.notify(new StartTurnEvent(turn_state));
+
+                stats.piece_samples++;
+                stats.pieces_on_board += board.get_entities<Piece>().Count();
+
+                cards[team].draw();
+                Decision decision = policies[team].choose(this, team);
+                if (team == Team.WHITE && decision.option_count > 1)
+                {
+                    stats.white_decisions++;
+                    if (decision.score_range >= 5.0f)
+                        stats.meaningful_decisions++;
+                }
+                if (team == Team.WHITE)
+                    forced_pending = decision.forced_damage;
+
+                if (decision.choice is Choice choice)
+                {
+                    cards[team].remove_from_hand(choice.card);
+                    system_manager.piece_factory.create(choice.card.piece_info, choice.pos, team, choice.card.piece_effects);
+                }
+
+                if (team == Team.BLACK)
+                    white_hp_before_black = player(Team.WHITE).hp;
+                resolve(team, turn_state);
+
+                if (team == Team.BLACK && player(Team.WHITE).hp < white_hp_before_black)
+                {
+                    stats.white_damage_turns++;
+                    if (forced_pending)
+                        stats.forced_damage_turns++;
+                }
+                team = team.get_opponent();
+            }
+
+            stats.white_won = player(Team.BLACK).is_depleted && !player(Team.WHITE).is_depleted;
+            stats.white_hp_lost = player(Team.WHITE).max_hp - Math.Max(0, player(Team.WHITE).hp);
+            return stats;
+        }
+
+        // Ends the turn of the team and compares each piece's outcome with its arrow (single-piece prediction).
+        private void resolve(Team team, ITurnState turn_state)
+        {
+            var moving = board.get_entities<Piece>()
+                .Select(e => (entity: e, piece: e.get_component<Piece>()))
+                .Where(x => x.piece.team == team && !x.piece.is_destroyed)
+                .Select(x => (x.entity, x.piece, predicted: piece_system.predict_destination(board, x.entity), flipped: x.piece.is_flipped))
+                .ToList();
+            destroyed.Clear();
+
+            turn_state.phase = TurnPhase.RESOLVING;
+            system_manager.end_turn(stage_state, turn_state);
+
+            if (moving.Count == 0)
+                return;
+
+            bool all_right = true;
+            int deaths = destroyed.Count(kv => kv.Value == PieceDestructionType.DEFAULT);
+            foreach (var m in moving)
+            {
+                stats.moves++;
+                bool predicted_reach = board.is_back_rank(team.get_opponent(), m.predicted.y);
+                bool right;
+                if (destroyed.TryGetValue(m.piece, out PieceDestructionType type))
+                    right = type == PieceDestructionType.REACHED && predicted_reach;
+                else
+                    right = m.entity.transform.pos == m.predicted;
+                if (!m.piece.is_destroyed && m.piece.is_flipped != m.flipped)
+                    stats.bounces++;
+
+                stats.predicted_pieces++;
+                if (right) stats.correct_pieces++;
+                else all_right = false;
+            }
+            stats.predicted_turns++;
+            if (all_right) stats.correct_turns++;
+            if (deaths >= 2) stats.chains++;
+        }
+    }
+}

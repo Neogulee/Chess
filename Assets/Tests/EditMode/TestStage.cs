@@ -23,9 +23,10 @@ namespace ChessTests
                 int white_hp = 5,
                 int black_hp = 10,
                 ICardManager white_cards = null,
-                ICardManager black_cards = null)
+                ICardManager black_cards = null,
+                BoardRules rules = null)
         {
-            board = new global::Board.Board();
+            board = new global::Board.Board(global::Board.Board.DEFAULT_WIDTH, global::Board.Board.DEFAULT_HEIGHT, rules);
             system_manager = new SystemManager(board);
             white = new Player(Team.WHITE, white_hp);
             black = new Player(Team.BLACK, black_hp);

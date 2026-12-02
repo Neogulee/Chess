@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using Board;
+
+namespace ChessSim
+{
+    public static class Program
+    {
+        private static readonly Dictionary<string, Func<Variant>> VARIANTS = new()
+        {
+            ["4x7-bounce"] = () => new Variant { name = "4x7-bounce" },
+            ["4x7-straight"] = () => new Variant { name = "4x7-straight", rules = new BoardRules { wall = WallMode.STRAIGHT } },
+            ["4x7-lane"] = () => new Variant { name = "4x7-lane", rules = new BoardRules { movement = MovementMode.LANE } },
+            ["5x6-bounce"] = () => new Variant { name = "5x6-bounce", width = 5, height = 6 },
+            ["5x6-straight"] = () => new Variant { name = "5x6-straight", width = 5, height = 6, rules = new BoardRules { wall = WallMode.STRAIGHT } },
+            ["5x6-lane"] = () => new Variant { name = "5x6-lane", width = 5, height = 6, rules = new BoardRules { movement = MovementMode.LANE } },
+            ["5x5-bounce"] = () => new Variant { name = "5x5-bounce", width = 5, height = 5 },
+            ["5x5-lane"] = () => new Variant { name = "5x5-lane", width = 5, height = 5, rules = new BoardRules { movement = MovementMode.LANE } },
+        };
+
+        public static int Main(string[] args)
+        {
+            int games = 30, seed = 1;
+            List<string> names = VARIANTS.Keys.ToList();
+            for (int i = 0; i < args.Length; i++)
+            {
+                switch (args[i])
+                {
+                    case "--games": games = int.Parse(args[++i]); break;
+                    case "--seed": seed = int.Parse(args[++i]); break;
+                    case "--variants": names = args[++i].Split(',').ToList(); break;
+                    case "--help":
+                        Console.WriteLine("Chess.Sim [--games N per enemy and policy] [--seed S] [--variants " + string.Join(",", VARIANTS.Keys) + "]");
+                        return 0;
+                }
+            }
+
+            GameData data = GameData.load();
+            Console.WriteLine($"Starter deck: {data.starter_deck.Count} piece cards. Enemies: {string.Join(", ", data.enemies.Select(e => $"{e.name}({e.deck.Count})"))}");
+            Console.WriteLine();
+
+            Stopwatch watch = Stopwatch.StartNew();
+            List<(Variant variant, Report report)> results = new();
+            foreach (string name in names)
+            {
+                Variant variant = VARIANTS[name]();
+                results.Add((variant, run_variant(variant, data, games, seed)));
+            }
+
+            Console.WriteLine(Report.summary_table(results));
+            Console.WriteLine(Report.stage_table(results, data));
+            Console.WriteLine($"_{games} games per enemy and policy, seed {seed}, {watch.Elapsed.TotalSeconds:F0}s._");
+            return 0;
+        }
+
+        private static Report run_variant(Variant variant, GameData data, int games, int seed)
+        {
+            Report report = new(data.enemies.Count);
+            for (int e = 0; e < data.enemies.Count; e++)
+            {
+                for (int g = 0; g < games; g++)
+                {
+                    int s = seed * 100003 + e * 1009 + g;
+                    UnityEngine_seed(s);
+                    var smart = new Match(variant, data.starter_deck, data.enemies[e].deck,
+                        new LookaheadPolicy(new Random(s)), new LookaheadPolicy(new Random(s + 1))).run();
+                    report.add_smart(e, smart);
+
+                    UnityEngine_seed(s + 7);
+                    var rand = new Match(variant, data.starter_deck, data.enemies[e].deck,
+                        new RandomPolicy(new Random(s + 2)), new LookaheadPolicy(new Random(s + 3))).run();
+                    report.add_random(e, rand);
+                }
+            }
+            return report;
+        }
+
+        // Card shuffles use the game's shared random.
+        private static void UnityEngine_seed(int seed) => Locator.random = new Random(seed);
+    }
+
+    public class Report
+    {
+        private readonly List<MatchStats>[] smart, random;
+
+        public Report(int enemies)
+        {
+            smart = Enumerable.Range(0, enemies).Select(_ => new List<MatchStats>()).ToArray();
+            random = Enumerable.Range(0, enemies).Select(_ => new List<MatchStats>()).ToArray();
+        }
+
+        public void add_smart(int enemy, MatchStats stats) => smart[enemy].Add(stats);
+        public void add_random(int enemy, MatchStats stats) => random[enemy].Add(stats);
+
+        private IEnumerable<MatchStats> all_smart => smart.SelectMany(x => x);
+        private IEnumerable<MatchStats> all_random => random.SelectMany(x => x);
+
+        private static double ratio(double a, double b) => b == 0 ? double.NaN : a / b;
+        private static string pct(double v) => double.IsNaN(v) ? "-" : $"{v * 100:F0}%";
+
+        public static string summary_table(List<(Variant variant, Report report)> results)
+        {
+            StringBuilder sb = new();
+            sb.AppendLine("| 변형 | 승률(영리) | 승률(무작위) | 선택의 무게 | 의미 있는 선택 | 기물 예측 | 턴 예측 | 억울한 피해 | 판 위 기물 | 튕김/이동 | 연쇄 턴 | 턴 수 | HP 손실 |");
+            sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+            foreach (var (variant, r) in results)
+            {
+                var s = r.all_smart.ToList();
+                var rnd = r.all_random.ToList();
+                double win = s.Average(x => x.white_won ? 1.0 : 0.0);
+                double rwin = rnd.Average(x => x.white_won ? 1.0 : 0.0);
+                sb.AppendLine(string.Join(" | ", new[] {
+                    "| " + variant.name,
+                    pct(win),
+                    pct(rwin),
+                    $"{(win - rwin) * 100:F0}%p",
+                    pct(ratio(s.Sum(x => x.meaningful_decisions), s.Sum(x => x.white_decisions))),
+                    pct(ratio(s.Sum(x => x.correct_pieces), s.Sum(x => x.predicted_pieces))),
+                    pct(ratio(s.Sum(x => x.correct_turns), s.Sum(x => x.predicted_turns))),
+                    pct(ratio(s.Sum(x => x.forced_damage_turns), s.Sum(x => x.white_damage_turns))),
+                    $"{ratio(s.Sum(x => x.pieces_on_board), s.Sum(x => x.piece_samples)):F1}",
+                    $"{ratio(s.Sum(x => x.bounces), s.Sum(x => x.moves)):F2}",
+                    pct(ratio(s.Sum(x => x.chains), s.Sum(x => x.predicted_turns))),
+                    $"{s.Average(x => x.turns):F1}",
+                    $"{s.Average(x => x.white_hp_lost):F1} |",
+                }));
+            }
+            return sb.ToString();
+        }
+
+        public static string stage_table(List<(Variant variant, Report report)> results, GameData data)
+        {
+            StringBuilder sb = new();
+            sb.AppendLine("스테이지별 승률(영리한 플레이어, 매 스테이지 HP 가득)");
+            sb.AppendLine();
+            sb.AppendLine("| 변형 | " + string.Join(" | ", data.enemies.Select((e, i) => $"{i + 1}.{e.name}")) + " |");
+            sb.AppendLine("|---|" + string.Concat(data.enemies.Select(_ => "---|")));
+            foreach (var (variant, r) in results)
+                sb.AppendLine($"| {variant.name} | " + string.Join(" | ", r.smart.Select(x => pct(x.Average(m => m.white_won ? 1.0 : 0.0)))) + " |");
+            return sb.ToString();
+        }
+    }
+}

@@ -106,11 +106,68 @@ namespace Board
             MoveRequest request = new(1);
             piece_handler_system.on_pre_move(context, request);
 
+            bool lane = context.stage_state.board.rules.movement == MovementMode.LANE;
             while (request.remaining > 0 && !piece.is_destroyed)
             {
                 request.remaining--;
-                execute_pattern(context, pattern, request);
+                if (lane)
+                    execute_lane(context, request);
+                else
+                    execute_pattern(context, pattern, request);
             }
+        }
+
+        // LANE mode: the piece advances straight. Before each step it captures an enemy standing
+        // on one of its capture squares (diagonals for pawns and bishops, L-squares for knights).
+        private void execute_lane(PieceContext context, MoveRequest request)
+        {
+            IBoard board = context.stage_state.board;
+            IEntity entity = context.entity;
+            Piece piece = context.piece;
+            int speed = BoardRules.get_lane_speed(piece.info);
+
+            for (int i = 0; i < speed; i++)
+            {
+                if (find_lane_capture(board, entity, piece) is Vector2Int capture)
+                {
+                    IEntity target = board.get_entity(entity.transform.pos + capture);
+                    resolve_collision(context, target, capture, request);
+                    return;
+                }
+
+                Vector2Int dir = new(0, board.get_dir(piece.team));
+                IEntity blocker = transform_system.check_dir(board, entity.transform, dir);
+                if (blocker is not null && blocker != entity)
+                {
+                    resolve_collision(context, blocker, dir, request);
+                    return;
+                }
+
+                if (!transform_system.move(board, entity, dir))
+                    return;
+                if (check_goal_reached(context))
+                    return;
+            }
+        }
+
+        // The capture offset (in board coordinates) of the first hostile piece on a capture square.
+        // Squares are checked in a fixed order: nearer ranks first, then left before right.
+        private static Vector2Int? find_lane_capture(IBoard board, IEntity entity, Piece piece)
+        {
+            int dir = board.get_dir(piece.team);
+            Vector2Int pos = entity.transform.pos;
+            foreach (Vector2Int capture in BoardRules.get_lane_captures(piece.info)
+                    .OrderBy(c => Mathf.Abs(c.y)).ThenBy(c => c.x))
+            {
+                Vector2Int offset = new(capture.x, capture.y * dir);
+                Vector2Int target = pos + offset;
+                if (board.is_out_of_range(target))
+                    continue;
+                IEntity occupant = board.get_entity(target);
+                if (occupant is not null && is_hostile(piece, occupant.get_component<Piece>()))
+                    return offset;
+            }
+            return null;
         }
 
         // A forced move by an offset (e.g. knocked back by a spell). Move effects do not apply.
@@ -205,8 +262,13 @@ namespace Board
             if (dir.x != 0) {
                 Vector2Int target = transform.move_strategy.calculate_pos(board, start, dir);
                 if (board.is_out_of_range(target, Axis.X)) {
-                    dir.x = -dir.x;
-                    bounced = true;
+                    if (board.rules.wall == WallMode.STRAIGHT) {
+                        dir.x = 0;
+                    }
+                    else {
+                        dir.x = -dir.x;
+                        bounced = true;
+                    }
                 }
             }
             return (dir, bounced);
@@ -224,6 +286,9 @@ namespace Board
 
             MoveRequest request = new(1, is_simulation: true);
             piece_handler_system.on_pre_move(new PieceContext(piece, entity, null, null), request);
+
+            if (board.rules.movement == MovementMode.LANE)
+                return predict_lane_destination(board, entity, piece, request.remaining);
 
             bool is_flipped = piece.is_flipped;
             Team opponent = piece.team.get_opponent();
@@ -243,6 +308,47 @@ namespace Board
                         if (is_hostile(piece, occupant.get_component<Piece>()))
                             pos = next;
                         break;
+                    }
+
+                    pos = next;
+                    if (board.is_back_rank(opponent, pos.y))
+                        return pos;
+                }
+            }
+            return pos;
+        }
+
+        private Vector2Int predict_lane_destination(IBoard board, IEntity entity, Piece piece, int moves)
+        {
+            Vector2Int pos = entity.transform.pos;
+            Team opponent = piece.team.get_opponent();
+            int dir = board.get_dir(piece.team);
+            int speed = BoardRules.get_lane_speed(piece.info);
+            List<Vector2Int> captures = BoardRules.get_lane_captures(piece.info)
+                    .OrderBy(c => Mathf.Abs(c.y)).ThenBy(c => c.x).ToList();
+
+            for (int m = 0; m < moves; m++)
+            {
+                for (int i = 0; i < speed; i++)
+                {
+                    foreach (Vector2Int capture in captures)
+                    {
+                        Vector2Int target = pos + new Vector2Int(capture.x, capture.y * dir);
+                        if (board.is_out_of_range(target))
+                            continue;
+                        IEntity occupant = board.get_entity(target);
+                        if (occupant is not null && occupant != entity && is_hostile(piece, occupant.get_component<Piece>()))
+                            return target;
+                    }
+
+                    Vector2Int next = pos + new Vector2Int(0, dir);
+                    if (board.is_out_of_range(next))
+                        return pos;
+                    IEntity blocker = board.get_entity(next);
+                    if (blocker is not null && blocker != entity) {
+                        if (is_hostile(piece, blocker.get_component<Piece>()))
+                            return next;
+                        return pos;
                     }
 
                     pos = next;

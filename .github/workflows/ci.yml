@@ -38,6 +38,17 @@ jobs:
             --logger "GitHubActions;summary-include-passed=false" \
             --logger "console;verbosity=normal" 2>&1 | tee dotnet-test.log
 
+      # Rule-variant experiments (docs/design). Informational: never fails the job.
+      - name: Simulate rule variants
+        id: sim
+        if: always() && steps.test.outcome != 'cancelled'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          dotnet run --project DotNetTests/Chess.Sim -c Release -- ${SIM_ARGS:---games 20} 2>&1 | tee sim.log
+        env:
+          SIM_ARGS: ${{ vars.SIM_ARGS }}
+
       - name: Report to the pull request
         if: always() && github.event_name == 'pull_request'
         env:
@@ -56,9 +67,15 @@ jobs:
               grep -E "error (MSB|NU)[0-9]+" dotnet-test.log | sort -u | head -20
               echo '```'
             fi
+            if [ -f sim.log ]; then
+              echo "#### Simulation (${{ steps.sim.outcome }})"
+              echo
+              tail -n 80 sim.log
+              echo
+            fi
             echo "#### Test output"
             echo '```'
-            grep -vE "^\s*$" dotnet-test.log | tail -n 200
+            grep -vE "^\s*$" dotnet-test.log | grep -vE "^\s+Passed " | tail -n 60
             echo '```'
           } | head -c 60000 > report.md
           gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --edit-last --body-file report.md \

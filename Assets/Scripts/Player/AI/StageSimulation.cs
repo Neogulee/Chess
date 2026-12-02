@@ -18,7 +18,7 @@ public class StageSimulation
 
     public StageSimulation(IStageState source, IEnumerable<IStageRule> rules)
     {
-        IBoard board = new Board.Board(source.board.width, source.board.height);
+        IBoard board = new Board.Board(source.board.width, source.board.height, source.board.rules.clone());
         system_manager = new SystemManager(board);
 
         Dictionary<Team, IPlayer> players = new();
