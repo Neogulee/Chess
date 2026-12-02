@@ -97,7 +97,7 @@ namespace ChessSim
             foreach (string name in names)
             {
                 Variant variant = Variant.parse(name);
-                foreach (string policy in new[] { "영리", "화살표" })
+                foreach (string policy in new[] { "영리", "화살표", "무작위" })
                 {
                     int wins = 0, reached = 0;
                     int[] lost_at = new int[data.enemies.Count];
@@ -109,7 +109,9 @@ namespace ChessSim
                         {
                             int s = seed * 7919 + g * 31 + stage;
                             UnityEngine_seed(s);
-                            IPolicy white = policy == "영리" ? new LookaheadPolicy(new Random(s)) : new ArrowPolicy(new Random(s));
+                            IPolicy white = policy == "영리" ? new LookaheadPolicy(new Random(s))
+                                : policy == "화살표" ? new ArrowPolicy(new Random(s))
+                                : new RandomPolicy(new Random(s));
                             var match = new Match(variant, data.starter_deck, data.enemies[stage].deck,
                                 white, new LookaheadPolicy(new Random(s + 1)), data.enemies[stage].hp, hp);
                             var stats = match.run();
@@ -158,7 +160,7 @@ namespace ChessSim
         public static string summary_table(List<(Variant variant, Report report)> results)
         {
             StringBuilder sb = new();
-            sb.AppendLine("| 변형 | 승률(영리) | 승률(화살표) | 승률(무작위) | 선택의 무게 | 의미 있는 선택 | 기물 예측 | 턴 예측 | 억울한 피해 | 판 위 기물 | 튕김/이동 | 연쇄 턴 | 턴 수 | HP 손실 |");
+            sb.AppendLine("| 변형 | 승률(영리) | 승률(화살표) | 승률(무작위) | 선택의 무게(스테이지) | 의미 있는 선택 | 기물 예측 | 턴 예측 | 억울한 피해 | 판 위 기물 | 튕김/이동 | 연쇄 턴 | 턴 수 | HP 손실 |");
             sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
             foreach (var (variant, r) in results)
             {
