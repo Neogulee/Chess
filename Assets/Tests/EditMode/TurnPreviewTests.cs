@@ -39,5 +39,20 @@ namespace ChessTests
             Assert.AreEqual(new Vector2Int(2, 3), reply.to);
             Assert.AreEqual(new Vector2Int(2, 4), TestStage.pos(enemy), "The real stage is untouched.");
         }
+
+        [Test]
+        public void Forecast_WithACandidate_PreviewsThePlacement()
+        {
+            var stage = new TestStage(rules: new BoardRules { collision = CollisionMode.TRADE });
+            stage.place("Pawn", 2, 1, Team.BLACK);
+            PieceCard pawn = new(TestStage.piece_info("Pawn"), new System.Collections.Generic.List<Board.PieceEffect.PieceEffectInfo>());
+
+            var forecasts = TurnPreview.forecast(stage.stage_state, stage.rules.get_rules(), Team.WHITE, pawn, new Vector2Int(2, 0));
+
+            PieceForecast placed = forecasts.Single(f => f.entity == null);
+            Assert.AreEqual(new Vector2Int(2, 0), placed.from);
+            Assert.IsTrue(placed.destroyed, "The placed pawn trades with the enemy pawn in front of it.");
+            Assert.IsNull(stage.piece_at(2, 0), "Nothing is placed on the real board.");
+        }
     }
 }

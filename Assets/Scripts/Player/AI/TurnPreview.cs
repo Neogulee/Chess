@@ -27,7 +27,14 @@ public readonly struct PieceForecast
 // (pieces in front move first) and chain reactions. Used for the arrows on the board.
 public static class TurnPreview
 {
-    public static List<PieceForecast> forecast(IStageState stage_state, IEnumerable<IStageRule> rules, Team team)
+    // With a candidate card and square, the forecast is for placing that card there first
+    // (its forecast has a null entity).
+    public static List<PieceForecast> forecast(
+            IStageState stage_state,
+            IEnumerable<IStageRule> rules,
+            Team team,
+            PieceCard candidate = null,
+            Vector2Int candidate_pos = default)
     {
         StageSimulation simulation = new(stage_state, rules);
         PieceSystem pieces = simulation.system_manager.get_system<PieceSystem>();
@@ -39,6 +46,12 @@ public static class TurnPreview
                 .Select(e => (source: e, copy: simulation.copy_of(e), piece: e.get_component<Piece>()))
                 .Where(x => x.copy is not null)
                 .ToList();
+        if (candidate is not null)
+        {
+            IEntity placed = simulation.place(candidate, candidate_pos, team);
+            if (placed is not null)
+                sources.Add((null, placed, placed.get_component<Piece>()));
+        }
 
         foreach (Team mover in new[] { team, team.get_opponent() })
         {

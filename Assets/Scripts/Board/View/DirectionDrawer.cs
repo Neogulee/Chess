@@ -30,11 +30,12 @@ public class DirectionDrawer
 
     // Arrows from a full simulation of this turn and the opponent's reply (move order and chains included).
     // Pieces that will be destroyed get a fainter arrow up to where they fall.
-    public void update_forecast(IStageState stage_state, IEnumerable<IStageRule> rules, Team turn_team)
+    public void update_forecast(IStageState stage_state, IEnumerable<IStageRule> rules, Team turn_team,
+            PieceCard candidate = null, Vector2Int candidate_pos = default)
     {
         erase_next_moves();
         BoardView board_view = ViewLocator.board_view;
-        foreach (PieceForecast forecast in TurnPreview.forecast(stage_state, rules, turn_team))
+        foreach (PieceForecast forecast in TurnPreview.forecast(stage_state, rules, turn_team, candidate, candidate_pos))
         {
             if (forecast.from == forecast.to)
                 continue;
