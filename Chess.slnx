@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="Chess.csproj" />
+  <Project Path="DOTween.Modules.csproj" />
+  <Project Path="Chess.Tests.EditMode.csproj" />
+  <Project Path="Chess.Editor.csproj" />
+</Solution>
