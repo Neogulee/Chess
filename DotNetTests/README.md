@@ -12,4 +12,5 @@ dotnet test DotNetTests/Chess.Tests/Chess.Tests.csproj
 - `UnityShim` replaces the UnityEngine types the rules use. `Resources` reads the real
   `.asset` files from `Assets/Resources`, so tests use the actual game data.
 - Scripts that need the engine (views, MonoBehaviours, scenes) are listed in
-  `Chess.Core.csproj` and are only covered by the Unity CI job.
+  `Chess.Core.csproj` and are only compiled by the Unity CI job. `UnityScriptSyntaxTests` still
+  parses them (and editor scripts) as C# 9, so syntax errors are caught here; type errors are not.

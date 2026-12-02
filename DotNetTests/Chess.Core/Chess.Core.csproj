@@ -37,6 +37,7 @@
     <UnityBoundScripts Include="$(ScriptsDir)Stage/StageUIManager.cs" />
     <UnityBoundScripts Include="$(ScriptsDir)Stage/Views/**/*.cs" />
     <UnityBoundScripts Include="$(ScriptsDir)Views/**/*.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Editor/**/*.cs" />
 
     <Compile Include="$(ScriptsDir)**/*.cs" Exclude="@(UnityBoundScripts)" />
     <Compile Include="UnityShim/**/*.cs" />

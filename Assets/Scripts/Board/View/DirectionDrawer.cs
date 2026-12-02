@@ -7,8 +7,8 @@ public class DirectionDrawer
 {
     private readonly PieceSystem piece_system;
     private readonly Dictionary<Team, (Color, Vector2)> arrows_info = new() {
-        {Team.WHITE, (new Color(1.0f, 0.9f, 0.4f, 0.85f), new Vector2(0.0f, 0.0f))},
-        {Team.BLACK, (new Color(1.0f, 0.8f, 0.3f, 0.85f), new Vector2(0.0f, 0.0f))}
+        {Team.WHITE, (TeamPalette.with_alpha(TeamPalette.player, 0.9f), Vector2.zero)},
+        {Team.BLACK, (TeamPalette.with_alpha(TeamPalette.enemy, 0.9f), Vector2.zero)}
     };
     private readonly List<GameObject> arrows = new();
 

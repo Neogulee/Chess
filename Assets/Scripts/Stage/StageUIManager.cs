@@ -21,6 +21,11 @@ public class StageUIManager : MonoBehaviour
     private List<TeamView> team_views = new();
     [SerializeField]
     private StageRuleView stage_rule_view;
+    [SerializeField]
+    private TurnView turn_view;
+    // Listens to events by itself; kept here so the HUD parts are visible in one place.
+    [SerializeField]
+    private BattleLogView log_view;
 
     void Awake()
     {
@@ -48,5 +53,7 @@ public class StageUIManager : MonoBehaviour
 
         if (stage_rule_view != null)
             stage_rule_view.init(stage_rule_manager);
+        if (turn_view != null)
+            turn_view.init(stage_state, Locator.level_manager != null ? Locator.level_manager.current_stage + 1 : 1);
     }
 }

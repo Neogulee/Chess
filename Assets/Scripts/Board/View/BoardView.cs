@@ -12,6 +12,13 @@ public class BoardView : MonoBehaviour
     private Sprite black_square_sprite = null, white_square_sprite = null;
     [SerializeField]
     private GameObject square_prefab = null, highlight_prefab = null;
+    // Flat colors instead of the square sprites; the back ranks are tinted with the team colors.
+    [SerializeField]
+    private bool use_flat_colors = true;
+    [SerializeField]
+    private Color light_color = new Color32(0x3C, 0x45, 0x4B, 0xFF), dark_color = new Color32(0x33, 0x3B, 0x40, 0xFF);
+    [SerializeField]
+    private float rank_tint = 0.16f;
     private int width, height;
     private List<List<GameObject>> squares, highlights;
 
@@ -34,7 +41,11 @@ public class BoardView : MonoBehaviour
             {
                 GameObject square = Instantiate(square_prefab, transform);
                 square.name = string.Format("Square({0}, {1})", x, y);
-                square.GetComponent<SpriteRenderer>().sprite = (y + x) % 2 == 0 ? white_square_sprite : black_square_sprite;
+                SpriteRenderer square_renderer = square.GetComponent<SpriteRenderer>();
+                if (use_flat_colors)
+                    square_renderer.color = get_square_color(x, y);
+                else
+                    square_renderer.sprite = (y + x) % 2 == 0 ? white_square_sprite : black_square_sprite;
                 square.transform.localPosition = get_local_pos(new Vector2Int(x, y));
                 square.transform.localScale = new Vector3(square_width, square_height);
                 int tx = x, ty = y;
@@ -51,6 +62,16 @@ public class BoardView : MonoBehaviour
                 highlights.Last().Add(highlight);
             }
         }
+    }
+
+    private Color get_square_color(int x, int y)
+    {
+        Color color = (x + y) % 2 == 0 ? light_color : dark_color;
+        if (y == height - 1)
+            color = Color.Lerp(color, TeamPalette.enemy, rank_tint);
+        else if (y == 0)
+            color = Color.Lerp(color, TeamPalette.player, rank_tint);
+        return color;
     }
 
     public void set_highlight(Vector2Int pos, bool enabled)
