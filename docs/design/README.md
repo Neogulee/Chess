@@ -25,7 +25,8 @@ CI: PR에 푸시하면 `.NET` 잡이 기본 실험 세트를 돌려 PR 댓글에
 
 - 규칙: 5x5, 부딪히면 둘 다 파괴, 진영 도달로만 HP 감소, 플레이어 HP 8, 적 HP 4/4/4/3/3 (`Board/GameRules.cs`, `EnemyInfo.hp`).
 - 화살표: 실제 시뮬레이션(`TurnPreview`)으로 이번 턴 + 상대 응수. 카드를 고른 채 칸에 올리면 그 배치의 결과 미리보기.
-- Unity에서 할 일: BattleScene에서 `Tools/Chess/Apply Battle Layout`(처음) 또는 `Tools/Chess/Fit Board To Rules`(이미 적용했으면) 실행 후 저장.
+- 전투 HUD는 런타임에 `Views/BattleHud.cs`가 만든다(씬 수동 편집 불필요). 보드 크기도 `GameRules`를 따라 자동으로 맞춘다.
+- Unity 6000.5 / uGUI 2.5 / Input System 1.20 기준. 단축키는 Input System(`Keyboard.current`)을 쓴다.
 
 ## 다음 할 일 (우선순위)
 

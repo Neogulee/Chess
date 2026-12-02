@@ -18,6 +18,18 @@ public class TurnView : MonoBehaviour
     private ITurnState turn_state = null;
     private int round = 0;
 
+    public void configure(TextMeshProUGUI title, TextMeshProUGUI turn_label, TextMeshProUGUI status,
+            TextMeshProUGUI stage_label, TextMeshProUGUI enemy_hand, Image accent)
+    {
+        this.title = title;
+        this.turn_label = turn_label;
+        this.status = status;
+        this.stage_label = stage_label;
+        this.enemy_hand = enemy_hand;
+        this.accent = accent;
+        refresh();
+    }
+
     void Awake()
     {
         StageLocator.event_manager.register<StartTurnEvent>(on_turn_started);

@@ -38,6 +38,15 @@ public class DescriptView : MonoBehaviour
         event_manager.register<SquareMouseExitedEvent>(on_square_exited);
     }
 
+    public void configure(TextMeshProUGUI caption_text, TextMeshProUGUI title_text, RectTransform move_grid)
+    {
+        this.caption_text = caption_text;
+        this.title_text = title_text;
+        this.move_grid = move_grid;
+        create_grid();
+        update_description();
+    }
+
     public void init(IBoard board)
     {
         this.board = board;

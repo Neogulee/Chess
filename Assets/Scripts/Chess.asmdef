@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "Unity.TextMeshPro",
+        "Unity.InputSystem",
         "UnityEngine.UI",
         "DOTween.Modules"
     ],

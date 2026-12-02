@@ -9,12 +9,8 @@ public class GridPositioner : MonoBehaviour
     // Gap between elements in dense mode.
     public Vector2 spacing = Vector2.zero;
 
-    private Vector2 bounds_size;
-
-    void Awake()
-    {
-        bounds_size = GetComponent<RectTransform>().sizeDelta;
-    }
+    // Read every time: the HUD may resize the hand at runtime (BattleHud).
+    private Vector2 bounds_size => ((RectTransform)transform).sizeDelta;
 
     public Vector2 get_pos(int idx, bool is_dense=false)
     {
