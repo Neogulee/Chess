@@ -11,7 +11,7 @@ namespace ChessSim
     {
         // "game" = the shipped rules. Add candidate variants next to it when experimenting.
         private static readonly string[] DEFAULT_VARIANTS = {
-            "game", "game-hpadd1", "game-php7", "4x7",
+            "game", "game-hpsub1", "game-php8", "game-hpsub1-php8", "game-php10", "game-hpsub1-php10", "game-hpsub2-php8",
         };
 
         public static int Main(string[] args)
