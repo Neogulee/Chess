@@ -23,6 +23,14 @@ public class HPView : MonoBehaviour
     private Color filled_color;
     private readonly List<Image> icons = new();
 
+    public void configure(RectTransform icon_root, TextMeshProUGUI label, float icon_size, float spacing)
+    {
+        this.icon_root = icon_root;
+        this.label = label;
+        this.icon_size = icon_size;
+        this.spacing = spacing;
+    }
+
     public void init(IPlayer player)
     {
         if (this.player is not null)
@@ -43,7 +51,12 @@ public class HPView : MonoBehaviour
 
     private void create_icons()
     {
-        RectTransform root = icon_root != null ? icon_root : (RectTransform)transform;
+        RectTransform root = icon_root != null ? icon_root : transform as RectTransform;
+        if (root == null)
+        {
+            Debug.LogWarning($"{name}: HPView needs a RectTransform on the HUD canvas.", this);
+            return;
+        }
         // Shrink the hearts when there are more than fit in the row.
         float size = icon_size;
         if (player.max_hp > 0 && root.rect.width > 0)

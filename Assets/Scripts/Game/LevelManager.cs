@@ -73,6 +73,9 @@ public class LevelManager : MonoBehaviour, ILevelManager
 
     private void build_stage()
     {
+        // The battle HUD of the mockup; also sizes the board, so it must come before the views are set up.
+        BattleHud.build();
+
         IEventManager events = StageLocator.event_manager;
         IActionManager action_manager = StageLocator.action_manager;
 

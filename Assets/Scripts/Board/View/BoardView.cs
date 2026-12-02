@@ -59,6 +59,9 @@ public class BoardView : MonoBehaviour
                 highlight.name = "Highlight";
                 SpriteRenderer highlight_renderer = highlight.GetComponent<SpriteRenderer>();
                 highlight_renderer.enabled = false;
+                // Placeable squares glow in the player's color (a per-square copy of the material).
+                if (highlight_renderer.sharedMaterial != null && highlight_renderer.sharedMaterial.HasProperty("_Color"))
+                    highlight_renderer.material.SetColor("_Color", TeamPalette.player);
                 highlights.Last().Add(highlight);
             }
         }

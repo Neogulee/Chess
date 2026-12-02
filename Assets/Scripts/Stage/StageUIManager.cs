@@ -32,6 +32,19 @@ public class StageUIManager : MonoBehaviour
         StageLocator.stage_ui_manager = this;
     }
 
+    // The HUD built at runtime (BattleHud) replaces the scene's HP views.
+    public void attach_hud(HPView white_hp, HPView black_hp, TurnView turn_view, BattleLogView log_view)
+    {
+        for (int i = 0; i < team_views.Count; i++)
+        {
+            TeamView view = team_views[i];
+            view.hp_view = view.team == Team.WHITE ? white_hp : black_hp;
+            team_views[i] = view;
+        }
+        this.turn_view = turn_view;
+        this.log_view = log_view;
+    }
+
     public void init(
             IStageState stage_state,
             Dictionary<Team, IPlayerController> controllers,

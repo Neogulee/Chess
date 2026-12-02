@@ -1,5 +1,6 @@
 using Board;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 
@@ -9,7 +10,7 @@ public class EndTurnButton : MonoBehaviour
     [SerializeField]
     private Team team = Team.WHITE;
     [SerializeField]
-    private KeyCode shortcut = KeyCode.Space;
+    private Key shortcut = Key.Space;
     [SerializeField]
     private Button button = null;
 
@@ -22,9 +23,17 @@ public class EndTurnButton : MonoBehaviour
         set_enabled(false);
     }
 
+    public void configure(Button button)
+    {
+        this.button = button;
+        button.onClick.AddListener(request);
+        set_enabled(is_enabled);
+    }
+
     void Update()
     {
-        if (shortcut != KeyCode.None && Input.GetKeyDown(shortcut))
+        Keyboard keyboard = Keyboard.current;
+        if (shortcut != Key.None && keyboard != null && keyboard[shortcut].wasPressedThisFrame)
             request();
     }
 
