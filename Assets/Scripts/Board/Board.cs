@@ -19,6 +19,7 @@ namespace Board
     {
         public int width { get; }
         public int height { get; }
+        public BoardRules rules { get; }
         public void add(IEntity target);
         public void remove(IEntity target);
         public IEntity get_entity(Vector2Int pos);
@@ -34,15 +35,27 @@ namespace Board
 
     public class Board : IBoard
     {
-        [SerializeField]
-        public int width { get; private set; } = 4;
-        [SerializeField]
-        public int height { get; private set; } = 7;
-        private List<IEntity> entities = new();
+        public const int DEFAULT_WIDTH = 4, DEFAULT_HEIGHT = 7;
+
+        public int width { get; }
+        public int height { get; }
+        public BoardRules rules { get; }
+        private readonly List<IEntity> entities = new();
+
+        public Board(int width = DEFAULT_WIDTH, int height = DEFAULT_HEIGHT, BoardRules rules = null)
+        {
+            if (width <= 0 || height <= 1)
+                throw new ArgumentOutOfRangeException(nameof(width), "The board is too small.");
+
+            this.width = width;
+            this.height = height;
+            this.rules = rules ?? BoardRules.standard;
+        }
 
         public void add(IEntity target)
         {
-            entities.Add(target);    
+            if (!entities.Contains(target))
+                entities.Add(target);
         }
 
         public void remove(IEntity target)

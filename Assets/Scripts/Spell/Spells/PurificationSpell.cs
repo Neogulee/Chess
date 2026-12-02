@@ -1,29 +1,20 @@
 using System.Collections.Generic;
-using System.Linq;
 using Board;
 using Board.PieceEffect;
-using UnityEngine;
 
 
+// Removes the negative effects of an ally piece.
 public class PurificationSpell : TargetingSpell
 {
-    public PurificationSpell() : base(TargetTeam.ALL) { }
+    public PurificationSpell() : base(TargetTeam.ALLY) { }
 
-    public override void use_on_target(SpellContext context, IEntity target)
+    protected override void use_on_target(SpellContext context, IEntity target)
     {
-        if (!check_available(context))
-            return;
-
         PieceEffectSystem piece_effect_system = context.system_manager.get_system<PieceEffectSystem>();
         Piece piece = target.get_component<Piece>();
-        PieceContext piece_context = new(
-            target,
-            context.stage_state,
-            context.turn_state
-        );
-        
-        List<IPieceEffect> effects = new(piece.effects);
-        foreach (var effect in effects)
+        PieceContext piece_context = new(target, context.stage_state, context.turn_state);
+
+        foreach (var effect in new List<IPieceEffect>(piece.effects))
             if (effect.info.value < 0)
                 piece_effect_system.remove_effect(piece_context, effect);
     }

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -10,12 +9,13 @@ public class ItemShopView : MonoBehaviour
     private GameObject price_prefab, product_prefab;
     private GridPositioner positioner;
     private IItemShop shop = null;
-    private Dictionary<IProduct, GameObject> product_objects = new();
+    private readonly Dictionary<IProduct, GameObject> product_objects = new();
 
-    void Awake()
+    // Start runs after every Awake, so the positioner has read its bounds by now.
+    void Start()
     {
         positioner = GetComponent<GridPositioner>();
-        init(new ItemShop());
+        init(new ItemShop(Locator.player, Locator.inventory));
     }
 
     public void init(IItemShop shop)
@@ -25,7 +25,7 @@ public class ItemShopView : MonoBehaviour
         
         var products = shop.get_products();
         positioner.count = new(products.Count, 1);
-        for (int i = 0; i < products.Count(); i++)
+        for (int i = 0; i < products.Count; i++)
             create(i, products[i]);
     }
 
@@ -46,14 +46,12 @@ public class ItemShopView : MonoBehaviour
 
     private void on_product_removed(IProduct product)
     {
-        GameObject target = product_objects[product];
-        product_objects.Remove(product);
-        Destroy(target);
+        if (product_objects.Remove(product, out GameObject target))
+            Destroy(target);
     }
 
     private void on_mouse_down(IProduct product)
     {
-        if (shop.check(product))
-            shop.buy(product);
+        shop.buy(product);
     }
 }

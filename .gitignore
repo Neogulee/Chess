@@ -65,3 +65,8 @@ ProjectSettings/SceneTemplateSettings.json
 ProjectSettings/ShaderGraphSettings.asset
 
 omnisharp.json
+# .NET rules tests build output
+DotNetTests/**/bin/
+DotNetTests/**/obj/
+DotNetTests/**/TestResults/
+!DotNetTests/**/*.csproj

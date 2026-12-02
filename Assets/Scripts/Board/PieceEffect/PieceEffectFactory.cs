@@ -1,14 +1,13 @@
 using System;
-using System.Collections.Generic;
-using UnityEngine;
 
 
 namespace Board.PieceEffect
 {
     public class PieceEffectFactory
     {
-        private ISystemManager system_manager = null;
+        private readonly ISystemManager system_manager = null;
 
+        // system_manager may be null when effects are only inspected (e.g. placement checks).
         public PieceEffectFactory(ISystemManager system_manager)
         {
             this.system_manager = system_manager;
@@ -18,7 +17,7 @@ namespace Board.PieceEffect
         {
             Type type = PieceEffectPool.get_type(info);
             if (type is null || !typeof(PieceEffect).IsAssignableFrom(type))
-                throw new Exception($"Effect '{type}' not found.");
+                throw new ArgumentException($"Effect '{info?.name}' not found.", nameof(info));
 
             PieceEffect piece_effect = (PieceEffect)Activator.CreateInstance(type);
             piece_effect.init(info, system_manager);

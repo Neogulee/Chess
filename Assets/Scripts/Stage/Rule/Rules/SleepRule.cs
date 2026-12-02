@@ -1,21 +1,25 @@
-using System;
 using Board;
 using Board.PieceEffect;
 
 
+// The sleep given by SleepRule. A separate type so that it can coexist with a card's own SleepEffect.
 public class EventSleepEffect : SleepEffect { }
 
 
 public class SleepRule : StageRule
 {
-    private PieceEffectInfo sleep_effect = PieceEffectPool.get_info<EventSleepEffect>();
+    private readonly PieceEffectInfo sleep_effect = PieceEffectPool.get_info<EventSleepEffect>();
 
     public override void init(IStageState stage_state, Team target_team)
     {
         base.init(stage_state, target_team);
 
         foreach (Team team in target_team.split_flags())
-            stage_state.get_card_manager(team).on_card_drawn += on_card_drawn;
+        {
+            ICardManager card_manager = stage_state.get_card_manager(team);
+            if (card_manager is not null)
+                card_manager.on_card_drawn += on_card_drawn;
+        }
     }
 
     private void on_card_drawn(Card card)

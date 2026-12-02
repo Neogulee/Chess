@@ -9,5 +9,6 @@ public static class Locator
     public static ILevelManager level_manager;
     public static IFadeManager fade_manager;
     public static ArrowDrawer arrow_drawer;
-    public static readonly Random random = new();
+    // Settable so simulations can be seeded.
+    public static Random random = new();
 }

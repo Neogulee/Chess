@@ -5,8 +5,8 @@ using System.Collections.Generic;
 public interface IItemShop
 {
     public event Action<IProduct> on_product_removed;
-    public List<IProduct> get_products();
-    public bool check(IProduct product);
+    public IReadOnlyList<IProduct> get_products();
+    public bool can_buy(IProduct product);
     public bool buy(IProduct product);
 }
 
@@ -14,35 +14,35 @@ public interface IItemShop
 public class ItemShop : IItemShop
 {
     public event Action<IProduct> on_product_removed;
-    public List<IProduct> products = new();
+    private readonly List<IProduct> products = new();
+    private readonly IPlayer player;
+    private readonly IInventory inventory;
 
-    private IPlayer player;
-
-    public ItemShop()
+    public ItemShop(IPlayer player, IInventory inventory)
     {
-        player = Locator.player;
+        this.player = player;
+        this.inventory = inventory;
         products.Add(new Heart());
     }
 
-    public List<IProduct> get_products()
+    public IReadOnlyList<IProduct> get_products()
     {
         return products;
     }
 
-    public bool check(IProduct product)
+    public bool can_buy(IProduct product)
     {
-        return product.check(player);
+        return products.Contains(product)
+                && product.price <= inventory.balance
+                && product.check(player);
     }
 
     public bool buy(IProduct product)
     {
-        IInventory inventory = Locator.inventory;
-
-        if (!check(product) && product.price <= inventory.balance)
+        if (!can_buy(product) || !product.use(player))
             return false;
 
         inventory.balance -= product.price;
-        product.use(player);
         products.Remove(product);
         on_product_removed?.Invoke(product);
         return true;

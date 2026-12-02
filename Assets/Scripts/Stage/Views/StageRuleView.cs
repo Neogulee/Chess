@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using Board;
-using Board.PieceEffect;
 using TMPro;
 using UnityEngine;
 
@@ -17,13 +14,14 @@ public class StageRuleView : MonoBehaviour
 
     public void init(IStageRuleManager stage_rule_manager)
     {
-        string str = "";
+        // Rules without an info asset (e.g. DamageOnPieceDestroyedRule) are not shown.
+        List<string> lines = new();
         foreach (var rule in stage_rule_manager.get_rules())
         {
-            var info = StageRulePool.get_info(rule);
-            str += info.rule_name + "\n";
-            str += info.description;
+            StageRuleInfo info = StageRulePool.get_info(rule);
+            if (info != null)
+                lines.Add(info.rule_name + "\n" + info.description);
         }
-        text.text = str;
+        text.text = string.Join("\n\n", lines);
     }
 }

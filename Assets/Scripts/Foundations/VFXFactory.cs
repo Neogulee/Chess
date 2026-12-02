@@ -20,7 +20,7 @@ public class VFXFactory : MonoBehaviour
 
     public VisualEffect create(VisualEffect vfx, Transform parent=null, float duration = 5.0f)
     {
-        GameObject game_object = Instantiate(vfx.gameObject, parent is null ? transform : parent);
+        GameObject game_object = Instantiate(vfx.gameObject, parent == null ? transform : parent);
         game_object.transform.position = vfx.transform.position;
         VisualEffect new_vfx = game_object.GetComponent<VisualEffect>();
         new_vfx.Play();

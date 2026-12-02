@@ -26,15 +26,16 @@ public class ResourcePool<TInfo, TClass>
 
         foreach (TInfo info in infos)
         {
-            str_to_type.TryGetValue(info.name, out Type type);
-            if (type is not null)
-                infos_dict[str_to_type[info.name]] = info;
+            if (str_to_type.TryGetValue(info.name, out Type type))
+                infos_dict[type] = info;
+            else
+                Debug.LogWarning($"No {typeof(TClass).Name} class named '{info.name}' was found for the asset.");
         }
     }
 
     public TInfo get_info(Type type)
     {
-        return infos_dict.ContainsKey(type) ? infos_dict[type] : null;
+        return type is not null && infos_dict.TryGetValue(type, out TInfo info) ? info : null;
     }
 
     public TInfo get_info<T>()
@@ -47,8 +48,11 @@ public class ResourcePool<TInfo, TClass>
         return infos;
     }
 
+    // Returns null when no class matches the asset name.
     public Type get_type(TInfo info)
     {
-        return str_to_type[info.name];
+        if (info is null)
+            return null;
+        return str_to_type.TryGetValue(info.name, out Type type) ? type : null;
     }
 }

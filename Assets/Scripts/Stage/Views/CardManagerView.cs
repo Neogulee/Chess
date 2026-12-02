@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using Board;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -8,9 +6,14 @@ using UnityEngine.Rendering;
 
 public class CardManagerView : MonoBehaviour
 {
+    // The selected card is lifted out of the hand instead of being scaled up (a fraction of the card height).
+    [SerializeField]
+    private float highlight_raise = 0.12f, highlight_scale = 1.0f;
+
     private GridPositioner positioner;
 
-    private List<GameObject> hand = new();
+    private readonly List<GameObject> hand = new();
+    private GameObject highlighted = null;
 
     void Awake()
     {
@@ -44,13 +47,15 @@ public class CardManagerView : MonoBehaviour
     {
         positioner.count = new Vector2Int(hand.Count, 1);
         Vector3 target = positioner.get_pos(idx, true);
+        if (card == highlighted)
+            target.y += positioner.element_size.y * highlight_raise;
 
         Vector3 new_pos = card.transform.localPosition;
         new_pos.z = -idx;
         card.transform.localPosition = new_pos;
 
         card.transform.DOLocalMove(target, 0.3f).SetEase(Ease.OutCubic);
-        card.GetComponent<SortingGroup>().sortingOrder = idx;
+        card.GetComponent<SortingGroup>().sortingOrder = card == highlighted ? hand.Count + 100 : idx;
     }
 
     private void set_card_highlight(Card card, bool enabled)
@@ -59,12 +64,15 @@ public class CardManagerView : MonoBehaviour
         if (card_object == null)
             return;
             
-        if (enabled) {
-            card_object.transform.localScale = new Vector3(1.25f, 1.25f, 1.0f);
-            card_object.GetComponent<SortingGroup>().sortingOrder = hand.Count + 100;
-        }
-        else
-            card_object.transform.localScale = Vector3.one;
+        if (enabled)
+            highlighted = card_object;
+        else if (highlighted == card_object)
+            highlighted = null;
+
+        card_object.transform.localScale = enabled ? new Vector3(highlight_scale, highlight_scale, 1.0f) : Vector3.one;
+        int idx = hand.IndexOf(card_object);
+        if (idx >= 0)
+            reposition_hand(card_object, idx);
     }
 
     private void on_card_selected(CardSelectedEvent param)
@@ -77,6 +85,8 @@ public class CardManagerView : MonoBehaviour
     {
         GameObject target = find_card_object(card);
         if (target != null) {
+            if (highlighted == target)
+                highlighted = null;
             hand.Remove(target);
             Destroy(target);
             StageLocator.event_manager.notify(new CardObjectRemovedEvent(card));

@@ -1,21 +1,16 @@
-using System;
-using UnityEngine;
-
-
 namespace Board.PieceEffect
 {
     public interface IPieceEffect
     {
         public PieceEffectInfo info { get; }
-        public IPieceEffect clone();
-        public bool destroyed { get; set; }
+        // Copies the effect, including its state, and binds the copy to another system manager.
+        public IPieceEffect clone(ISystemManager system_manager);
     }
 
 
     public abstract class PieceEffect : IPieceEffect
     {
         public PieceEffectInfo info { get; private set; }
-        public bool destroyed { get; set; } = false;
         protected ISystemManager system_manager = null;
 
         public void init(PieceEffectInfo info, ISystemManager system_manager)
@@ -24,9 +19,10 @@ namespace Board.PieceEffect
             this.system_manager = system_manager;
         }
 
-        public IPieceEffect clone()
+        public IPieceEffect clone(ISystemManager system_manager)
         {
             var new_effect = (PieceEffect)MemberwiseClone();
+            new_effect.system_manager = system_manager;
             return new_effect;
         }
     }

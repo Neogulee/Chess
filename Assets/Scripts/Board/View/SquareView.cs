@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -9,7 +8,8 @@ public class SquareView : MonoBehaviour
 
     void OnMouseDown()
     {
-        mouse_down?.Invoke();
+        if (!PointerGuard.is_over_ui())
+            mouse_down?.Invoke();
     }
 
     void OnMouseEnter()

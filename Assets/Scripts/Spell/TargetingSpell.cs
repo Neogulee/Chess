@@ -1,6 +1,5 @@
 using System;
 using Board;
-using UnityEngine;
 
 
 [Flags]
@@ -13,40 +12,44 @@ public enum TargetTeam
 
 public abstract class TargetingSpell : Spell
 {
-    protected TargetTeam target_team;
+    protected readonly TargetTeam target_team;
 
-    public TargetingSpell(TargetTeam target_team)
+    protected TargetingSpell(TargetTeam target_team)
     {
         this.target_team = target_team;
     }
 
     public override bool check_available(SpellContext context)
     {
-        IEntity entity = context.stage_state?.board?.get_entity(context.pos);
-        if (entity is null)
-            return false;
-
-        Piece piece = entity.get_component<Piece>();
-        if (piece is null)
+        Piece piece = get_target(context)?.get_component<Piece>();
+        if (piece is null || piece.is_destroyed)
             return false;
 
         if (target_team.HasFlag(TargetTeam.ALLY) && context.player.team == piece.team)
-            return true;
+            return check_target(context, piece);
 
         if (target_team.HasFlag(TargetTeam.ENEMY) && context.player.team != piece.team)
-            return true;
+            return check_target(context, piece);
 
         return false;
     }
 
     public override void use(SpellContext context)
     {
-        if (!check_available(context))
-            return;
-
-        IEntity entity = context.stage_state.board.get_entity(context.pos);
-        use_on_target(context, entity);
+        if (check_available(context))
+            use_on_target(context, get_target(context));
     }
 
-    public abstract void use_on_target(SpellContext state, IEntity target);
+    // Extra conditions on a target of the right team.
+    protected virtual bool check_target(SpellContext context, Piece piece)
+    {
+        return true;
+    }
+
+    protected abstract void use_on_target(SpellContext context, IEntity target);
+
+    private static IEntity get_target(SpellContext context)
+    {
+        return context.stage_state?.board?.get_entity(context.pos);
+    }
 }

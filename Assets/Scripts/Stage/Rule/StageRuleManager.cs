@@ -4,6 +4,7 @@ using Board;
 
 public interface IStageRuleManager
 {
+    public IStageRule add(IStageRule rule, IStageState stage_state, Team target_team);
     public IStageRule create(int idx, IStageState stage_state, Team target_team = Team.ALL);
     public IStageRule create_random_rule(IStageState stage_state, Team target_team = Team.ALL);
     public IEnumerable<IStageRule> get_rules();
@@ -12,14 +13,18 @@ public interface IStageRuleManager
 
 public class StageRuleManager : IStageRuleManager
 {
-    private List<IStageRule> rules = new();
+    private readonly List<IStageRule> rules = new();
 
-    public IStageRule create(int idx, IStageState stage_state, Team target_team = Team.ALL)
+    public IStageRule add(IStageRule rule, IStageState stage_state, Team target_team)
     {
-        IStageRule rule = StageRulePool.rules[idx].clone();
         rule.init(stage_state, target_team);
         rules.Add(rule);
         return rule;
+    }
+
+    public IStageRule create(int idx, IStageState stage_state, Team target_team = Team.ALL)
+    {
+        return add(StageRulePool.rules[idx].clone(), stage_state, target_team);
     }
 
     public IStageRule create_random_rule(IStageState stage_state, Team target_team = Team.ALL)

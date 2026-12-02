@@ -1,10 +1,10 @@
 using UnityEngine;
 
 
-
 namespace Board
 {
-    public class PieceObjcetFactory : MonoBehaviour
+    // The class name must match the file name for Unity to bind the component.
+    public class PieceObjectFactory : MonoBehaviour
     {
         [SerializeField]
         private GameObject prefab = null;

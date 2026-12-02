@@ -6,6 +6,8 @@ public class GridPositioner : MonoBehaviour
 {
     public Vector2 element_size;
     public Vector2Int count;
+    // Gap between elements in dense mode.
+    public Vector2 spacing = Vector2.zero;
 
     private Vector2 bounds_size;
 
@@ -18,7 +20,7 @@ public class GridPositioner : MonoBehaviour
     {
         Vector2 inner_size = bounds_size;
         if (is_dense)
-            inner_size = Vector2.Min(element_size * count, inner_size);
+            inner_size = Vector2.Min(element_size * count + spacing * (count - Vector2Int.one), inner_size);
         Vector2 half_size = (inner_size - element_size) / 2.0f;
 
         Vector2 pos = Vector2.zero;

@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  # The game rules compiled and tested on plain .NET: no Unity license needed.
+  dotnet:
+    name: Rules tests (.NET)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build and test
+        id: test
+        run: |
+          set -o pipefail
+          dotnet test DotNetTests/Chess.Tests/Chess.Tests.csproj \
+            --logger "GitHubActions;summary-include-passed=false" \
+            --logger "console;verbosity=normal" 2>&1 | tee dotnet-test.log
+
+      # Rule-variant experiments (docs/design). Informational: never fails the job.
+      - name: Simulate rule variants
+        id: sim
+        if: always() && steps.test.outcome != 'cancelled'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          dotnet run --project DotNetTests/Chess.Sim -c Release -- ${SIM_ARGS:---games 40} 2>&1 | tee sim.log
+          if [ -n "${SIM_TRACE}" ]; then
+            echo '```' >> sim.log
+            dotnet run --project DotNetTests/Chess.Sim -c Release --no-build -- --trace --games 1 --variants "${SIM_TRACE}" 2>&1 | grep -A12 "forced damage" | head -n 60 | tee -a sim.log
+            echo '```' >> sim.log
+          fi
+        env:
+          SIM_ARGS: ${{ vars.SIM_ARGS }}
+          SIM_TRACE: 5x5-trade-noloss-ehp5
+
+      - name: Report to the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME: ${{ steps.test.outcome }}
+        run: |
+          {
+            echo "### Rules tests (.NET): ${OUTCOME}"
+            echo
+            echo "Commit: ${{ github.event.pull_request.head.sha }}"
+            echo
+            if grep -qE "error (CS|MSB|NU)[0-9]+" dotnet-test.log; then
+              echo "#### Build errors"
+              echo '```'
+              grep -oE "[^ ]*\.(cs|csproj)\([0-9]+,[0-9]+\): error [A-Z]+[0-9]+: .*" dotnet-test.log | sed -E 's#^.*/(Assets|DotNetTests)/#\1/#; s/ \[[^]]*\]$//' | sort -u | head -100
+              grep -E "error (MSB|NU)[0-9]+" dotnet-test.log | sort -u | head -20
+              echo '```'
+            fi
+            if [ -f sim.log ]; then
+              echo "#### Simulation (${{ steps.sim.outcome }})"
+              echo
+              head -n 150 sim.log
+              echo
+            fi
+            echo "#### Test output"
+            echo '```'
+            grep -vE "^\s*$" dotnet-test.log | grep -vE "^\s+Passed " | tail -n 60
+            echo '```'
+          } | head -c 60000 > report.md
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --edit-last --body-file report.md \
+            || gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body-file report.md
+
+  # Unity needs an activated license. Fail early with an explanation when it is not configured.
+  license:
+    name: Check Unity license
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check repository secrets
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          missing=()
+          [ -n "$UNITY_LICENSE" ] || missing+=(UNITY_LICENSE)
+          [ -n "$UNITY_EMAIL" ] || missing+=(UNITY_EMAIL)
+          [ -n "$UNITY_PASSWORD" ] || missing+=(UNITY_PASSWORD)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error title=Unity license not configured::Missing repository secrets: ${missing[*]}. See https://game.ci/docs/github/activation"
+            exit 1
+          fi
+
+  test:
+    name: EditMode tests
+    needs: license
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-
+
+      - name: Run EditMode tests
+        id: tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          testMode: editmode
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          checkName: EditMode test results
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: ${{ steps.tests.outputs.artifactsPath }}
+
+  # A player build compiles without the editor assemblies, which the tests cannot catch.
+  build:
+    name: Player build (Linux)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-StandaloneLinux64-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-StandaloneLinux64-
+
+      - name: Build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneLinux64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-StandaloneLinux64
+          path: build
+          retention-days: 7

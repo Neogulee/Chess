@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 
 namespace Board
@@ -13,6 +12,7 @@ namespace Board
         public BoardTransform transform { get; }
         public void add_component(IComponent component);
         public T get_component<T>() where T : IComponent;
+        public IEnumerable<IComponent> get_components();
     }
 
 
@@ -25,17 +25,19 @@ namespace Board
         {
             Type key = component.GetType();
             if (components.ContainsKey(key))
-                throw new Exception(string.Format("Component {0} already exists.", key.ToString()));
+                throw new InvalidOperationException($"Component {key} already exists.");
 
             components[key] = component;
         }
 
         public T get_component<T>() where T : IComponent
         {
-            Type key = typeof(T);
-            if (components.ContainsKey(key))
-                return (T)components[key];
-            return default;
+            return components.TryGetValue(typeof(T), out IComponent component) ? (T)component : default;
+        }
+
+        public IEnumerable<IComponent> get_components()
+        {
+            return components.Values;
         }
     }
 }

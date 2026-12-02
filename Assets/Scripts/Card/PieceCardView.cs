@@ -22,6 +22,12 @@ public class PieceCardView : CardView
         update_effect_icons();
     }
 
+    void OnDestroy()
+    {
+        if (piece_card is not null)
+            piece_card.on_effects_updated -= update_effect_icons;
+    }
+
     public void update_effect_icons()
     {
         effect_icons.text = PieceEffectIconManager.get_icon_string(piece_card.piece_effects);

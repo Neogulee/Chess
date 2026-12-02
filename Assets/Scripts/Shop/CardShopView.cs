@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using Board;
 using TMPro;
 using UnityEngine;
@@ -9,29 +7,32 @@ using UnityEngine;
 public class CardShopView : MonoBehaviour
 {
     public ICardShop shop { get; private set; }
-    [SerializeField] 
+    [SerializeField]
     private List<PieceInfo> piece_infos;
     [SerializeField]
     private GameObject price_prefab;
     private GridPositioner positioner;
-    private Dictionary<Card, GameObject> card_objects = new();
+    private CardSelectionManager card_selection_manager;
+    private readonly Dictionary<Card, GameObject> card_objects = new();
 
     void Awake()
     {
         positioner = GetComponent<GridPositioner>();
         positioner.element_size = FactoryLocator.card_object_factory.card_size;
 
-        shop = new CardShop(piece_infos);
+        IEventManager events = StageLocator.event_manager;
+        card_selection_manager = new CardSelectionManager(events);
+        events.register<CardClickedEvent>(on_card_click);
+
+        shop = new CardShop(piece_infos, Locator.inventory, Locator.deck);
         shop.on_card_added += on_card_added;
         shop.on_card_removed += on_card_removed;
         shop.init_products();
         positioner.count = new Vector2Int((shop.cards.Count + 1) / 2, 2);
-        
-        StageLocator.event_manager.register<CardClickedEvent>(on_card_click);
-        Invoke("init", 0.01f);
     }
 
-    private void init()
+    // Start runs after every Awake, so the positioner has read its bounds by now.
+    void Start()
     {
         for (int i = 0; i < shop.cards.Count; i++)
             place_card(i);
@@ -39,10 +40,8 @@ public class CardShopView : MonoBehaviour
 
     private void on_card_click(CardClickedEvent param)
     {
-        Card card = param.card;
-
-        if (shop.has_card(card) && shop.can_buy(card))
-            shop.buy(card);
+        if (shop.can_buy(param.card))
+            shop.buy(param.card);
     }
 
     private void on_card_added(Card card)
@@ -56,8 +55,8 @@ public class CardShopView : MonoBehaviour
 
     private void on_card_removed(Card card)
     {
-        Destroy(card_objects[card]);
-        card_objects.Remove(card);
+        if (card_objects.Remove(card, out GameObject card_object))
+            Destroy(card_object);
     }
 
     private void place_card(int idx)

@@ -8,7 +8,7 @@ public class DeckView : MonoBehaviour
 {
     private GridLayoutGroup layout;
     private GameObject background, viewport;
-    private List<GameObject> cards = new();
+    private readonly List<GameObject> cards = new();
     private bool is_enabled = false;
     private LayoutResizer layout_resizer;
 
@@ -57,5 +57,6 @@ public class DeckView : MonoBehaviour
         viewport.SetActive(false);
         foreach (GameObject card in cards)
             Destroy(card);
+        cards.Clear();
     }
 }

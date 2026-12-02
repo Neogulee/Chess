@@ -1,17 +1,15 @@
 using Board;
-using UnityEngine;
 
 
+// The target ally makes one regular move. Does not use up the placement of the turn.
 public class MoveSpell : TargetingSpell
 {
     public MoveSpell() : base(TargetTeam.ALLY) { }
 
-    public override void use_on_target(SpellContext context, IEntity target)
+    protected override void use_on_target(SpellContext context, IEntity target)
     {
         PieceSystem piece_system = context.system_manager.get_system<PieceSystem>();
-        PieceContext piece_context = new(target, context.stage_state, context.turn_state);
-
-        piece_system.move(piece_context);
+        piece_system.move(new PieceContext(target, context.stage_state, context.turn_state));
         context.turn_state.remain_placements++;
     }
 }
