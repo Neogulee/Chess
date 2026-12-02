@@ -60,7 +60,8 @@ namespace ChessSim
         public int moves, bounces;
         public int white_decisions, meaningful_decisions;
         public int white_damage_turns, forced_damage_turns;
-        public int chains;                              // resolves where a piece destroyed 2+ pieces or a destroyed piece's death changed another piece's outcome
+        public int chains;
+        public List<string> forced_examples = new();                              // resolves where a piece destroyed 2+ pieces or a destroyed piece's death changed another piece's outcome
     }
 
     // One stage: the player (WHITE) against an enemy deck (BLACK), with the real rules of the game.
@@ -105,7 +106,36 @@ namespace ChessSim
             cards[Team.WHITE].draw(variant.initial_hand);
         }
 
+        public bool trace = false;
+
         public IPlayer player(Team team) => stage_state.get_player(team);
+
+        public static string card_name(PieceCard card)
+        {
+            string name = card.piece_info.name.Substring(0, 1);
+            return card.piece_effects.Count == 0 ? name : name + "+" + string.Join("+", card.piece_effects.Where(e => e != null).Select(e => e.name.Replace("Effect", "")));
+        }
+
+        // Rows from the enemy side down. Uppercase: player (WHITE), lowercase: enemy. '>' or '<' marks the facing of sideways movers, '*' effects.
+        public string render()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"  HP player {player(Team.WHITE).hp}, enemy {player(Team.BLACK).hp}");
+            for (int y = board.height - 1; y >= 0; y--)
+            {
+                sb.Append("  " + y + " ");
+                for (int x = 0; x < board.width; x++)
+                {
+                    Piece p = board.get_entity(new Vector2Int(x, y))?.get_component<Piece>();
+                    if (p == null) { sb.Append(" . "); continue; }
+                    string c = p.info.name.Substring(0, 1);
+                    c = p.team == Team.WHITE ? c.ToUpper() : c.ToLower();
+                    sb.Append(c + (p.info.moves.Any(m => m.x != 0) ? (p.is_flipped ? "<" : ">") : " ") + (p.effects.Count > 0 ? "*" : " "));
+                }
+                sb.AppendLine();
+            }
+            return sb.ToString();
+        }
         public bool is_over => player(Team.WHITE).is_depleted || player(Team.BLACK).is_depleted;
 
         public IReadOnlyList<Vector2Int> placable(Team team, PieceCard card)
@@ -145,7 +175,11 @@ namespace ChessSim
                         stats.meaningful_decisions++;
                 }
                 if (team == Team.WHITE)
+                {
                     forced_pending = decision.forced_damage;
+                    if (forced_pending && trace && stats.forced_examples.Count < 2)
+                        stats.forced_examples.Add($"turn {stats.turns}, hand: {string.Join(",", cards[team].hand.OfType<PieceCard>().Select(card_name))}\n{render()}");
+                }
 
                 if (decision.choice is Choice choice)
                 {

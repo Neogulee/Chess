@@ -10,15 +10,16 @@ namespace ChessSim
     public static class Program
     {
         private static readonly string[] DEFAULT_VARIANTS = {
-            "4x7", "4x7-trade", "4x7-trade-zone2",
-            "5x5", "5x5-trade", "5x5-trade-zone2",
-            "5x6-trade", "5x6-trade-zone2",
-            "5x5-trade-ehp7", "5x6-trade-ehp7",
+            "4x7",
+            "4x7-trade-noloss-ehp5", "4x7-trade-noloss-ehp4",
+            "5x5-trade-noloss-ehp5", "5x5-trade-noloss-ehp4", "5x5-trade-noloss-zone2-ehp5",
+            "5x6-trade-noloss-ehp5", "5x6-trade-noloss-ehp4", "5x6-trade-noloss-zone2-ehp5",
         };
 
         public static int Main(string[] args)
         {
             int games = 30, seed = 1;
+            bool trace = false;
             List<string> names = DEFAULT_VARIANTS.ToList();
             for (int i = 0; i < args.Length; i++)
             {
@@ -26,6 +27,7 @@ namespace ChessSim
                 {
                     case "--games": games = int.Parse(args[++i]); break;
                     case "--seed": seed = int.Parse(args[++i]); break;
+                    case "--trace": trace = true; break;
                     case "--variants": names = args[++i].Split(',').ToList(); break;
                     case "--help":
                         Console.WriteLine("Chess.Sim [--games N per enemy and policy] [--seed S] [--variants 4x7,5x5-noloss-zone2,...]");
@@ -43,7 +45,7 @@ namespace ChessSim
             foreach (string name in names)
             {
                 Variant variant = Variant.parse(name);
-                results.Add((variant, run_variant(variant, data, games, seed)));
+                results.Add((variant, run_variant(variant, data, games, seed, trace)));
             }
 
             Console.WriteLine(Report.summary_table(results));
@@ -52,7 +54,7 @@ namespace ChessSim
             return 0;
         }
 
-        private static Report run_variant(Variant variant, GameData data, int games, int seed)
+        private static Report run_variant(Variant variant, GameData data, int games, int seed, bool trace)
         {
             Report report = new(data.enemies.Count);
             for (int e = 0; e < data.enemies.Count; e++)
@@ -61,8 +63,11 @@ namespace ChessSim
                 {
                     int s = seed * 100003 + e * 1009 + g;
                     UnityEngine_seed(s);
-                    var smart = new Match(variant, data.starter_deck, data.enemies[e].deck,
-                        new LookaheadPolicy(new Random(s)), new LookaheadPolicy(new Random(s + 1))).run();
+                    var smart_match = new Match(variant, data.starter_deck, data.enemies[e].deck,
+                        new LookaheadPolicy(new Random(s)), new LookaheadPolicy(new Random(s + 1))) { trace = trace && g == 0 };
+                    var smart = smart_match.run();
+                    foreach (string example in smart.forced_examples)
+                        Console.WriteLine($"[{variant.name} vs {data.enemies[e].name}] forced damage at {example}");
                     report.add_smart(e, smart);
 
                     UnityEngine_seed(s + 7);

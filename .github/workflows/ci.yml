@@ -46,8 +46,14 @@ jobs:
         run: |
           set -o pipefail
           dotnet run --project DotNetTests/Chess.Sim -c Release -- ${SIM_ARGS:---games 40} 2>&1 | tee sim.log
+          if [ -n "${SIM_TRACE}" ]; then
+            echo '```' >> sim.log
+            dotnet run --project DotNetTests/Chess.Sim -c Release --no-build -- --trace --games 1 --variants "${SIM_TRACE}" 2>&1 | grep -A12 "forced damage" | head -n 60 | tee -a sim.log
+            echo '```' >> sim.log
+          fi
         env:
           SIM_ARGS: ${{ vars.SIM_ARGS }}
+          SIM_TRACE: 5x5-trade-noloss-ehp5
 
       - name: Report to the pull request
         if: always() && github.event_name == 'pull_request'
@@ -70,7 +76,7 @@ jobs:
             if [ -f sim.log ]; then
               echo "#### Simulation (${{ steps.sim.outcome }})"
               echo
-              tail -n 80 sim.log
+              head -n 150 sim.log
               echo
             fi
             echo "#### Test output"
