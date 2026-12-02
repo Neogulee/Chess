@@ -23,6 +23,8 @@ namespace Board
     {
         public WallMode wall = WallMode.BOUNCE;
         public MovementMode movement = MovementMode.PATTERN;
+        // How many ranks from the own back rank pieces can be placed on.
+        public int placement_ranks = 1;
 
         public static BoardRules standard => new();
 
@@ -33,7 +35,8 @@ namespace Board
 
         public override string ToString()
         {
-            return movement == MovementMode.LANE ? "lane" : wall == WallMode.BOUNCE ? "bounce" : "straight";
+            string name = movement == MovementMode.LANE ? "lane" : wall == WallMode.BOUNCE ? "bounce" : "straight";
+            return placement_ranks > 1 ? $"{name}-zone{placement_ranks}" : name;
         }
 
         // Squares (relative, before applying the team direction) a piece captures on in LANE mode.

@@ -90,3 +90,56 @@ namespace ChessSim
         }
     }
 }
+
+namespace ChessSim
+{
+    // A stand-in for a person who reads the arrows: each piece's own predicted destination,
+    // without the move order or chain reactions. Scores the board after placing, before anything moves.
+    public class ArrowPolicy : IPolicy
+    {
+        private readonly System.Random random;
+        public ArrowPolicy(System.Random random) { this.random = random; }
+
+        public Decision choose(Match match, Team team)
+        {
+            List<Choice> options = match.choices(team).ToList();
+            float pass = evaluate(match, team, null);
+            Choice? best = null;
+            float best_score = pass;
+            foreach (Choice option in options)
+            {
+                float score = evaluate(match, team, option) + (float)random.NextDouble() * 0.01f;
+                if (score > best_score) { best_score = score; best = option; }
+            }
+            return new Decision { choice = best, option_count = options.Count + 1 };
+        }
+
+        private static float evaluate(Match match, Team team, Choice? choice)
+        {
+            StageSimulation simulation = new(match.stage_state, match.rule_manager.get_rules());
+            if (choice is Choice c)
+                simulation.place(c.card, c.pos, team);
+
+            IBoard board = simulation.stage_state.board;
+            PieceSystem pieces = simulation.system_manager.get_system<PieceSystem>();
+            float score = 0;
+            foreach (IEntity entity in board.get_entities<Piece>().ToList())
+            {
+                Piece piece = entity.get_component<Piece>();
+                bool mine = piece.team == team;
+                float sign = mine ? 1 : -1;
+                Vector2Int dest = pieces.predict_destination(board, entity);
+                IEntity occupant = board.get_entity(dest);
+                Piece target = occupant != null && occupant != entity ? occupant.get_component<Piece>() : null;
+
+                score += sign * 2;  // material
+                score += sign * Mathf.Abs(dest.y - board.get_back_rank(piece.team)) / (float)(board.height - 1);
+                if (board.is_back_rank(piece.team.get_opponent(), dest.y))
+                    score += sign * 8;
+                else if (target != null && target.team != piece.team)
+                    score += sign * 4;  // the arrow ends on an enemy: a capture
+            }
+            return score;
+        }
+    }
+}

@@ -9,22 +9,16 @@ namespace ChessSim
 {
     public static class Program
     {
-        private static readonly Dictionary<string, Func<Variant>> VARIANTS = new()
-        {
-            ["4x7-bounce"] = () => new Variant { name = "4x7-bounce" },
-            ["4x7-straight"] = () => new Variant { name = "4x7-straight", rules = new BoardRules { wall = WallMode.STRAIGHT } },
-            ["4x7-lane"] = () => new Variant { name = "4x7-lane", rules = new BoardRules { movement = MovementMode.LANE } },
-            ["5x6-bounce"] = () => new Variant { name = "5x6-bounce", width = 5, height = 6 },
-            ["5x6-straight"] = () => new Variant { name = "5x6-straight", width = 5, height = 6, rules = new BoardRules { wall = WallMode.STRAIGHT } },
-            ["5x6-lane"] = () => new Variant { name = "5x6-lane", width = 5, height = 6, rules = new BoardRules { movement = MovementMode.LANE } },
-            ["5x5-bounce"] = () => new Variant { name = "5x5-bounce", width = 5, height = 5 },
-            ["5x5-lane"] = () => new Variant { name = "5x5-lane", width = 5, height = 5, rules = new BoardRules { movement = MovementMode.LANE } },
+        private static readonly string[] DEFAULT_VARIANTS = {
+            "4x7", "4x7-noloss", "4x7-zone2", "4x7-noloss-zone2",
+            "5x5", "5x5-noloss", "5x5-zone2", "5x5-noloss-zone2",
+            "5x6-noloss-zone2",
         };
 
         public static int Main(string[] args)
         {
             int games = 30, seed = 1;
-            List<string> names = VARIANTS.Keys.ToList();
+            List<string> names = DEFAULT_VARIANTS.ToList();
             for (int i = 0; i < args.Length; i++)
             {
                 switch (args[i])
@@ -33,7 +27,8 @@ namespace ChessSim
                     case "--seed": seed = int.Parse(args[++i]); break;
                     case "--variants": names = args[++i].Split(',').ToList(); break;
                     case "--help":
-                        Console.WriteLine("Chess.Sim [--games N per enemy and policy] [--seed S] [--variants " + string.Join(",", VARIANTS.Keys) + "]");
+                        Console.WriteLine("Chess.Sim [--games N per enemy and policy] [--seed S] [--variants 4x7,5x5-noloss-zone2,...]");
+                        Console.WriteLine("Variant: WxH followed by any of -straight -lane -zone2 -noloss -php7 -ehp8");
                         return 0;
                 }
             }
@@ -46,7 +41,7 @@ namespace ChessSim
             List<(Variant variant, Report report)> results = new();
             foreach (string name in names)
             {
-                Variant variant = VARIANTS[name]();
+                Variant variant = Variant.parse(name);
                 results.Add((variant, run_variant(variant, data, games, seed)));
             }
 
@@ -73,6 +68,11 @@ namespace ChessSim
                     var rand = new Match(variant, data.starter_deck, data.enemies[e].deck,
                         new RandomPolicy(new Random(s + 2)), new LookaheadPolicy(new Random(s + 3))).run();
                     report.add_random(e, rand);
+
+                    UnityEngine_seed(s + 11);
+                    var arrow = new Match(variant, data.starter_deck, data.enemies[e].deck,
+                        new ArrowPolicy(new Random(s + 4)), new LookaheadPolicy(new Random(s + 5))).run();
+                    report.add_arrow(e, arrow);
                 }
             }
             return report;
@@ -84,13 +84,16 @@ namespace ChessSim
 
     public class Report
     {
-        private readonly List<MatchStats>[] smart, random;
+        private readonly List<MatchStats>[] smart, random, arrow;
 
         public Report(int enemies)
         {
             smart = Enumerable.Range(0, enemies).Select(_ => new List<MatchStats>()).ToArray();
             random = Enumerable.Range(0, enemies).Select(_ => new List<MatchStats>()).ToArray();
+            arrow = Enumerable.Range(0, enemies).Select(_ => new List<MatchStats>()).ToArray();
         }
+
+        public void add_arrow(int enemy, MatchStats stats) => arrow[enemy].Add(stats);
 
         public void add_smart(int enemy, MatchStats stats) => smart[enemy].Add(stats);
         public void add_random(int enemy, MatchStats stats) => random[enemy].Add(stats);
@@ -104,17 +107,19 @@ namespace ChessSim
         public static string summary_table(List<(Variant variant, Report report)> results)
         {
             StringBuilder sb = new();
-            sb.AppendLine("| 변형 | 승률(영리) | 승률(무작위) | 선택의 무게 | 의미 있는 선택 | 기물 예측 | 턴 예측 | 억울한 피해 | 판 위 기물 | 튕김/이동 | 연쇄 턴 | 턴 수 | HP 손실 |");
-            sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+            sb.AppendLine("| 변형 | 승률(영리) | 승률(화살표) | 승률(무작위) | 선택의 무게 | 의미 있는 선택 | 기물 예측 | 턴 예측 | 억울한 피해 | 판 위 기물 | 튕김/이동 | 연쇄 턴 | 턴 수 | HP 손실 |");
+            sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
             foreach (var (variant, r) in results)
             {
                 var s = r.all_smart.ToList();
                 var rnd = r.all_random.ToList();
                 double win = s.Average(x => x.white_won ? 1.0 : 0.0);
                 double rwin = rnd.Average(x => x.white_won ? 1.0 : 0.0);
+                double awin = r.arrow.SelectMany(x => x).Average(x => x.white_won ? 1.0 : 0.0);
                 sb.AppendLine(string.Join(" | ", new[] {
                     "| " + variant.name,
                     pct(win),
+                    pct(awin),
                     pct(rwin),
                     $"{(win - rwin) * 100:F0}%p",
                     pct(ratio(s.Sum(x => x.meaningful_decisions), s.Sum(x => x.white_decisions))),
@@ -134,12 +139,12 @@ namespace ChessSim
         public static string stage_table(List<(Variant variant, Report report)> results, GameData data)
         {
             StringBuilder sb = new();
-            sb.AppendLine("스테이지별 승률(영리한 플레이어, 매 스테이지 HP 가득)");
+            sb.AppendLine("스테이지별 승률: 영리 / 화살표 (매 스테이지 HP 가득)");
             sb.AppendLine();
             sb.AppendLine("| 변형 | " + string.Join(" | ", data.enemies.Select((e, i) => $"{i + 1}.{e.name}")) + " |");
             sb.AppendLine("|---|" + string.Concat(data.enemies.Select(_ => "---|")));
             foreach (var (variant, r) in results)
-                sb.AppendLine($"| {variant.name} | " + string.Join(" | ", r.smart.Select(x => pct(x.Average(m => m.white_won ? 1.0 : 0.0)))) + " |");
+                sb.AppendLine($"| {variant.name} | " + string.Join(" | ", r.smart.Select((x, i) => pct(x.Average(m => m.white_won ? 1.0 : 0.0)) + " / " + pct(r.arrow[i].Average(m => m.white_won ? 1.0 : 0.0)))) + " |");
             return sb.ToString();
         }
     }

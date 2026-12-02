@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          dotnet run --project DotNetTests/Chess.Sim -c Release -- ${SIM_ARGS:---games 20} 2>&1 | tee sim.log
+          dotnet run --project DotNetTests/Chess.Sim -c Release -- ${SIM_ARGS:---games 40} 2>&1 | tee sim.log
         env:
           SIM_ARGS: ${{ vars.SIM_ARGS }}
 

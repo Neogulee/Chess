@@ -18,14 +18,17 @@ namespace Board
         public IReadOnlyList<Vector2Int> get_placable_pos(IBoard board, Team team, HandlerManager<IPrePlacementHandler> handlers)
         {
             List<Vector2Int> positions = new();
-            int y = board.get_back_rank(team);
-            for (int x = 0; x < board.width; x++)
-                positions.Add(new(x, y));
+            int back_rank = board.get_back_rank(team);
+            int dir = board.get_dir(team);
+            int ranks = Math.Max(1, board.rules.placement_ranks);
+            for (int r = 0; r < ranks; r++)
+                for (int x = 0; x < board.width; x++)
+                    positions.Add(new(x, back_rank + r * dir));
 
             foreach (var handler in handlers)
                 handler.on_pre_placement(board, team, ref positions);
 
-            return positions.Where(x => board.is_available_pos(x)).ToList();
+            return positions.Distinct().Where(x => board.is_available_pos(x)).ToList();
         }
 
         public IReadOnlyList<Vector2Int> get_placable_pos(IBoard board, Team team, List<PieceEffectInfo> effect_infos)

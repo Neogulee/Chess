@@ -12,8 +12,32 @@ namespace ChessSim
         public int width = 4, height = 7;
         public BoardRules rules = BoardRules.standard;
         public int player_hp = 5, enemy_hp = 10, initial_hand = 3;
+        // The enemy loses 1 HP whenever one of its pieces is destroyed (current game rule).
+        public bool enemy_piece_loss_damage = true;
 
         public override string ToString() => name;
+
+        // "WxH" followed by any of: -straight -lane -zone2 -noloss -php7 -ehp8
+        public static Variant parse(string spec)
+        {
+            Variant v = new() { name = spec, rules = BoardRules.standard };
+            string[] parts = spec.Split('-');
+            string[] size = parts[0].Split('x');
+            v.width = int.Parse(size[0]);
+            v.height = int.Parse(size[1]);
+            foreach (string part in parts.Skip(1))
+            {
+                if (part == "bounce") v.rules.wall = WallMode.BOUNCE;
+                else if (part == "straight") v.rules.wall = WallMode.STRAIGHT;
+                else if (part == "lane") v.rules.movement = MovementMode.LANE;
+                else if (part.StartsWith("zone")) v.rules.placement_ranks = int.Parse(part.Substring(4));
+                else if (part == "noloss") v.enemy_piece_loss_damage = false;
+                else if (part.StartsWith("php")) v.player_hp = int.Parse(part.Substring(3));
+                else if (part.StartsWith("ehp")) v.enemy_hp = int.Parse(part.Substring(3));
+                else throw new ArgumentException($"Unknown variant option '{part}' in '{spec}'.");
+            }
+            return v;
+        }
     }
 
     public readonly struct Choice
@@ -71,7 +95,8 @@ namespace ChessSim
                 new EventManager()
             );
             StageEventBridge.connect(system_manager, stage_state);
-            rule_manager.add(new DamageOnPieceDestroyedRule(), stage_state, Team.BLACK);
+            if (variant.enemy_piece_loss_damage)
+                rule_manager.add(new DamageOnPieceDestroyedRule(), stage_state, Team.BLACK);
             piece_system = system_manager.get_system<PieceSystem>();
             piece_system.on_piece_destroyed += (piece, type) => destroyed[piece] = type;
             policies[Team.WHITE] = white;
