@@ -53,7 +53,7 @@ jobs:
           fi
         env:
           SIM_ARGS: ${{ vars.SIM_ARGS }}
-          SIM_TRACE: 5x5-trade-noloss-ehp5
+          SIM_TRACE: 5x5-trade-noloss-wait-ehp5
 
       - name: Report to the pull request
         if: always() && github.event_name == 'pull_request'

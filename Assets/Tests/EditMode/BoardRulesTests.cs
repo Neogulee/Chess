@@ -100,5 +100,19 @@ namespace ChessTests
             Assert.AreEqual(5, stage.white.hp);
             Assert.IsNull(stage.piece_at(2, 0));
         }
+
+        [Test]
+        public void FreshPiecesWait_APlacedPieceHoldsItsSquareUntilItsNextTurn()
+        {
+            var stage = new TestStage(rules: new BoardRules { fresh_pieces_wait = true });
+            IEntity pawn = stage.place("Pawn", 1, 0, Team.WHITE);
+
+            stage.end_turn(Team.WHITE);
+            Assert.AreEqual(new Vector2Int(1, 0), TestStage.pos(pawn));
+
+            stage.end_turn(Team.BLACK);
+            stage.end_turn(Team.WHITE);
+            Assert.AreEqual(new Vector2Int(1, 1), TestStage.pos(pawn));
+        }
     }
 }

@@ -11,9 +11,10 @@ namespace ChessSim
     {
         private static readonly string[] DEFAULT_VARIANTS = {
             "4x7",
-            "4x7-trade-noloss-ehp5", "4x7-trade-noloss-ehp4",
-            "5x5-trade-noloss-ehp5", "5x5-trade-noloss-ehp4", "5x5-trade-noloss-zone2-ehp5",
-            "5x6-trade-noloss-ehp5", "5x6-trade-noloss-ehp4", "5x6-trade-noloss-zone2-ehp5",
+            "5x5-trade-noloss-ehp5",
+            "5x5-trade-noloss-wait-ehp5", "5x5-trade-noloss-wait-ehp4", "5x5-trade-noloss-wait-zone2-ehp5",
+            "4x7-trade-noloss-wait-ehp5", "5x6-trade-noloss-wait-ehp5", "5x6-trade-noloss-wait-ehp4",
+            "5x5-wait", "5x5-trade-wait",
         };
 
         public static int Main(string[] args)
@@ -31,7 +32,7 @@ namespace ChessSim
                     case "--variants": names = args[++i].Split(',').ToList(); break;
                     case "--help":
                         Console.WriteLine("Chess.Sim [--games N per enemy and policy] [--seed S] [--variants 4x7,5x5-noloss-zone2,...]");
-                        Console.WriteLine("Variant: WxH followed by any of -straight -lane -zone2 -trade -noloss -php7 -ehp8");
+                        Console.WriteLine("Variant: WxH followed by any of -straight -lane -zone2 -trade -wait -noloss -php7 -ehp8");
                         return 0;
                 }
             }

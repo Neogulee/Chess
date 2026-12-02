@@ -45,6 +45,8 @@ namespace Board
 
         public bool is_destroyed = false;
         public bool is_flipped = false;
+        // True until the end of its owner's first turn on the board (see BoardRules.fresh_pieces_wait).
+        public bool is_fresh = true;
 
         // Deep copy whose effects are bound to another system manager (used for simulations).
         public Piece clone(ISystemManager system_manager)
@@ -55,6 +57,7 @@ namespace Board
                 target_team = target_team,
                 is_destroyed = is_destroyed,
                 is_flipped = is_flipped,
+                is_fresh = is_fresh,
             };
             foreach (IPieceEffect effect in effects)
                 piece.effects.Add(effect.clone(system_manager));

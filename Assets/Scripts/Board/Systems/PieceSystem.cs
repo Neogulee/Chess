@@ -44,7 +44,15 @@ namespace Board
                     .ToList();
 
             foreach (var entity in entities)
+            {
+                Piece piece = entity.get_component<Piece>();
+                if (board.rules.fresh_pieces_wait && piece.is_fresh)
+                    continue;
                 move(new PieceContext(entity, stage_state, turn_state));
+            }
+
+            foreach (var entity in entities)
+                entity.get_component<Piece>().is_fresh = false;
         }
 
         // Returns false if the piece was already destroyed.
@@ -286,6 +294,9 @@ namespace Board
             Piece piece = entity.get_component<Piece>();
             Vector2Int pos = entity.transform.pos;
             if (piece is null || piece.is_destroyed)
+                return pos;
+
+            if (board.rules.fresh_pieces_wait && piece.is_fresh)
                 return pos;
 
             MoveRequest request = new(1, is_simulation: true);

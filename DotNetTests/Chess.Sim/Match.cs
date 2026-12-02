@@ -17,7 +17,7 @@ namespace ChessSim
 
         public override string ToString() => name;
 
-        // "WxH" followed by any of: -straight -lane -zone2 -trade -noloss -php7 -ehp8
+        // "WxH" followed by any of: -straight -lane -zone2 -trade -wait -noloss -php7 -ehp8
         public static Variant parse(string spec)
         {
             Variant v = new() { name = spec, rules = BoardRules.standard };
@@ -33,6 +33,7 @@ namespace ChessSim
                 else if (part.StartsWith("zone")) v.rules.placement_ranks = int.Parse(part.Substring(4));
                 else if (part == "noloss") v.enemy_piece_loss_damage = false;
                 else if (part == "trade") v.rules.collision = CollisionMode.TRADE;
+                else if (part == "wait") v.rules.fresh_pieces_wait = true;
                 else if (part.StartsWith("php")) v.player_hp = int.Parse(part.Substring(3));
                 else if (part.StartsWith("ehp")) v.enemy_hp = int.Parse(part.Substring(3));
                 else throw new ArgumentException($"Unknown variant option '{part}' in '{spec}'.");

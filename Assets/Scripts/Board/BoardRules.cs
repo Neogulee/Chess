@@ -33,6 +33,8 @@ namespace Board
         // How many ranks from the own back rank pieces can be placed on.
         public int placement_ranks = 1;
         public CollisionMode collision = CollisionMode.ATTACKER_WINS;
+        // Pieces do not move at the end of the turn they were placed, so they can hold a square.
+        public bool fresh_pieces_wait = false;
 
         public static BoardRules standard => new();
 
@@ -46,6 +48,8 @@ namespace Board
             string name = movement == MovementMode.LANE ? "lane" : wall == WallMode.BOUNCE ? "bounce" : "straight";
             if (collision == CollisionMode.TRADE)
                 name += "-trade";
+            if (fresh_pieces_wait)
+                name += "-wait";
             return placement_ranks > 1 ? $"{name}-zone{placement_ranks}" : name;
         }
 
