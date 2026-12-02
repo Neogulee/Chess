@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The game rules compiled on plain .NET, without Unity.
+    Same API surface (.NET Standard 2.1) and language version (C# 9) as Unity 6,
+    with UnityShim standing in for the few UnityEngine types the rules use.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>Chess</AssemblyName>
+    <RootNamespace />
+    <!-- Unused events/fields are common in Unity code; keep the output focused on real problems. -->
+    <NoWarn>$(NoWarn);CS0067;CS0169;CS0414;CS0649</NoWarn>
+    <ScriptsDir>$(MSBuildThisFileDirectory)../../Assets/Scripts/</ScriptsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Views, MonoBehaviours and scene glue depend on the Unity engine and are not compiled here. -->
+    <UnityBoundScripts Include="$(ScriptsDir)Board/View/**/*.cs" Exclude="$(ScriptsDir)Board/View/PieceInfo.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Board/ViewManager.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Board/PieceEffect/PieceEffectIconManager.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Card/*View.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Foundations/DontDestroyOnLoaded.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Foundations/FadeManager.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Foundations/VFXFactory.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Game/GameSetup.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Game/InitSceneManager.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Game/LevelManager.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Player/*View.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Shop/*View.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Stage/CardObjectFactory.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Stage/StageLocator.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Stage/StageUIManager.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Stage/Views/**/*.cs" />
+    <UnityBoundScripts Include="$(ScriptsDir)Views/**/*.cs" />
+
+    <Compile Include="$(ScriptsDir)**/*.cs" Exclude="@(UnityBoundScripts)" />
+    <Compile Include="UnityShim/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+
+</Project>

@@ -69,3 +69,4 @@ omnisharp.json
 DotNetTests/**/bin/
 DotNetTests/**/obj/
 DotNetTests/**/TestResults/
+!DotNetTests/**/*.csproj
