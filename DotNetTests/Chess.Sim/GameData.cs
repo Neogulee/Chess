@@ -4,7 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Board;
+using Board.PieceEffect;
 using UnityEngine;
+using RegexMatch = System.Text.RegularExpressions.Match;
 
 namespace ChessSim
 {
@@ -89,7 +91,7 @@ namespace ChessSim
             string resources = Path.Combine(root, "Assets", "Resources");
             foreach (string meta in Directory.EnumerateFiles(resources, "*.asset.meta", SearchOption.AllDirectories))
             {
-                Match match = Regex.Match(File.ReadAllText(meta), @"^guid: (\w+)", RegexOptions.Multiline);
+                RegexMatch match = Regex.Match(File.ReadAllText(meta), @"^guid: (\w+)", RegexOptions.Multiline);
                 if (!match.Success)
                     continue;
                 string asset = meta.Substring(0, meta.Length - ".asset.meta".Length);
