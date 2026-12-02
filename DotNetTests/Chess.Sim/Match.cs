@@ -33,6 +33,7 @@ namespace ChessSim
                 v.rules = GameRules.board_rules;
                 v.enemy_piece_loss_damage = GameRules.PIECE_LOSS_COSTS_HP;
                 v.use_enemy_data_hp = true;
+                v.player_hp = GameRules.PLAYER_HP;
             }
             else
             {

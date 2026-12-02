@@ -6,6 +6,9 @@ namespace Board
     {
         public const int BOARD_WIDTH = 5, BOARD_HEIGHT = 5;
 
+        // Carried over between stages. Tuned with whole-run simulations together with EnemyInfo.hp (cycle 7).
+        public const int PLAYER_HP = 8;
+
         // Destroying a piece does not cost its owner HP: only pieces reaching the back rank do.
         public static readonly bool PIECE_LOSS_COSTS_HP = false;
 

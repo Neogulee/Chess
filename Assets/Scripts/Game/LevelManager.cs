@@ -25,7 +25,7 @@ public interface ILevelManager
 // Composition root of the game: builds each stage and moves between stages and the shop.
 public class LevelManager : MonoBehaviour, ILevelManager
 {
-    private const int PLAYER_HP = 5, STAGE_REWARD = 70, INITIAL_HAND = 3;
+    private const int STAGE_REWARD = 70, INITIAL_HAND = 3;
 
     public event Action<GameResult> on_game_ended;
     [field: SerializeField]
@@ -40,7 +40,7 @@ public class LevelManager : MonoBehaviour, ILevelManager
     void Awake()
     {
         Locator.level_manager = this;
-        human_player = new Player(Team.WHITE, PLAYER_HP);
+        human_player = new Player(Team.WHITE, GameRules.PLAYER_HP);
         human_player.on_hp_depleted += lose_game;
         Locator.player = human_player;
     }

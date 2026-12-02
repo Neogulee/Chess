@@ -44,6 +44,10 @@ public class HPView : MonoBehaviour
     private void create_icons()
     {
         RectTransform root = icon_root != null ? icon_root : (RectTransform)transform;
+        // Shrink the hearts when there are more than fit in the row.
+        float size = icon_size;
+        if (player.max_hp > 0 && root.rect.width > 0)
+            size = Mathf.Min(icon_size, (root.rect.width + spacing) / player.max_hp - spacing);
         foreach (Image icon in icons)
             if (icon != null)
                 Destroy(icon.gameObject);
@@ -56,8 +60,8 @@ public class HPView : MonoBehaviour
             rect.SetParent(root, false);
             rect.anchorMin = rect.anchorMax = new Vector2(0.0f, 0.5f);
             rect.pivot = new Vector2(0.0f, 0.5f);
-            rect.sizeDelta = new Vector2(icon_size, icon_size);
-            rect.anchoredPosition = new Vector2(i * (icon_size + spacing), 0.0f);
+            rect.sizeDelta = new Vector2(size, size);
+            rect.anchoredPosition = new Vector2(i * (size + spacing), 0.0f);
 
             Image image = icon.GetComponent<Image>();
             image.sprite = heart_sprite != null ? heart_sprite : get_heart_sprite();
