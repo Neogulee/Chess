@@ -31,10 +31,14 @@ public class BoardHighlighter : MonoBehaviour
 
     private void update_highlight_squares()
     {
-        board_view?.unhighlight_squares();
-        if (highlight_enabled && turn_state?.remain_placements > 0 && selected_card is not null)
+        if (board_view == null)
+            return;
+
+        board_view.unhighlight_squares();
+        if (highlight_enabled && player_controller is not null && turn_state is not null
+                && turn_state.can_act(team) && selected_card is not null)
             foreach (var pos in player_controller.get_placable_pos(board, selected_card))
-                board_view?.set_highlight(pos, true);
+                board_view.set_highlight(pos, true);
     }
 
     private void on_card_selected(CardSelectedEvent param)

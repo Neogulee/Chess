@@ -5,7 +5,7 @@ using System.Linq;
 
 public static class SpellPool
 {
-    private static ResourcePool<SpellInfo, ISpell> resource_pool = new("Infos/Spells");
+    private static readonly ResourcePool<SpellInfo, ISpell> resource_pool = new("Infos/Spells");
     private static List<SpellInfo> infos;
     private static Dictionary<SpellInfo, ISpell> spells;
 
@@ -26,7 +26,7 @@ public static class SpellPool
 
     public static ISpell get(SpellInfo info)
     {
-        return spells[info];
+        return info != null && spells.TryGetValue(info, out ISpell spell) ? spell : null;
     }
     
     public static SpellInfo get_info(int idx)

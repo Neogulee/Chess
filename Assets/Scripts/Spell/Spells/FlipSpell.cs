@@ -1,31 +1,21 @@
+using System.Linq;
 using Board;
-using UnityEngine;
 
 
 public class FlipSpell : TargetingSpell
 {
     public FlipSpell() : base(TargetTeam.ALLY) { }
 
-    public override bool check_available(SpellContext context)
+    // Only pieces that move sideways can be flipped.
+    protected override bool check_target(SpellContext context, Piece piece)
     {
-        if (!base.check_available(context))
-            return false;
-
-        Piece piece = context.stage_state.board.get_entity(context.pos).get_component<Piece>();
-        foreach (var move in piece.info.moves)
-            if (move.x != 0)
-                return true;
-
-        return false;
+        return piece.info.moves.Any(move => move.x != 0);
     }
 
-    public override void use_on_target(SpellContext context, IEntity target)
+    protected override void use_on_target(SpellContext context, IEntity target)
     {
-        if (!check_available(context))
-            return;
-
         Piece piece = target.get_component<Piece>();
         piece.is_flipped = !piece.is_flipped;
-        context.stage_state.get_card_manager(context.player.team).draw();
+        context.stage_state.get_card_manager(context.player.team)?.draw();
     }
 }

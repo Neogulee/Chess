@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 
@@ -11,7 +8,7 @@ namespace Board
         [SerializeField]
         private BoardView board_view;
         [SerializeField]
-        private PieceObjcetFactory piece_object_factory;
+        private PieceObjectFactory piece_object_factory;
         private DirectionDrawer direction_drawer;
         private IBoard board;
 
@@ -31,6 +28,7 @@ namespace Board
             board_view.init(board.width, board.height);
             direction_drawer = new(system_manager.get_system<PieceSystem>());
 
+            system_manager.piece_factory.on_piece_created += on_piece_created;
             system_manager.on_turn_started += update_view;
             system_manager.on_turn_ended += on_turn_ended;
         }
@@ -40,7 +38,12 @@ namespace Board
             direction_drawer.update(board);
         }
 
-        public void on_turn_ended()
+        private void on_piece_created(IEntity entity)
+        {
+            piece_object_factory.create(entity);
+        }
+
+        private void on_turn_ended()
         {
             direction_drawer.end_turn();
         }

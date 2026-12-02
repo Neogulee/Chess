@@ -1,131 +1,152 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using Board;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+
+
+public enum GameResult
+{
+    WON,
+    LOST,
+}
 
 
 public interface ILevelManager
 {
+    // Raised when the run is over. The game over / victory presentation is not designed yet.
+    public event Action<GameResult> on_game_ended;
     public List<EnemyInfo> enemies { get; }
     public int current_stage { get; }
     public void start_stage();
 }
 
 
+// Composition root of the game: builds each stage and moves between stages and the shop.
 public class LevelManager : MonoBehaviour, ILevelManager
 {
+    private const int PLAYER_HP = 5, ENEMY_HP = 10, STAGE_REWARD = 70, INITIAL_HAND = 3;
+
+    public event Action<GameResult> on_game_ended;
     [field: SerializeField]
     public List<EnemyInfo> enemies { get; private set; } = new();
     public int current_stage { get; private set; } = 0;
-    public IPlayer human_player;
-    private SpellFactory spell_factory = new();
+    public IPlayer human_player { get; private set; }
+
+    private readonly SpellFactory spell_factory = new();
     private IStageManager stage_manager;
+    private bool is_starting_stage = false;
 
     void Awake()
     {
         Locator.level_manager = this;
-        Invoke("init", 0.02f);
-    }
-
-    private void init()
-    {
-        human_player = new Player(Team.WHITE, 5);
+        human_player = new Player(Team.WHITE, PLAYER_HP);
         human_player.on_hp_depleted += lose_game;
         Locator.player = human_player;
     }
 
     public async void start_stage()
     {
-        await Locator.fade_manager.load_scene_async(SceneName.BATTLE);
+        if (is_starting_stage)
+            return;
+
+        if (current_stage >= enemies.Count) {
+            Debug.LogError($"There is no enemy for stage {current_stage}.");
+            return;
+        }
+
+        is_starting_stage = true;
+        try
+        {
+            await Locator.fade_manager.load_scene_async(SceneName.BATTLE);
+            build_stage();
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e);
+        }
+        finally
+        {
+            is_starting_stage = false;
+        }
+    }
+
+    private void build_stage()
+    {
+        IEventManager events = StageLocator.event_manager;
+        IActionManager action_manager = StageLocator.action_manager;
 
         IBoard board = new Board.Board();
         ISystemManager system_manager = new SystemManager(board);
-        PlacementSystem placement_system = system_manager.get_system<PlacementSystem>();
 
-        IPlayer ai_player = new Player(Team.BLACK, 10);
+        IPlayer ai_player = new Player(Team.BLACK, ENEMY_HP);
         ICardManager human_card_manager = new CardManager(Locator.deck.get_cards());
         ICardManager ai_card_manager = new CardManager(
-            enemies[current_stage].deck
-                    .Select(card => FactoryLocator.card_factory.create(card) as Card).ToList()
+            enemies[current_stage].deck.Select(data => FactoryLocator.card_factory.create(data)).ToList()
         );
 
         IStageState stage_state = new StageState(
             board,
             new() { { Team.WHITE, human_player }, { Team.BLACK, ai_player } },
-            new() { { Team.WHITE, human_card_manager }, { Team.BLACK, ai_card_manager } }
+            new() { { Team.WHITE, human_card_manager }, { Team.BLACK, ai_card_manager } },
+            events
         );
+        StageEventBridge.connect(system_manager, stage_state);
 
-        new DamageOnPieceDestroyedRule().init(stage_state, Team.BLACK);
         IStageRuleManager stage_rule_manager = new StageRuleManager();
+        stage_rule_manager.add(new DamageOnPieceDestroyedRule(), stage_state, Team.BLACK);
         stage_rule_manager.create_random_rule(stage_state);
 
-        IPlayerController human_controller = new HumanPlayer(
-            human_player,
-            human_card_manager,
-            system_manager,
-            system_manager.piece_factory,
-            spell_factory
-        );
-        IPlayerController ai_controller = new AIPlayer(
-            ai_player,
-            ai_card_manager,
-            system_manager,
-            system_manager.piece_factory,
-            spell_factory
-        );
-
         Dictionary<Team, IPlayerController> controllers = new() {
-            { Team.WHITE, human_controller }, { Team.BLACK, ai_controller }
+            { Team.WHITE, new HumanPlayer(human_player, human_card_manager, system_manager, spell_factory, events) },
+            { Team.BLACK, new AIPlayer(ai_player, ai_card_manager, system_manager, spell_factory, events, stage_rule_manager) },
         };
 
-        stage_manager = new StageManager(
-            system_manager,
-            stage_state,
-            controllers
-        );
+        stage_manager = new StageManager(system_manager, stage_state, controllers, events, action_manager);
 
         ViewLocator.view_manager.init(system_manager, board);
         StageLocator.stage_ui_manager.init(stage_state, controllers, stage_rule_manager);
-        StageLocator.event_manager.register<UseCardEvent>(on_card_used);
+        events.register<UseCardEvent>(on_card_used);
         stage_manager.on_stage_ended += on_stage_ended;
         system_manager.late_init();
 
         stage_manager.start_stage();
-        human_card_manager.draw(3);
+        human_card_manager.draw(INITIAL_HAND);
     }
 
-    public void lose_game()
+    private void lose_game()
     {
-
+        Debug.Log("Game over.");
+        on_game_ended?.Invoke(GameResult.LOST);
     }
 
-    public void win_game()
+    private void win_game()
     {
-
+        Debug.Log("All stages cleared.");
+        on_game_ended?.Invoke(GameResult.WON);
     }
 
-    private void on_stage_ended(Team team)
+    private void on_stage_ended(Team loser)
     {
         stage_manager = null;
 
-        if (team == Team.WHITE)
+        // A human defeat is reported through human_player.on_hp_depleted (lose_game).
+        if (loser == Team.WHITE)
             return;
 
         current_stage++;
-        if (current_stage >= enemies.Count)
+        if (current_stage >= enemies.Count) {
             win_game();
-        else {
-            Locator.inventory.balance += 70;
-            Locator.fade_manager.load_scene(SceneName.SHOP);
+            return;
         }
+
+        Locator.inventory.balance += STAGE_REWARD;
+        Locator.fade_manager.load_scene(SceneName.SHOP);
     }
 
     private void on_card_used(UseCardEvent param)
     {
         ViewLocator.view_manager.update_view();
-        StageLocator.action_manager.run();
+        _ = StageLocator.action_manager.run();
     }
 }

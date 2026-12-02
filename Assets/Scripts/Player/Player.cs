@@ -22,10 +22,14 @@ public class Player : IPlayer
     public int hp { get; private set; }
     public bool is_depleted { get; private set; } = false;
 
-    public Player(Board.Team team, int hp)
+    public Player(Board.Team team, int max_hp) : this(team, max_hp, max_hp) { }
+
+    public Player(Board.Team team, int max_hp, int hp)
     {
         this.team = team;
-        max_hp = this.hp = hp;
+        this.max_hp = max_hp;
+        this.hp = Mathf.Clamp(hp, 0, max_hp);
+        is_depleted = this.hp <= 0;
     }
     
     public void take_damage(int amount)
@@ -34,11 +38,12 @@ public class Player : IPlayer
             return;
             
         hp = Mathf.Max(0, hp - amount);
-        on_hp_changed?.Invoke();
-        if (hp <= 0) {
-            on_hp_depleted?.Invoke();
+        if (hp <= 0)
             is_depleted = true;
-        }
+
+        on_hp_changed?.Invoke();
+        if (is_depleted)
+            on_hp_depleted?.Invoke();
     }
 
     public void heal(int amount)

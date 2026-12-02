@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,12 +8,8 @@ public class GameSetup : MonoBehaviour
     public List<PieceCardData> deck;
     [SerializeField]
     public List<SpellCardData> spell_deck;
-    void Awake()
-    {
-        Invoke("init", 0.02f);
-    }
 
-    public void init()
+    void Awake()
     {
         CardFactory card_factory = FactoryLocator.card_factory;
         foreach (PieceCardData data in deck)

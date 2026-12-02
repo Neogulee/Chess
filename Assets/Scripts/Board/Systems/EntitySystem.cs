@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
-using DG.Tweening;
-using UnityEngine;
 
 
 namespace Board
@@ -11,9 +8,9 @@ namespace Board
     {
         public event Action<IEntity> on_entity_destroyed;
 
-        private Dictionary<Type, IComponentHandler> handlers = new();
-        private IBoard board;
-        
+        private readonly Dictionary<Type, List<IComponentHandler>> handlers = new();
+        private readonly IBoard board;
+
         public EntitySystem(IBoard board)
         {
             this.board = board;
@@ -32,29 +29,39 @@ namespace Board
         public void destroy(IEntity entity)
         {
             board.remove(entity);
+            foreach (IComponent component in entity.get_components())
+                foreach (IComponentHandler handler in get_handlers(component.GetType()))
+                    handler.remove(component);
             on_entity_destroyed?.Invoke(entity);
         }
-        
+
         public void add_component(IEntity entity, IComponent component)
         {
             entity.add_component(component);
-            handlers[component.GetType()]?.register(entity, component);
+            foreach (IComponentHandler handler in get_handlers(component.GetType()))
+                handler.register(entity, component);
         }
 
         public void register_handler(Type type, IComponentHandler handler)
         {
             if (!typeof(IComponent).IsAssignableFrom(type))
-                throw new ArgumentException();
+                throw new ArgumentException($"{type} is not a component type.", nameof(type));
 
-            handlers.Add(type, handler);
+            if (!handlers.TryGetValue(type, out var list))
+                handlers[type] = list = new();
+            list.Add(handler);
         }
-        
-        public void remove_handler(Type type)
+
+        public void remove_handler(Type type, IComponentHandler handler)
         {
-            if (!typeof(IComponent).IsAssignableFrom(type))
-                throw new ArgumentException();
-                
-            handlers.Remove(type);
+            if (handlers.TryGetValue(type, out var list))
+                list.Remove(handler);
+        }
+
+        // Components without handlers are fine: e.g. simulations run without any views.
+        private IReadOnlyList<IComponentHandler> get_handlers(Type type)
+        {
+            return handlers.TryGetValue(type, out var list) ? list.ToArray() : Array.Empty<IComponentHandler>();
         }
     }
 }

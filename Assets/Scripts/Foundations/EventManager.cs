@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 
 public interface IEventParam { }
@@ -20,29 +21,40 @@ public class EventManager : IEventManager
 
     public void register<T>(Action<T> action) where T : IEventParam
     {
-        Type event_type = typeof(T);
-        if (!events.ContainsKey(event_type))
-            events[event_type] = new();
+        if (action is null)
+            return;
 
-        events[event_type].Add(action);
+        Type event_type = typeof(T);
+        if (!events.TryGetValue(event_type, out var actions))
+            events[event_type] = actions = new();
+
+        actions.Add(action);
     }
 
     public void unregister<T>(Action<T> action) where T : IEventParam
     {
-        Type event_type = typeof(T);
-        if (events.ContainsKey(event_type))
-            events[event_type].Remove(action);
+        if (events.TryGetValue(typeof(T), out var actions))
+            actions.Remove(action);
     }
 
     public void notify<T>(T event_param) where T : IEventParam
     {
-        Type event_type = event_param.GetType();
-        if (!events.ContainsKey(event_type))
+        // Handlers are keyed by the static type they registered with, so look up typeof(T).
+        if (!events.TryGetValue(typeof(T), out var actions))
             return;
 
-        foreach (Action<T> action in events[event_type])
-            if (action is not null)
-                action(event_param);
+        // Iterate over a snapshot: handlers may register or unregister while being notified.
+        foreach (Delegate action in actions.ToArray())
+        {
+            try
+            {
+                ((Action<T>)action)(event_param);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
     }
 
     public void clear()

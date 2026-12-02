@@ -6,27 +6,30 @@ public class EndTurnButton : MonoBehaviour
 {
     [SerializeField]
     private Team team;
-    private bool is_enabled = true;
-    private object enabled_lock = new();
+    private bool is_enabled = false;
 
     void Awake()
     {
-        StageLocator.event_manager.register<StartTurnEvent>(on_started_turn);
+        StageLocator.event_manager.register<StartTurnEvent>(on_turn_started);
+        StageLocator.event_manager.register<EndTurnEvent>(on_turn_ended);
     }
 
     void OnMouseDown()
     {
-        lock (enabled_lock) {
-            if (!is_enabled)
-                return;
-            is_enabled = false;
-        }
-        StageLocator.event_manager.notify(new EndTurnEvent());
+        if (!is_enabled || PointerGuard.is_over_ui())
+            return;
+
+        is_enabled = false;
+        StageLocator.event_manager.notify(new EndTurnRequestedEvent(team));
     }
 
-    private void on_started_turn(StartTurnEvent param)
+    private void on_turn_started(StartTurnEvent param)
     {
-        if (param.turn_state.turn_on_team == team)
-            lock (enabled_lock) { is_enabled = true; }
+        is_enabled = param.turn_state.turn_on_team == team;
+    }
+
+    private void on_turn_ended(EndTurnEvent param)
+    {
+        is_enabled = false;
     }
 }

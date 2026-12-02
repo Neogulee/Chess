@@ -55,6 +55,8 @@ public class BoardView : MonoBehaviour
 
     public void set_highlight(Vector2Int pos, bool enabled)
     {
+        if (highlights is null || pos.y < 0 || pos.y >= height || pos.x < 0 || pos.x >= width)
+            return;
         highlights[pos.y][pos.x].GetComponent<SpriteRenderer>().enabled = enabled;
     }
 
@@ -73,6 +75,8 @@ public class BoardView : MonoBehaviour
 
     public void unhighlight_squares()
     {
+        if (highlights is null)
+            return;
         for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++)
                 if (highlights[y][x] != null

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Board;
 using UnityEngine;
 
@@ -8,7 +7,7 @@ using UnityEngine;
 public class ObjectManager
 {
     public event Action<IEntity> on_object_added, on_object_removed;
-    private Dictionary<IEntity, (GameObject game_object, EntityView view)> game_objects = new();
+    private readonly Dictionary<IEntity, (GameObject game_object, EntityView view)> game_objects = new();
 
     public void init(EntitySystem entity_system)
     {
@@ -34,10 +33,11 @@ public class ObjectManager
 
     private void on_entity_destroyed(IEntity entity)
     {
-        game_objects.TryGetValue(entity, out var item);
-        if (item.game_object != null) {
-            game_objects.Remove(entity);
+        if (!game_objects.TryGetValue(entity, out var item))
+            return;
+
+        remove(entity);
+        if (item.view != null)
             item.view.on_destroyed();
-        }
     }
 }

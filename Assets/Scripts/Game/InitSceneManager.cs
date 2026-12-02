@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 
 public class InitSceneManager : MonoBehaviour
@@ -10,15 +8,11 @@ public class InitSceneManager : MonoBehaviour
         BATTLE,
         SHOP,
     };
-    
+
     public InitialScene initial_scene;
 
-    void Awake()
-    {
-        Invoke("load_scene", 0.03f);
-    }
-
-    private void load_scene()
+    // Start runs after every Awake of this scene, so all locators are already registered.
+    void Start()
     {
         switch (initial_scene)
         {
@@ -26,7 +20,7 @@ public class InitSceneManager : MonoBehaviour
                 Locator.level_manager.start_stage();
                 break;
             case InitialScene.SHOP:
-                SceneManager.LoadScene(SceneName.SHOP);
+                Locator.fade_manager.load_scene(SceneName.SHOP);
                 break;
         }
     }

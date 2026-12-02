@@ -1,19 +1,16 @@
-using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Board;
-using DG.Tweening;
 using UnityEngine;
 
 
 public class DirectionDrawer
 {
-    private PieceSystem piece_system;
-    private Dictionary<Team, (Color, Vector2)> arrows_info = new() {
+    private readonly PieceSystem piece_system;
+    private readonly Dictionary<Team, (Color, Vector2)> arrows_info = new() {
         {Team.WHITE, (new Color(1.0f, 0.9f, 0.4f, 0.85f), new Vector2(0.0f, 0.0f))},
         {Team.BLACK, (new Color(1.0f, 0.8f, 0.3f, 0.85f), new Vector2(0.0f, 0.0f))}
     };
-    private List<GameObject> arrows = new();
+    private readonly List<GameObject> arrows = new();
 
     public DirectionDrawer(PieceSystem piece_system)
     {
@@ -42,8 +39,12 @@ public class DirectionDrawer
             if (piece is null)
                 continue;
 
+            Vector2Int destination = piece_system.predict_destination(board, entity);
+            if (destination == transform.pos)
+                continue;
+
             Vector2 from = board_view.get_world_pos(transform.pos);
-            Vector2 to = board_view.get_world_pos(piece_system.get_next_pos(board, entity));
+            Vector2 to = board_view.get_world_pos(destination);
             var (color, offset) = arrows_info[piece.team];
             arrows.Add(Locator.arrow_drawer.draw(from, to, color, offset, piece.team == Team.WHITE ? 0.5f : 0.0f));
         }

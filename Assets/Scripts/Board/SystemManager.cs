@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Board.PieceEffect;
-using UnityEngine;
 
 
 namespace Board
@@ -27,15 +25,15 @@ namespace Board
         public event Action on_turn_started, on_turn_ended;
         public IBoard board { get; private set; }
 
-        private List<ISystem> systems = new();        
-        private PieceSystem piece_system;
-        private PieceEffectSystem piece_effect_system;
-        private PieceHandlerSystem piece_handler_system;
-        private PlacementSystem placement_system;
-        private TransformSystem transform_system;
-        private EntitySystem entity_system;
-        public PieceFactory piece_factory { get; private set; }
-        private PieceEffectFactory piece_effect_factory;
+        private readonly List<ISystem> systems = new();
+        private readonly PieceSystem piece_system;
+        private readonly PieceEffectSystem piece_effect_system;
+        private readonly PieceHandlerSystem piece_handler_system;
+        private readonly PlacementSystem placement_system;
+        private readonly TransformSystem transform_system;
+        private readonly EntitySystem entity_system;
+        public PieceFactory piece_factory { get; }
+        private readonly PieceEffectFactory piece_effect_factory;
 
         public SystemManager(IBoard board)
         {
@@ -57,6 +55,7 @@ namespace Board
             systems.Add(entity_system);
         }
 
+        // Binds the views to this board. Simulations skip this and run without views.
         public void late_init()
         {
             ComponentHandlerRegister.register(this);

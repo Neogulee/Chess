@@ -6,7 +6,7 @@ public static class ViewLocator
 {
     public static ObjectManager object_manager = null;
     public static ObjectFactory object_factory = null;
-    public static PieceObjcetFactory piece_object_factory = null;
+    public static PieceObjectFactory piece_object_factory = null;
     public static ViewManager view_manager = null;
     public static BoardView board_view = null;
 

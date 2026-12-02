@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Board.PieceEffect;
 using UnityEngine;
-using Utils;
 
 
 namespace Board
@@ -46,5 +45,20 @@ namespace Board
 
         public bool is_destroyed = false;
         public bool is_flipped = false;
+
+        // Deep copy whose effects are bound to another system manager (used for simulations).
+        public Piece clone(ISystemManager system_manager)
+        {
+            Piece piece = new() {
+                info = info,
+                team = team,
+                target_team = target_team,
+                is_destroyed = is_destroyed,
+                is_flipped = is_flipped,
+            };
+            foreach (IPieceEffect effect in effects)
+                piece.effects.Add(effect.clone(system_manager));
+            return piece;
+        }
     }
 }

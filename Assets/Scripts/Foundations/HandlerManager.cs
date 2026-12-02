@@ -1,47 +1,40 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using Utils;
 
 
 public interface IHandler
 {
-    // Lower priority
+    // Handlers with a lower priority run first.
     public int priority => 0;
 }
 
 
-public class HandlerManager<T> : IEnumerable where T : IHandler
+// Keeps handlers ordered by priority. Handlers with the same priority keep their insertion order,
+// and several instances of the same handler type can coexist.
+public class HandlerManager<T> : IEnumerable<T> where T : IHandler
 {
-    private readonly SortedSet<(int priority, T handler)> handlers;
+    private readonly List<T> handlers = new();
 
-    public HandlerManager() { handlers = new(); }
+    public HandlerManager() { }
 
     public HandlerManager(IEnumerable<T> collection)
     {
-        handlers = new(
-            collection.Select(x => (x.priority, x)),
-            Comparer<(int priority, T handler)>.Create((a, b) => {
-                int ret = a.priority.CompareTo(b.priority);
-                return ret == 0 ? a.handler.GetType().Name.CompareTo(b.handler.GetType().Name) : ret;
-            })
-        );
+        foreach (T handler in collection)
+            add(handler);
     }
 
     public void add(T handler)
     {
-        handlers.Add((handler.priority, handler));
+        int priority = handler.priority;
+        int idx = handlers.FindLastIndex(x => x.priority <= priority);
+        handlers.Insert(idx + 1, handler);
     }
 
-    public void remove(T handler)
+    public bool remove(T handler)
     {
-        handlers.Remove((handler.priority, handler));
+        return handlers.Remove(handler);
     }
 
+    public IEnumerator<T> GetEnumerator() => handlers.GetEnumerator();
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-    public IEnumerator<T> GetEnumerator()
-    {
-        return handlers.Select(x => x.handler).GetEnumerator();
-    }
 }

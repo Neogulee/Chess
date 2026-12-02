@@ -1,23 +1,31 @@
-using System;
 using UnityEngine;
 
 
 namespace Board.PieceEffect
 {
+    // Attacks also hit the enemies on both sides of the target.
     public class BroadswordEffect : PieceEffect, IPostAttackHandler
     {
-        public void on_post_attack(PieceContext context, IEntity target)
+        private static readonly Vector2Int[] SIDES = { Vector2Int.right, Vector2Int.left };
+
+        public void on_post_attack(PieceContext context, IEntity target, AttackResult result, MoveRequest request)
         {
+            // Bumping into a piece that is not attacked (e.g. an ally) is not an attack.
+            if (result == AttackResult.NONE)
+                return;
+
             PieceSystem piece_system = system_manager.get_system<PieceSystem>();
-            IBoard board = system_manager.board;
-            foreach (var dir in new[] { Vector2Int.right, Vector2Int.left })
+            IBoard board = context.stage_state.board;
+            Vector2Int center = target.transform.pos;
+            foreach (Vector2Int side in SIDES)
             {
-                Vector2Int pos = target.transform.pos + dir;
+                Vector2Int pos = center + side;
                 if (board.is_out_of_range(pos))
                     continue;
 
-                var entity = board.get_entity(pos);
-                if (entity is not null && context.piece.target_team.HasFlag(entity.get_component<Piece>().team))
+                IEntity entity = board.get_entity(pos);
+                if (entity is not null && entity != context.entity
+                        && PieceSystem.is_hostile(context.piece, entity.get_component<Piece>()))
                     piece_system.attack(context, entity);
             }
         }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Board;
 using UnityEngine;
@@ -19,36 +18,29 @@ public abstract class PlayerController : IPlayerController
 {
     public IPlayer player { get; }
     public ICardManager card_manager { get; }
-    private ISystemManager system_manager;
-    private PieceFactory piece_factory;
-    private SpellFactory spell_factory;
-    private PlacementSystem placement_system;
-    private IStageState stage_state = null;
-    private ITurnState turn_state = null;
+    protected readonly ISystemManager system_manager;
+    protected readonly IEventManager events;
+    private readonly SpellFactory spell_factory;
+    private readonly PlacementSystem placement_system;
+    protected IStageState stage_state = null;
+    protected ITurnState turn_state = null;
 
-    public PlayerController(
+    protected PlayerController(
         IPlayer player,
         ICardManager card_manager,
         ISystemManager system_manager,
-        PieceFactory piece_factory,
-        SpellFactory spell_factory)
+        SpellFactory spell_factory,
+        IEventManager events)
     {
         this.player = player;
         this.card_manager = card_manager;
         this.system_manager = system_manager;
-        this.placement_system = system_manager.get_system<PlacementSystem>();
-        this.piece_factory = piece_factory;
         this.spell_factory = spell_factory;
+        this.events = events;
+        placement_system = system_manager.get_system<PlacementSystem>();
     }
 
-    protected PlayerController(IPlayer player, ICardManager card_manager, PlacementSystem placement_system, PieceFactory piece_factory)
-    {
-        this.player = player;
-        this.card_manager = card_manager;
-        this.placement_system = placement_system;
-        this.piece_factory = piece_factory;
-    }
-
+    // Called when this player's turn starts.
     public virtual void update(IStageState stage_state, ITurnState turn_state)
     {
         this.stage_state = stage_state;
@@ -58,21 +50,24 @@ public abstract class PlayerController : IPlayerController
     public virtual void place_piece(IBoard board, Vector2Int pos, PieceCard piece_card)
     {
         card_manager.remove_from_hand(piece_card);
-        IEntity entity = piece_factory.create(piece_card.piece_info, pos, player.team, piece_card.piece_effects);
-        ViewLocator.piece_object_factory.create(entity);
-        StageLocator.event_manager.notify(new UseCardEvent(piece_card));
+        system_manager.piece_factory.create(piece_card.piece_info, pos, player.team, piece_card.piece_effects);
+        events.notify(new UseCardEvent(piece_card));
     }
 
+    // The card is consumed only if the spell can be used at the position.
     public virtual bool use_spell(IBoard board, Vector2Int pos, SpellCard spell_card)
     {
         ISpell spell = spell_factory.create(spell_card.spell_info);
-        SpellContext spell_state = new(system_manager, stage_state, turn_state, player, pos);
-        card_manager.remove_from_hand(spell_card);
-        if (!spell.check_available(spell_state))
+        if (spell is null)
             return false;
 
-        spell.use(spell_state);
-        StageLocator.event_manager.notify(new UseCardEvent(spell_card));
+        SpellContext context = new(system_manager, stage_state, turn_state, player, pos);
+        if (!spell.check_available(context))
+            return false;
+
+        card_manager.remove_from_hand(spell_card);
+        spell.use(context);
+        events.notify(new UseCardEvent(spell_card));
         return true;
     }
 

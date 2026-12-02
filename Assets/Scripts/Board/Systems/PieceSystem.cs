@@ -14,9 +14,11 @@ namespace Board
 
     public class PieceSystem : ISystem
     {
-        private EntitySystem entity_system;
-        private TransformSystem transform_system;
-        private PieceHandlerSystem piece_handler_system;
+        public event Action<Piece, PieceDestructionType> on_piece_destroyed;
+
+        private readonly EntitySystem entity_system;
+        private readonly TransformSystem transform_system;
+        private readonly PieceHandlerSystem piece_handler_system;
 
         public PieceSystem(
                 EntitySystem entity_system,
@@ -28,65 +30,65 @@ namespace Board
             this.piece_handler_system = piece_handler_system;
         }
 
+        // Moves every piece of the team whose turn ends, front pieces first.
         public void update(IStageState stage_state, ITurnState turn_state)
         {
-            var entities = stage_state.board.get_entities<Piece>().ToList();
-            entities.Sort((a, b) =>
-            {
-                var ta = a.transform;
-                var tb = b.transform;
-                if (ta.pos.y != tb.pos.y)
-                    return (ta.pos.y < tb.pos.y ^ turn_state.turn_on_team == Team.WHITE) ? -1 : 1;
-                if (ta.pos.x != tb.pos.x)
-                    return ta.pos.x < tb.pos.x ? -1 : 1;
-                return 0;
-            });
+            Team team = turn_state.turn_on_team;
+            IBoard board = stage_state.board;
+            int dir = board.get_dir(team);
+
+            var entities = board.get_entities<Piece>()
+                    .Where(entity => entity.get_component<Piece>().team == team)
+                    .OrderByDescending(entity => entity.transform.pos.y * dir)
+                    .ThenBy(entity => entity.transform.pos.x)
+                    .ToList();
 
             foreach (var entity in entities)
-            {
-                Piece piece = entity.get_component<Piece>();
-                if (piece.team != turn_state.turn_on_team)
-                    continue;
-
-                PieceContext context = new(
-                    piece,
-                    entity,
-                    stage_state,
-                    turn_state
-                );
-                move(context);
-            }
+                move(new PieceContext(entity, stage_state, turn_state));
         }
 
-        public void destroy(PieceContext context, PieceDestructionType destruction_type=PieceDestructionType.DEFAULT)
+        // Returns false if the piece was already destroyed.
+        public bool destroy(
+                PieceContext context,
+                PieceDestructionType destruction_type = PieceDestructionType.DEFAULT,
+                IEntity source = null)
         {
-            if (context.piece is null)
-                return;
-                
-            piece_handler_system.on_destroyed(context, destruction_type);
-            context.piece.is_destroyed = true;
-            entity_system.destroy(context.entity);
-        }
-
-        public bool attack(PieceContext context, IEntity target)
-        {
-            if (context.piece?.is_destroyed == true)
+            Piece piece = context.piece;
+            if (piece is null || piece.is_destroyed)
                 return false;
 
-            IEntity attacker = context.entity;
-            PieceContext target_context = new(
-                target,
-                context.stage_state,
-                context.turn_state
-            );
+            // Mark first: destruction handlers can trigger further attacks (e.g. bombs),
+            // which must not destroy this piece again.
+            piece.is_destroyed = true;
+            piece_handler_system.on_destroyed(context, destruction_type, source);
+            on_piece_destroyed?.Invoke(piece, destruction_type);
+            entity_system.destroy(context.entity);
+            return true;
+        }
 
-            bool damage = true;
-            piece_handler_system.on_pre_damage(target_context, attacker, ref damage);
+        // An attack performed by a living piece.
+        public AttackResult attack(PieceContext attacker, IEntity target)
+        {
+            if (attacker.piece is null || attacker.piece.is_destroyed)
+                return AttackResult.NONE;
 
-            if (damage)
-                destroy(target_context);
+            return damage(attacker, target);
+        }
 
-            return damage;
+        // Deals one hit to the target. The source may be null (spells) or already destroyed (bombs).
+        public AttackResult damage(PieceContext source, IEntity target)
+        {
+            PieceContext target_context = new(target, source.stage_state, source.turn_state);
+            if (target_context.piece is null || target_context.piece.is_destroyed)
+                return AttackResult.NONE;
+
+            bool damaged = true;
+            piece_handler_system.on_pre_damage(target_context, source.entity, ref damaged);
+            if (!damaged)
+                return AttackResult.BLOCKED;
+
+            destroy(target_context, PieceDestructionType.DEFAULT, source.entity);
+            return AttackResult.KILLED;
         }
 
         public void move(PieceContext context)
@@ -94,103 +96,178 @@ namespace Board
             move(context, context.piece.info.moves);
         }
 
-        public void move(PieceContext context, List<Vector2Int> moves)
+        // A voluntary move following the given pattern. Move effects (sleep, charge, ...) apply.
+        public void move(PieceContext context, IReadOnlyList<Vector2Int> pattern)
+        {
+            Piece piece = context.piece;
+            if (piece is null || piece.is_destroyed)
+                return;
+
+            MoveRequest request = new(1);
+            piece_handler_system.on_pre_move(context, request);
+
+            while (request.remaining > 0 && !piece.is_destroyed)
+            {
+                request.remaining--;
+                execute_pattern(context, pattern, request);
+            }
+        }
+
+        // A forced move by an offset (e.g. knocked back by a spell). Move effects do not apply.
+        public bool displace(PieceContext context, Vector2Int offset)
+        {
+            Piece piece = context.piece;
+            if (piece is null || piece.is_destroyed)
+                return false;
+
+            if (!transform_system.move(context.stage_state.board, context.entity, offset))
+                return false;
+
+            check_goal_reached(context);
+            return true;
+        }
+
+        private void execute_pattern(PieceContext context, IReadOnlyList<Vector2Int> pattern, MoveRequest request)
         {
             IBoard board = context.stage_state.board;
             IEntity entity = context.entity;
             Piece piece = context.piece;
 
+            foreach (Vector2Int step in pattern)
+            {
+                var (dir, bounced) = resolve_step(board, entity.transform, piece.team, piece.is_flipped, entity.transform.pos, step);
+                if (bounced)
+                    piece.is_flipped = !piece.is_flipped;
+                if (dir == Vector2Int.zero)
+                    continue;
+
+                IEntity target = transform_system.check_dir(board, entity.transform, dir);
+                if (target is not null && target != entity)
+                {
+                    resolve_collision(context, target, dir, request);
+                    return;
+                }
+
+                transform_system.move(board, entity, dir);
+                if (check_goal_reached(context))
+                    return;
+            }
+        }
+
+        private void resolve_collision(PieceContext context, IEntity target, Vector2Int dir, MoveRequest request)
+        {
+            IBoard board = context.stage_state.board;
+            Piece piece = context.piece;
+            Piece target_piece = target.get_component<Piece>();
+
+            piece_handler_system.on_pre_attack(context, target);
+
+            AttackResult result = AttackResult.NONE;
+            if (is_hostile(piece, target_piece))
+                result = attack(context, target);
+
             if (piece.is_destroyed)
                 return;
 
-            bool will_move = true;
-            piece_handler_system.on_pre_move(context, ref will_move);
-
-            if (!will_move)
+            // Moves into the square if the target is gone, otherwise bumps against it.
+            if (transform_system.move(board, context.entity, dir) && check_goal_reached(context))
                 return;
 
-            foreach (Vector2Int d in moves)
-            {
-                Vector2Int dir = get_next_move(board, entity, d);
-                piece.is_flipped = (dir.x * d.x < 0) ^ piece.is_flipped ? !piece.is_flipped : piece.is_flipped;
+            piece_handler_system.on_post_attack(context, target, result, request);
+        }
 
-                IEntity target = transform_system.check_dir(board, entity.transform, dir);
-                if (target != null)
-                {
-                    Piece target_piece = target.get_component<Piece>();
-                    piece_handler_system.on_pre_attack(context, target);
-                    if (piece.target_team.HasFlag(target_piece.team))
-                        attack(context, target);
+        public static bool is_hostile(Piece attacker, Piece target)
+        {
+            return attacker is not null && target is not null
+                    && target.team != Team.NONE
+                    && attacker.target_team.HasFlag(target.team);
+        }
 
-                    if (!piece.is_destroyed) {
-                        transform_system.move(board, entity, dir);
-                        check_goal_reached(context);
-                    }
-                    piece_handler_system.on_post_attack(context, target);
-                    break;
+        // Converts one step of a movement pattern into a board offset for the given position.
+        // Pieces bounce off the left/right edges, which flips their direction.
+        private (Vector2Int dir, bool bounced) resolve_step(
+                IBoard board,
+                BoardTransform transform,
+                Team team,
+                bool is_flipped,
+                Vector2Int start,
+                Vector2Int step)
+        {
+            Vector2Int dir = step;
+            dir.y *= board.get_dir(team);
+            if (is_flipped)
+                dir.x = -dir.x;
+
+            // Never step beyond the last rank (e.g. a knight one rank away from the goal).
+            dir.y = Mathf.Clamp(start.y + dir.y, 0, board.height - 1) - start.y;
+
+            bool bounced = false;
+            if (dir.x != 0) {
+                Vector2Int target = transform.move_strategy.calculate_pos(board, start, dir);
+                if (board.is_out_of_range(target, Axis.X)) {
+                    dir.x = -dir.x;
+                    bounced = true;
                 }
-                else
-                    transform_system.move(board, entity, dir);
-
-                if (piece.is_destroyed || check_goal_reached(context))
-                    break;
             }
+            return (dir, bounced);
         }
 
-        public Vector2Int get_next_move(IBoard board, IEntity entity, Vector2Int dir, Vector2Int start)
+        // Predicts where the piece ends its next move if the board stays as it is.
+        // Uses the same step rules and move effects as move(), without changing any state.
+        // Attacks are assumed to succeed.
+        public Vector2Int predict_destination(IBoard board, IEntity entity)
         {
             Piece piece = entity.get_component<Piece>();
-
-            dir.y *= board.get_dir(piece.team);
-
-            if (piece.is_flipped)
-                dir.x *= -1;
-
-            Vector2Int next_pos = start + dir;
-            dir.y = Mathf.Clamp(next_pos.y, 0, board.height - 1) - start.y;
-            if (transform_system.is_out_of_range(board, entity.transform, dir, Axis.X))
-                dir.x *= -1;
-
-            return dir;
-        }
-
-        public Vector2Int get_next_move(IBoard board, IEntity entity, Vector2Int dir)
-        {
-            return get_next_move(board, entity, dir, entity.transform.pos);
-        }
-
-        public Vector2Int get_next_pos(IBoard board, IEntity entity)
-        {
-            Piece piece = entity.get_component<Piece>();
-            bool is_flipped = piece.is_flipped;
             Vector2Int pos = entity.transform.pos;
+            if (piece is null || piece.is_destroyed)
+                return pos;
 
-            foreach (Vector2Int d in piece.info.moves)
+            MoveRequest request = new(1, is_simulation: true);
+            piece_handler_system.on_pre_move(new PieceContext(piece, entity, null, null), request);
+
+            bool is_flipped = piece.is_flipped;
+            Team opponent = piece.team.get_opponent();
+            for (int i = 0; i < request.remaining; i++)
             {
-                Vector2Int dir = get_next_move(board, entity, d, pos);
-                is_flipped = (dir.x * d.x < 0) ^ is_flipped ? !is_flipped : is_flipped;
-                pos += dir;
-            }
+                foreach (Vector2Int step in piece.info.moves)
+                {
+                    var (dir, bounced) = resolve_step(board, entity.transform, piece.team, is_flipped, pos, step);
+                    if (bounced)
+                        is_flipped = !is_flipped;
+                    if (dir == Vector2Int.zero)
+                        continue;
 
+                    Vector2Int next = entity.transform.move_strategy.calculate_pos(board, pos, dir);
+                    IEntity occupant = board.get_entity(next);
+                    if (occupant is not null && occupant != entity) {
+                        if (is_hostile(piece, occupant.get_component<Piece>()))
+                            pos = next;
+                        break;
+                    }
+
+                    pos = next;
+                    if (board.is_back_rank(opponent, pos.y))
+                        return pos;
+                }
+            }
             return pos;
         }
 
         public bool check_goal_reached(PieceContext context)
         {
-            IEntity entity = context.entity;
             Piece piece = context.piece;
+            if (piece is null || piece.is_destroyed)
+                return false;
+
             IStageState stage_state = context.stage_state;
-
             Team opponent = piece.team.get_opponent();
-            if (stage_state.board.is_back_rank(opponent, entity.transform.pos.y))
-            {
-                destroy(context, PieceDestructionType.REACHED);
-                stage_state.get_player(piece.team.get_opponent()).take_damage(1);
-                piece_handler_system.on_reached(context);
-                return true;
-            }
-            return false;
-        }
+            if (!stage_state.board.is_back_rank(opponent, context.entity.transform.pos.y))
+                return false;
 
+            destroy(context, PieceDestructionType.REACHED);
+            stage_state.get_player(opponent)?.take_damage(1);
+            piece_handler_system.on_reached(context);
+            return true;
+        }
     }
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Board;
 using UnityEngine;
 
 
@@ -23,7 +22,8 @@ public class HPView : MonoBehaviour
 
     void OnDestroy()
     {
-        player.on_hp_changed -= on_hp_changed;
+        if (player is not null)
+            player.on_hp_changed -= on_hp_changed;
     }
 
     private void update_icon()

@@ -6,21 +6,29 @@ using UnityEngine;
 // Logs may be inaccurately triggered due to garbage collection.
 public class SingletonCheckerMixin
 {
-    private static Dictionary<Type, int> cnts = new();
+    private static readonly Dictionary<Type, int> cnts = new();
+    private static readonly object cnts_lock = new();
 
     public SingletonCheckerMixin()
     {
         Type type = GetType();
-        if (!cnts.ContainsKey(type))
-            cnts[type] = 0;
+        int cnt;
+        lock (cnts_lock) {
+            cnts.TryGetValue(type, out cnt);
+            cnts[type] = ++cnt;
+        }
 
-        if (cnts[type]++ > 0)
-            Debug.Log($"There are {cnts[type]} instances of {this}.");
+        if (cnt > 1)
+            Debug.Log($"There are {cnt} instances of {type.Name}.");
     }
 
+    // Finalizers run on the GC thread, hence the lock.
     ~SingletonCheckerMixin()
     {
-        if (--cnts[GetType()] > 0)
-            Debug.Log($"An instance of {this} was destroyed. {cnts[GetType()]} instances still remain.");
+        lock (cnts_lock) {
+            Type type = GetType();
+            if (cnts.TryGetValue(type, out int cnt))
+                cnts[type] = Math.Max(0, cnt - 1);
+        }
     }
 }

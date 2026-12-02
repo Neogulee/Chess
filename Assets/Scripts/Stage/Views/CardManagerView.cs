@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using Board;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -10,7 +8,7 @@ public class CardManagerView : MonoBehaviour
 {
     private GridPositioner positioner;
 
-    private List<GameObject> hand = new();
+    private readonly List<GameObject> hand = new();
 
     void Awake()
     {
@@ -59,12 +57,15 @@ public class CardManagerView : MonoBehaviour
         if (card_object == null)
             return;
             
+        SortingGroup sorting_group = card_object.GetComponent<SortingGroup>();
         if (enabled) {
             card_object.transform.localScale = new Vector3(1.25f, 1.25f, 1.0f);
-            card_object.GetComponent<SortingGroup>().sortingOrder = hand.Count + 100;
+            sorting_group.sortingOrder = hand.Count + 100;
         }
-        else
+        else {
             card_object.transform.localScale = Vector3.one;
+            sorting_group.sortingOrder = hand.IndexOf(card_object);
+        }
     }
 
     private void on_card_selected(CardSelectedEvent param)
