@@ -39,7 +39,7 @@ public class ItemShopView : MonoBehaviour
 
         GameObject price_object = Instantiate(price_prefab, product_object.transform);
         price_object.GetComponent<TextMeshProUGUI>().text = product.price.ToString();
-        product_object.transform.SetParent(transform);
+        product_object.transform.SetParent(transform, false);
         product_object.transform.localPosition = positioner.get_pos(idx);
         product_objects[product] = product_object;
     }

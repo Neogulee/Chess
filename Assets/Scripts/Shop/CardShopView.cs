@@ -49,7 +49,7 @@ public class CardShopView : MonoBehaviour
         GameObject card_object = FactoryLocator.card_object_factory.create(card);
         GameObject price_object = Instantiate(price_prefab, card_object.transform);
         price_object.GetComponent<TextMeshProUGUI>().text = shop.get_price(card).ToString();
-        card_object.transform.SetParent(transform);
+        card_object.transform.SetParent(transform, false);
         card_objects[card] = card_object;
     }
 

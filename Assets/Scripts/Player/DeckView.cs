@@ -43,7 +43,7 @@ public class DeckView : MonoBehaviour
             GameObject card_object = FactoryLocator.card_object_factory.create(deck.get_card(i));
             card_object.GetComponent<CardView>().click_enabled = false;
             cards.Add(card_object);
-            card_object.transform.SetParent(layout.transform);
+            card_object.transform.SetParent(layout.transform, false);
 
             SortingGroup sorting_group = card_object.GetComponent<SortingGroup>();
             sorting_group.sortingOrder = 5;
