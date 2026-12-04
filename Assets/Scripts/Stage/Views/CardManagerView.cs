@@ -98,7 +98,9 @@ public class CardManagerView : MonoBehaviour
     private void on_drawn(Card card)
     {
         GameObject card_object = FactoryLocator.card_object_factory.create(card);
-        card_object.transform.SetParent(transform);
+        // Keep the prefab's local scale; with worldPositionStays the card picks up a scale that
+        // compensates for the canvas, and the highlight reset to Vector3.one then shrinks it for good.
+        card_object.transform.SetParent(transform, false);
         card_object.transform.position = new Vector3(Screen.width, Screen.height) / 2.0f;
         hand.Add(card_object);
         reposition_all();
