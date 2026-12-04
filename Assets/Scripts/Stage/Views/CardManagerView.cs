@@ -6,13 +6,15 @@ using UnityEngine.Rendering;
 
 public class CardManagerView : MonoBehaviour
 {
-    // The selected card is lifted out of the hand instead of being scaled up (a fraction of the card height).
+    // The selected card is lifted out of the hand (a fraction of the card height); its scale is never touched.
     [SerializeField]
-    private float highlight_raise = 0.12f, highlight_scale = 1.0f;
+    private float highlight_raise = 0.12f;
 
     private GridPositioner positioner;
 
+    // hand keeps the order; card_objects is for lookup.
     private readonly List<GameObject> hand = new();
+    private readonly Dictionary<Card, GameObject> card_objects = new();
     private GameObject highlighted = null;
 
     void Awake()
@@ -31,9 +33,8 @@ public class CardManagerView : MonoBehaviour
 
     public GameObject find_card_object(Card card)
     {
-        foreach (GameObject card_object in hand)
-            if (card_object != null && card_object.GetComponent<CardView>()?.card == card)
-                return card_object;
+        if (card != null && card_objects.TryGetValue(card, out GameObject card_object))
+            return card_object;
         return null;
     }
 
@@ -54,6 +55,8 @@ public class CardManagerView : MonoBehaviour
         new_pos.z = -idx;
         card.transform.localPosition = new_pos;
 
+        // Drop any move still running so quick hovers don't leave tweens fighting over the position.
+        card.transform.DOKill();
         card.transform.DOLocalMove(target, 0.3f).SetEase(Ease.OutCubic);
         card.GetComponent<SortingGroup>().sortingOrder = card == highlighted ? hand.Count + 100 : idx;
     }
@@ -69,7 +72,6 @@ public class CardManagerView : MonoBehaviour
         else if (highlighted == card_object)
             highlighted = null;
 
-        card_object.transform.localScale = enabled ? new Vector3(highlight_scale, highlight_scale, 1.0f) : Vector3.one;
         int idx = hand.IndexOf(card_object);
         if (idx >= 0)
             reposition_hand(card_object, idx);
@@ -88,6 +90,8 @@ public class CardManagerView : MonoBehaviour
             if (highlighted == target)
                 highlighted = null;
             hand.Remove(target);
+            card_objects.Remove(card);
+            target.transform.DOKill();
             Destroy(target);
             StageLocator.event_manager.notify(new CardObjectRemovedEvent(card));
         }
@@ -101,8 +105,10 @@ public class CardManagerView : MonoBehaviour
         // Keep the prefab's local scale; with worldPositionStays the card picks up a scale that
         // compensates for the canvas, and the highlight reset to Vector3.one then shrinks it for good.
         card_object.transform.SetParent(transform, false);
-        card_object.transform.position = new Vector3(Screen.width, Screen.height) / 2.0f;
+        // Cards fly in from the middle of the canvas; the canvas position works for every render mode.
+        card_object.transform.position = GetComponentInParent<Canvas>().rootCanvas.transform.position;
         hand.Add(card_object);
+        card_objects[card] = card_object;
         reposition_all();
     }
 }
